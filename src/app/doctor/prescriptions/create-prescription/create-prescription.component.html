@@ -1,83 +1,69 @@
 <app-back-button></app-back-button>
-<div class="container py-4">
-  <h2 class="text-center text-success mb-4">Create Prescription</h2>
+<div class="container mt-5">
+  <h2 class="mb-4 text-primary">Create Prescription</h2>
 
-  <form [formGroup]="prescriptionForm" (ngSubmit)="onSubmit()" class="w-50 mx-auto needs-validation">
+  <form [formGroup]="prescriptionForm" (ngSubmit)="savePrescription()">
 
-    <div class="mb-3">
-      <label class="form-label">Diagnosis *</label>
-      <input type="text" class="form-control" formControlName="diagnosis">
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Advice</label>
-      <textarea class="form-control" formControlName="advice" rows="2"></textarea>
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Date *</label>
-      <input type="date" class="form-control" formControlName="date">
-    </div>
-
-    <div class="form-group mb-3">
-      <label for="medicines" class="form-label">Select Medicines</label>
-      <div class="dropdown">
-        <button class="btn btn-outline-primary dropdown-toggle w-100" type="button" id="medicineDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-          {{ selectedMedicines.length > 0 ? getSelectedMedicineNames() : 'Choose medicines' }}
-        </button>
-        <ul class="dropdown-menu w-100 p-2" aria-labelledby="medicineDropdown" style="max-height: 250px; overflow-y: auto;">
-          <li *ngFor="let med of medicines">
-            <div class="form-check">
-              <input 
-                class="form-check-input"
-                type="checkbox"
-                [id]="'med' + med.medicineId"
-                [checked]="isSelected(med)"
-                (change)="toggleMedicine(med, $event)"
-              />
-              <label class="form-check-label" [for]="'med' + med.medicineId">
-                {{ med.name }} (₹{{ med.price }})
-              </label>
-            </div>
-          </li>
-          <li *ngIf="medicines.length === 0" class="text-center text-muted p-2">
-            No medicines found.
-          </li>
-        </ul>
+    <!-- Diagnosis and Advice -->
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="diagnosis" class="form-label">Diagnosis</label>
+        <input type="text" id="diagnosis" formControlName="diagnosis" class="form-control" placeholder="Enter diagnosis" required>
+      </div>
+      <div class="col-md-6">
+        <label for="advice" class="form-label">Advice</label>
+        <input type="text" id="advice" formControlName="advice" class="form-control" placeholder="Enter advice" required>
       </div>
     </div>
-    
-    <div class="mb-3">
-        <div *ngIf="selectedMedicines.length > 0" class="d-flex flex-wrap gap-2">
-            <span *ngFor="let med of selectedMedicines" class="badge bg-primary d-flex align-items-center">
-                {{ med.name }}
-                <button type="button" class="btn-close btn-close-white ms-2" aria-label="Remove" (click)="removeMedicine(med.medicineId)"></button>
-            </span>
-        </div>
+
+    <!-- Date Picker -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <label for="date" class="form-label">Date</label>
+        <input type="date" id="date" formControlName="date" class="form-control" required>
+      </div>
     </div>
 
-    <div class="mb-3">
-      <label class="form-label">Dosage (e.g., 2)</label>
-      <input type="text" class="form-control" formControlName="dosage">
-    </div>
+    <!-- Medications Table -->
+    <h4 class="mb-3">Medications</h4>
+    <table class="table table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Medication Name</th>
+          <th>Dosage</th>
+          <th>Frequency</th>
+          <th>Morning</th>
+          <th>Noon</th>
+          <th>Evening</th>
+          <th>Special Instructions</th>
+          <th>My Notes</th>
+          <th>Price (₹)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody formArrayName="medicines">
+        <tr *ngFor="let medicine of medicines.controls; let i = index" [formGroupName]="i">
+          <select formControlName="medicationName" class="form-select" required>
+  <option value="">Select Medicine</option>
+  <option *ngFor="let med of allMedicines" [value]="med.medicineId">
+    {{ med.name }} (₹{{ med.price }})
+  </option>
+</select>
 
-    <div class="mb-3">
-      <label class="form-label">Duration (in days) *</label>
-      <input type="number" class="form-control" formControlName="durationDays" min="1">
-    </div>
+          <td><input type="text" formControlName="dosage" class="form-control" required></td>
+          <td><input type="text" formControlName="frequency" class="form-control" required></td>
+          <td class="text-center"><input type="checkbox" formControlName="morning" class="form-check-input"></td>
+          <td class="text-center"><input type="checkbox" formControlName="noon" class="form-check-input"></td>
+          <td class="text-center"><input type="checkbox" formControlName="evening" class="form-check-input"></td>
+          <td><input type="text" formControlName="specialInstructions" class="form-control"></td>
+          <td><input type="text" formControlName="myNotes" class="form-control"></td>
+          <td><input type="number" formControlName="medicinePrice" class="form-control" min="0" step="0.01" required></td>
+          <td><button type="button" class="btn btn-danger btn-sm" (click)="removeMedicine(i)">Remove</button></td>
+        </tr>
+      </tbody>
+    </table>
 
-    <button type="submit" class="btn btn-success w-100" [disabled]="prescriptionForm.invalid || selectedMedicines.length === 0">
-      Submit Prescription
-    </button>
+    <button type="button" class="btn btn-secondary mb-3" (click)="addMedicine()">+ Add Medication</button>
+    <button type="submit" class="btn btn-primary">Save Prescription</button>
   </form>
-
-  <div class="toast-container position-fixed bottom-0 end-0 p-3" *ngIf="showToast">
-    <div class="toast align-items-center text-bg-success border-0 show">
-      <div class="d-flex">
-        <div class="toast-body">
-          ✅ Prescription created successfully!
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
