@@ -26,19 +26,33 @@
     </div>
 
     <!-- Upload CSV -->
-    <div class="col-md-4 mb-3">
-      <div class="card shadow border-warning h-100 text-center">
-        <div class="card-body">
-          <i class="bi bi-upload fs-1 text-warning mb-3"></i>
-          <h5 class="card-title">Add Bulk Medicines</h5>
+<div class="col-md-4 mb-3">
+  <div class="card shadow border-warning h-100 text-center">
+    <div class="card-body">
+      <i class="bi bi-upload fs-1 text-warning mb-3"></i>
+      <h5 class="card-title">Add Bulk Medicines</h5>
 
-          <!-- Hidden File Input -->
-          <input type="file" id="fileInput" accept=".csv" hidden (change)="onFileSelected($event)" />
+      <!-- Hidden File Input -->
+      <input type="file" id="fileInput" accept=".csv" hidden (change)="onFileSelected($event)" />
 
-          <!-- Trigger Button -->
-          <button class="btn btn-outline-warning mt-2 w-100" (click)="triggerFileInput()">Upload CSV</button>
+      <!-- Trigger Button -->
+      <button class="btn btn-outline-warning mt-2 w-100" (click)="triggerFileInput()" [disabled]="uploading">
+        {{ uploading ? 'Uploading...' : 'Upload CSV' }}
+      </button>
+
+      <!-- Progress Bar -->
+      <div *ngIf="uploading" class="progress mt-3">
+        <div
+          class="progress-bar progress-bar-striped progress-bar-animated bg-warning"
+          role="progressbar"
+          [style.width.%]="uploadProgress"
+        >
+          {{ uploadProgress }}%
         </div>
       </div>
     </div>
+  </div>
+</div>
+
   </div>
 </div>

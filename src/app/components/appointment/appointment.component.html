@@ -1,16 +1,35 @@
 <app-back-button></app-back-button>
-<div class="container py-5">
-  <h2 class="text-center mb-4 text-success">Appointments</h2>
 
-  <div class="d-flex flex-column align-items-center gap-4">
-    <!-- Schedule Appointment Button -->
-    <button class="btn btn-outline-primary btn-lg w-50" [routerLink]="['/appointments/schedule']">
-      🗓️ Schedule Appointment
-    </button>
+<div class="appointments-page">
+  <div class="appointments-card">
 
-    <!-- View Appointments Button -->
-    <button class="btn btn-outline-secondary btn-lg w-50" [routerLink]="['/appointments/view']">
-      👀 View Appointments
-    </button>
+    <h1 class="page-title">Appointments</h1>
+    <p class="page-subtitle">
+      Schedule new appointments or view existing ones
+    </p>
+
+    <div class="action-grid">
+
+      <!-- Schedule -->
+      <div class="action-tile schedule">
+        <!-- <div class="icon">📅</div> -->
+        <h3>Schedule Appointment</h3>
+        <p>Book an appointment with available doctors</p>
+        <a routerLink="/appointments/schedule" class="tile-btn">
+          Schedule →
+        </a>
+      </div>
+
+      <!-- View -->
+      <div class="action-tile view">
+        <!-- <div class="icon">👀</div> -->
+        <h3>View Appointments</h3>
+        <p>Check upcoming and past appointments</p>
+        <a routerLink="/appointments/view" class="tile-btn">
+          View →
+        </a>
+      </div>
+
+    </div>
   </div>
 </div>

@@ -1,0 +1,97 @@
+/* Page spacing */
+.patient-page {
+  margin-top: 80px;
+}
+
+/* Title styling */
+.page-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #1e8e5a;
+}
+
+.page-subtitle {
+  color: #6c757d;
+  font-size: 1rem;
+}
+
+/* Card base */
+.patient-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 35px 25px;
+  height: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover animation */
+.patient-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+}
+
+/* Subtle glow */
+.register-card:hover {
+  box-shadow: 0 20px 45px rgba(25, 135, 84, 0.25);
+}
+
+.view-card:hover {
+  box-shadow: 0 20px 45px rgba(13, 110, 253, 0.25);
+}
+
+/* Icon */
+.icon-wrapper {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  transition: transform 0.4s ease;
+}
+
+/* Icon colors */
+.icon-wrapper.green {
+  background: rgba(25, 135, 84, 0.15);
+}
+
+.icon-wrapper.blue {
+  background: rgba(13, 110, 253, 0.15);
+}
+
+/* Icon animation */
+.patient-card:hover .icon-wrapper {
+  transform: rotate(8deg) scale(1.1);
+}
+
+/* Headings */
+.patient-card h4 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Text */
+.patient-card p {
+  color: #6c757d;
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+}
+
+/* Buttons */
+.action-btn {
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Button hover */
+.action-btn:hover {
+  transform: translateY(-2px);
+}

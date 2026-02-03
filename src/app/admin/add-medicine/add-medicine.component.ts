@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { MedicineService } from '../../services/medicine.service';
 import { CommonModule } from '@angular/common';
 import { BackButtonComponent } from '../../components/shared/back-button/back-button.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-add-medicine',
@@ -12,7 +13,7 @@ import { BackButtonComponent } from '../../components/shared/back-button/back-bu
 export class AddMedicineComponent implements OnInit {
   medicineForm!: FormGroup;
 
-  constructor(private fb: FormBuilder, private medicineService: MedicineService) {}
+  constructor(private fb: FormBuilder, private medicineService: MedicineService,private router: Router) {}
 
   ngOnInit(): void {
     this.medicineForm = this.fb.group({
@@ -41,6 +42,7 @@ export class AddMedicineComponent implements OnInit {
         next: (res) => {
           alert('✅ Medicine added successfully!');
           this.medicineForm.reset({ isDiscontinued: false });
+          this.router.navigate(['/admin/view-medicines']);
         },
         error: (err) => {
           console.error(err);

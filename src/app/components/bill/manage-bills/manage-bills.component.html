@@ -1,19 +1,40 @@
 <app-back-button></app-back-button>
-<div class="container mt-5">
-  <div class="card shadow-lg p-4 rounded-4">
-    <h2 class="text-center text-primary fw-bold mb-4">Manage Bills</h2>
 
-    <div class="row justify-content-center">
-      <div class="col-md-4 d-grid gap-3">
-        <a class="btn btn-outline-primary btn-lg" [routerLink]="['/generate-bill']">
-  ➕ Generate Bill
-</a>
+<div class="manage-bills-wrapper">
+  <div class="manage-bills-card">
 
-
-        <button class="btn btn-outline-success btn-lg" routerLink="/view-bills">
-          📄 View Bills
-        </button>
-      </div>
+    <!-- Header -->
+    <div class="header">
+      <h2>Manage Bills</h2>
+      <p>Generate new bills or view existing billing records</p>
     </div>
+
+    <!-- Actions -->
+    <div class="actions">
+
+      <a
+        routerLink="/generate-bill"
+        class="action-card generate"
+      >
+        <div class="icon">➕</div>
+        <div class="text">
+          <h4>Generate Bill</h4>
+          <span>Create a new patient bill</span>
+        </div>
+      </a>
+
+      <a
+        routerLink="/view-bills"
+        class="action-card view"
+      >
+        <div class="icon">📄</div>
+        <div class="text">
+          <h4>View Bills</h4>
+          <span>See all generated bills</span>
+        </div>
+      </a>
+
+    </div>
+
   </div>
 </div>

@@ -1,5 +1,42 @@
-<app-back-button></app-back-button>
+<section class="about-hero bg-light py-5 border-bottom">
+  <div class="container">
+    <app-back-button></app-back-button>
+    <div class="text-center mt-3">
+      <h1 class="display-5 fw-bold text-primary">CityCare Hospital</h1>
+      <p class="lead text-muted mx-auto" style="max-width: 800px;">
+        Providing world-class healthcare since 1998. Our facility is home to over 50+ specialized medical wings 
+        and a team of doctors dedicated to your long-term well-being.
+      </p>
+    </div>
+  </div>
+</section>
+
 <div class="container py-5">
-  <h2 class="text-primary text-center">About Us</h2>
-  <p class="lead text-center">Welcome to our Hospital Management System! We aim to provide top-notch digital healthcare services.</p>
+  <div class="row mb-5 text-center">
+    <div class="col-12">
+      <h2 class="fw-bold">Our Medical Specialists</h2>
+      <p class="text-secondary">Expert care across Eyes, Dental, ENT, and more.</p>
+      <div class="divider mx-auto"></div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let doc of doctors">
+      <div class="card h-100 border-0 shadow-sm doctor-card">
+        <div class="img-container">
+          <img [src]="doc.image" class="card-img-top doctor-img" [alt]="doc.name">
+          <div class="dept-overlay">{{ doc.dept }}</div>
+        </div>
+        <div class="card-body text-center">
+          <h5 class="card-title mb-1 fw-bold text-dark">{{ doc.name }}</h5>
+          <p class="text-primary small fw-semibold mb-2">{{ doc.title }}</p>
+          <hr class="my-2 opacity-25">
+          <p class="card-text small text-muted mb-1"><strong>Spec:</strong> {{ doc.speciality }}</p>
+          <p class="card-text text-success fw-bold x-small">
+            <i class="bi bi-clock-history"></i> {{ doc.exp }} Exp
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

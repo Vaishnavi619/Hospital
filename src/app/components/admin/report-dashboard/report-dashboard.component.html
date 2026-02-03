@@ -1,26 +1,76 @@
-<app-back-button></app-back-button>
-<div class="container mt-4">
-  <h2 class="text-center text-primary fw-bold mb-4">📊 Admin Reports</h2>
+<div class="analytics-container p-4">
+  <div class="toolbar d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center">
 
-  <div class="row">
-    <div class="col-md-6">
-      <h4 class="text-center">Appointments Per Month</h4>
-      <canvas
-        baseChart
-        [data]="barChartData"
-        [options]="barChartOptions"
-        [type]="barChartType">
-      </canvas>
+      <div class="ms-3">
+        <h2 class="fw-bold mb-0 text-dark">Hospital Analytics</h2>
+        <span class="badge bg-success-subtle text-success border border-success-symbol small rounded-pill">
+          <i class="bi bi-dot"></i> Live System Data
+        </span>
+      </div>
+    </div>
+    
+    <div class="date-filter shadow-sm bg-white rounded-pill px-3 py-2 border d-none d-md-flex align-items-center">
+      <i class="bi bi-calendar3 me-2 text-primary"></i>
+      <span class="small fw-semibold text-muted">Jan 2026 - Feb 2026</span>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-xl-7">
+      <div class="glass-card shadow-lg p-4 border-0 rounded-4 h-100">
+        <div class="card-header-custom d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h5 class="fw-bold mb-1">Appointments Growth</h5>
+            <p class="text-muted small mb-0">Monthly patient visit trends</p>
+          </div>
+          <div class="chart-icon text-primary bg-primary-subtle rounded-3 p-2">
+            <i class="bi bi-bar-chart-fill"></i>
+          </div>
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas baseChart
+            [data]="barChartData"
+            [options]="barChartOptions"
+            [type]="barChartType">
+          </canvas>
+        </div>
+      </div>
     </div>
 
-    <div class="col-md-6">
-      <h4 class="text-center">Bill Payment Status</h4>
-      <canvas
-        baseChart
-        [data]="pieChartData"
-        [options]="pieChartOptions"
-        [type]="pieChartType">
-      </canvas>
+    <div class="col-xl-5">
+      <div class="glass-card shadow-lg p-4 border-0 rounded-4 h-100">
+        <div class="card-header-custom d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h5 class="fw-bold mb-1">Bill Payment Status</h5>
+            <p class="text-muted small mb-0">Financial clearance distribution</p>
+          </div>
+          <div class="chart-icon text-success bg-success-subtle rounded-3 p-2">
+            <i class="bi bi-pie-chart-fill"></i>
+          </div>
+        </div>
+
+        <div class="chart-wrapper pie-wrapper">
+          <canvas baseChart
+            [data]="pieChartData"
+            [options]="pieChartOptions"
+            [type]="pieChartType">
+          </canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="insight-card p-3 rounded-4 border-0 bg-white shadow-sm d-flex align-items-center">
+            <div class="icon-circle bg-info text-white me-3">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div>
+                <h6 class="text-muted mb-0 small">Peak Performance</h6>
+                <p class="fw-bold mb-0">January (+24%)</p>
+            </div>
+        </div>
     </div>
   </div>
 </div>

@@ -1,145 +1,153 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, ActivatedRoute } from '@angular/router';
 import { PrescriptionService } from '../../../services/prescription.service';
 import { MedicineService } from '../../../services/medicine.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import { CommonModule, NgFor } from '@angular/common';
-import { BackButtonComponent } from '../../../components/shared/back-button/back-button.component';
+import { HttpClientModule } from '@angular/common/http';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 @Component({
   selector: 'app-create-prescription',
+  standalone: true,
+  imports: [
+  CommonModule,
+  ReactiveFormsModule,
+  HttpClientModule,
+  NgSelectModule
+],
+
   templateUrl: './create-prescription.component.html',
-  styleUrls: ['./create-prescription.component.css'],
-  imports: [CommonModule, BackButtonComponent, NgFor, ReactiveFormsModule]
+  styleUrls: ['./create-prescription.component.css']
 })
 export class CreatePrescriptionComponent implements OnInit {
 
   prescriptionForm!: FormGroup;
+  medicineList: any[] = [];
   appointmentId!: number;
-  allMedicines: any[] = [];
 
   constructor(
     private fb: FormBuilder,
     private prescriptionService: PrescriptionService,
     private medicineService: MedicineService,
-    private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
-    // read appointmentId from query params first, fall back to route params
-const qId = this.route.snapshot.queryParamMap.get('appointmentId');
-const pId = this.route.snapshot.paramMap.get('appointmentId');
-this.appointmentId = Number(qId ?? pId ?? 0);
-console.log('create-prescription: appointmentId=', this.appointmentId);
+  // ✅ Read appointmentId from query parameter (?appointmentId=1)
+  this.route.queryParamMap.subscribe(params => {
+    this.appointmentId = Number(params.get('appointmentId')) || 0;
+    console.log('✅ Appointment ID =', this.appointmentId);
+  });
+
+  // ✅ Create the form
+  this.prescriptionForm = this.fb.group({
+    diagnosis: ['', Validators.required],
+    date: [new Date().toISOString().substring(0, 10), Validators.required],
+    medicines: this.fb.array([])
+  });
+
+  this.loadMedicines();
+  this.addMedicine();
+}
 
 
-    // Initialize form
-    this.prescriptionForm = this.fb.group({
-      diagnosis: ['', Validators.required],
-      advice: ['', Validators.required],
-      date: [new Date().toISOString().substring(0, 10), Validators.required],
-      medicines: this.fb.array([])
-    });
-
-    // Load medicines for dropdown
-    this.loadMedicines();
-
-    // Add one default medicine row
-    this.addMedicine();
-  }
-
+  // Getter for medicines form array
   get medicines(): FormArray {
     return this.prescriptionForm.get('medicines') as FormArray;
   }
 
-  addMedicine(): void {
-    const medicineGroup = this.fb.group({
-      medicationName: ['', Validators.required], // this will hold medicineId
-      dosage: ['', Validators.required],
-      frequency: ['', Validators.required],
+  // Add a new medicine row
+  addMedicine() {
+    const medGroup = this.fb.group({
+      medicineId: ['', Validators.required],
+      medicineName: [''],
+     dosage: ['', [Validators.required, Validators.min(1), Validators.max(30)]],
       morning: [false],
-      noon: [false],
-      evening: [false],
-      specialInstructions: [''],
-      myNotes: [''],
-      medicinePrice: [0, [Validators.required, Validators.min(0)]]
+      afternoon: [false],
+      night: [false],
+      price: []
     });
-
-    this.medicines.push(medicineGroup);
+    this.medicines.push(medGroup);
   }
 
-  removeMedicine(index: number): void {
+  // Remove medicine row
+  removeMedicine(index: number) {
     this.medicines.removeAt(index);
   }
 
-  loadMedicines(): void {
+  // Load all medicines from backend for dropdown
+  loadMedicines() {
     this.medicineService.getAllMedicines().subscribe({
-      next: (res: any) => {
-        console.log('Medicines API Response:', res);
-        if (Array.isArray(res)) {
-          this.allMedicines = res.map((med: any) => ({
-            medicineId: med.medicineId,
-            name: med.name,
-            price: med.price
-          }));
-          console.log('Mapped allMedicines:', this.allMedicines);
-        } else {
-          console.error('Unexpected response structure:', res);
-        }
+      next: (data) => {
+        this.medicineList = data;
       },
-      error: err => {
-        console.error('Error loading medicines', err);
-        alert('Failed to load medicines for dropdown');
-      }
+      error: (err) => console.error('Error loading medicines:', err)
     });
   }
 
-  savePrescription(): void {
-    if (this.prescriptionForm.invalid) {
-      alert('Please fill all required fields.');
-      return;
+ onMedicineSelected(index: number) {
+
+  const medId = this.medicines.at(index).get('medicineId')?.value;
+
+  if (!medId) return;
+
+  this.medicineService.getMedicineById(medId).subscribe({
+    next: (res) => {
+
+      const medicine = res.data ?? res;
+      const price = medicine.price ?? medicine.medicinePrice ?? 0;
+
+      this.medicines.at(index).patchValue({
+        medicineName: medicine.name,
+        price: price
+      });
+    },
+
+    error: () => {
+      this.medicines.at(index).patchValue({
+        medicineName: '',
+        price: 0
+      });
     }
+  });
+}
 
-    const formData = this.prescriptionForm.value;
 
-    const payload = {
-      appointmentId: this.appointmentId,
-      diagnosis: formData.diagnosis,
-      advice: formData.advice,
-      date: formData.date,
-      medicines: formData.medicines.map((m: any) => ({
-        medicineId: m.medicationName,   // Pass selected medicineId
-        dosage: m.dosage,
-        frequency: m.frequency,
-        morning: m.morning,
-        noon: m.noon,
-        evening: m.evening,
-        specialInstructions: m.specialInstructions,
-        myNotes: m.myNotes,
-        medicinePrice: m.medicinePrice
-      }))
-    };
 
-this.prescriptionService.createPrescription(this.appointmentId, payload).subscribe(
-  (raw: any) => {
-    console.log('Raw server response (text):', raw);
 
-    // Try to parse JSON safely
-    try {
-      const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-      console.log('Parsed response:', parsed);
-       alert('Prescription saved successfully!');
-    this.router.navigate(['/doctor/prescriptions/view']);
-    } catch (e) {
-      console.error('Response is not valid JSON:', e);
-    }
-  },
-  (err: any) => {
-    console.error('HTTP error (post):', err);
+
+  // Submit form
+ onSubmit() {
+  if (this.prescriptionForm.invalid) {
+    alert('Please fill all fields!');
+    return;
   }
-);
+
+  const payload = {
+    diagnosis: this.prescriptionForm.value.diagnosis,
+    date: this.prescriptionForm.value.date,
+    medicines: this.prescriptionForm.getRawValue().medicines
+  };
+
+  console.log('Submitting prescription for appointment:', this.appointmentId);
+
+  this.prescriptionService.createPrescription(this.appointmentId, payload)
+    .subscribe({
+      next: (res) => {
+        alert('✅ Prescription created successfully!');
+        this.router.navigate(['/doctor/prescriptions/view']);
+      },
+      error: (err) => {
+        console.error('❌ Error creating prescription:', err);
+        alert('Failed to save prescription');
+      }
+    });
+}
 
 
+  goBack() {
+    this.router.navigate(['/doctor/prescriptions/view']);
   }
 }

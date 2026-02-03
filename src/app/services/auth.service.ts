@@ -8,68 +8,76 @@ import { Router } from '@angular/router';
 })
 export class AuthService {
   private BASE_URL = 'http://localhost:8081/auth';
+  private USER_API = 'http://localhost:8081/api/users';
+  private PATIENT_API = 'http://localhost:8081/api/patients'; // Assuming this endpoint exists for patients
 
   constructor(private http: HttpClient, private router: Router) {}
 
-  // ✅ Login (Step 1: Sends OTP)
-  login(data: any): Observable<any> {
-    return this.http.post(`${this.BASE_URL}/login`, data);
+  
+  register(user: any): Observable<any> {
+    return this.http.post(this.USER_API, user);
   }
 
   
-  // ✅ Register user
-  register(user: any) {
-    return this.http.post('http://localhost:8081/api/users', user);
+
+
+  // =========================
+  //      AUTHENTICATION
+  // =========================
+
+  sendOtp(email: string): Observable<any> {
+    return this.http.post(`${this.BASE_URL}/login`, { email });
   }
 
-  // ✅ Save token in local storage
+  verifyOtp(data: { email: string; otp: string }): Observable<any> {
+    return this.http.post(`${this.BASE_URL}/verify-otp`, data);
+  }
+
+  // =========================
+  //      DATA PERSISTENCE
+  // =========================
+
   saveToken(token: string) {
     localStorage.setItem('token', token);
   }
 
-  // ✅ Save role
   saveRole(role: string) {
     localStorage.setItem('role', role);
   }
 
-  // ✅ Get token
   getToken(): string | null {
     return localStorage.getItem('token');
   }
 
-  // ✅ Get role
   getRole(): string | null {
     return localStorage.getItem('role');
   }
 
-  // ✅ Clear token and role
   clearAuthData() {
     localStorage.removeItem('token');
     localStorage.removeItem('role');
   }
 
-  // ✅ Logout
   logout(): void {
     this.clearAuthData();
-    this.router.navigate(['/signin']); // or use '/login' if that's your login route
+    this.router.navigate(['/login']); 
   }
 
-  // ✅ Decode username from JWT token
   getLoggedInUsername(): string | null {
-    const token = localStorage.getItem('token');
+    const token = this.getToken();
     if (!token) return null;
-
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    return payload.sub; // 'sub' contains the username
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      return payload.sub; 
+    } catch (e) {
+      return null;
+    }
   }
-  // ✅ Add this method in AuthService
-sendOtp(email: string) {
-  return this.http.post(`${this.BASE_URL}/login`, { email });
+  registerPatient(data: any) {
+  return this.http.post(
+    'http://localhost:8081/auth/register-patient',
+    data
+  );
 }
-
-verifyOtp(data: { email: string; otp: string }) {
-  return this.http.post(`${this.BASE_URL}/verify-otp`, data);
-}
-
 
 }

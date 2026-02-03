@@ -1,44 +1,116 @@
-
-<app-back-button></app-back-button>
-
-
-<div class="main-content">
-  <router-outlet></router-outlet>
-</div>
-
-<div class="container py-4">
-  <h2 class="text-center text-primary mb-4">Super Admin Dashboard</h2>
-
-  <div class="row g-4 text-center">
-
-    <div class="col-md-4">
-      <a [routerLink]="['/admin/doctor-dashboard']" class="btn btn-outline-success w-100">Manage Doctors</a>
+<div class="app-layout" [class.maintenance-active]="isMaintenanceMode">
+  
+  <nav class="sidebar shadow-lg">
+    <div class="sidebar-header p-4 d-flex align-items-center">
+      <i class="bi bi-shield-lock-fill fs-2 text-primary"></i>
+      <span class="brand-name ms-2 fw-bold fs-5">Super Admin</span>
     </div>
 
-    <div class="col-md-4">
-      <a [routerLink]="['/patients']" class="btn btn-outline-info w-100">Manage Patients</a>
+    <div class="nav-links">
+      <a routerLink="/superadmin/dashboard" class="nav-item active">
+        <i class="bi bi-speedometer2"></i>
+        <span class="link-text">Control Center</span>
+      </a>
+
+      <a *ngFor="let item of sidebarItems" [routerLink]="item.link" class="nav-item">
+        <i class="bi" [ngClass]="item.icon"></i>
+        <span class="link-text">{{ item.label }}</span>
+      </a>
     </div>
 
-    <div class="col-md-4">
-      <a [routerLink]="['/appointments']" class="btn btn-outline-dark w-100">Manage Appointments</a>
+    <div class="sidebar-footer p-3 border-top mt-auto">
+      <button (click)="toggleMaintenance()" class="btn w-100 rounded-pill fw-bold mb-3" 
+              [ngClass]="isMaintenanceMode ? 'btn-light text-danger' : 'btn-outline-danger'">
+        <i class="bi bi-exclamation-octagon me-2"></i>
+        {{ isMaintenanceMode ? 'Disable Maint.' : 'Go Maintenance' }}
+      </button>
+      
+      <a (click)="onLogout()" class="nav-item text-danger border-0 bg-transparent py-2">
+        <i class="bi bi-power"></i>
+        <span class="link-text">Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="announcement-bar py-2" [ngClass]="isMaintenanceMode ? 'bg-dark' : 'bg-primary'">
+      <marquee behavior="scroll" direction="left" class="text-white fw-bold">
+        📢 BROADCAST: {{ announcementText }}
+      </marquee>
     </div>
 
-    <div class="col-md-4">
-      <a [routerLink]="['/admin/medicine-dashboard']" class="btn btn-outline-warning w-100">Manage Medicines</a>
-    </div>
+    <div class="container-fluid px-4 py-4">
+      <app-back-button></app-back-button>
 
-    <div class="col-md-4">
-      <a [routerLink]="['/prescriptions']" class="btn btn-outline-danger w-100">View Prescriptions</a>
-    </div>
+      <div class="header-section mb-4 mt-3 d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="fw-bold mb-1">System Command Center</h1>
+          <p class="text-muted m-0">Global Hospital Infrastructure Monitoring</p>
+        </div>
+        <div class="announcement-input d-flex align-items-center gap-2">
+          <span class="small text-muted d-none d-md-block">Update Broadcast:</span>
+          <input [(ngModel)]="announcementText" class="form-control form-control-sm rounded-pill shadow-sm" style="width: 250px;">
+        </div>
+      </div>
 
-    <div class="col-md-4">
-      <a [routerLink]="['/manage-bill']" class="btn btn-outline-dark w-100">View Bills</a>
-    </div>
+      <div class="row g-4 mb-4">
+        <div class="col-md-3" *ngFor="let stat of stats">
+          <div class="stat-card p-4 shadow-sm border-0">
+            <div class="d-flex align-items-center">
+              <div class="icon-box rounded-3 me-3 d-flex align-items-center justify-content-center" 
+                   [style.background-color]="stat.color + '20'" [style.color]="stat.color" 
+                   style="width: 45px; height: 45px;">
+                <i class="bi fs-4" [ngClass]="stat.icon"></i>
+              </div>
+              <div>
+                <h6 class="text-muted mb-0 small text-uppercase fw-bold">{{ stat.label }}</h6>
+                <h3 class="fw-bold mb-0">{{ stat.value }}</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-    <!-- ✅ New Reports Link -->
-    <div class="col-md-4">
-      <a [routerLink]="['/admin/reports']" class="btn btn-outline-primary w-100">📈 View Reports</a>
-    </div>
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="glass-card p-4 shadow-sm h-100">
+            <h5 class="fw-bold mb-4"><i class="bi bi-shield-check me-2 text-primary"></i>Live Security Audit Log</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Timestamp</th><th>Activity</th><th>User</th><th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let log of auditLogs">
+                    <td class="small font-monospace">{{log.time}}</td>
+                    <td class="fw-semibold">{{log.event}}</td>
+                    <td>{{log.user}}</td>
+                    <td>
+                      <span class="badge rounded-pill" [ngClass]="log.status === 'Blocked' ? 'bg-danger' : 'bg-success-subtle text-success border border-success'">
+                        {{log.status}}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
 
-  </div>
+        <div class="col-lg-4">
+          <div class="reports-jumbotron h-100 p-4 rounded-4 text-white shadow d-flex flex-column">
+            <div class="mb-4">
+              <h3 class="fw-bold">Global Reports</h3>
+              <p class="opacity-75">View detailed analytics across all hospital branches.</p>
+            </div>
+            <div class="mt-auto">
+                <a [routerLink]="['/admin/reports']" class="btn btn-light w-100 fw-bold py-3">📈 Enter Analytics</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
 </div>

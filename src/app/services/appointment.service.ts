@@ -21,11 +21,13 @@ export class AppointmentService {
   }
 
   // ✅ Update appointment by ID
-  updateAppointment(id: number, data: Appointment): Observable<any> {
-    return this.http.put(`${this.baseUrl}/${id}`, data, {
-      headers: this.getAuthHeaders()
-    });
-  }
+updateAppointment(id: number, appointment: Partial<Appointment>) {
+  return this.http.put(
+    `${this.baseUrl}/${id}`,
+    appointment
+  );
+}
+
 
   // ✅ Delete appointment by ID
   deleteAppointment(id: number): Observable<any> {
@@ -55,16 +57,28 @@ getAppointmentById(id: number): Observable<any> {
 getAppointmentsForLoggedInDoctor(): Observable<Appointment[]> {
   return this.http.get<Appointment[]>(`${this.baseUrl}/doctor/appointments`);
 }
-getAppointmentsForLoggedInPatient(): Observable<{ statuscode: number, message: string, data: Appointment[] }> {
+getAppointmentsForLoggedInPatient(): Observable<{
+  statuscode: number,
+  message: string,
+  data: Appointment[]
+}> {
+
   const token = localStorage.getItem('token');
+
   const headers = new HttpHeaders({
     Authorization: `Bearer ${token}`
   });
 
-  return this.http.get<{ statuscode: number, message: string, data: Appointment[] }>(
-    `${this.baseUrl}/patient/appointments`, { headers }
+  return this.http.get<{
+    statuscode: number,
+    message: string,
+    data: Appointment[]
+  }>(
+    'http://localhost:8081/api/patients/appointments',
+    { headers }
   );
 }
+
 
 getAvailableSlots(doctorId: number, date: string): Observable<any[]> {
   return this.http.get<any[]>(
@@ -74,6 +88,9 @@ getAvailableSlots(doctorId: number, date: string): Observable<any[]> {
 }
 
 
+cancelAppointment(id: number) {
+  return this.http.post(`${this.baseUrl}/${id}/cancel`, {});
+}
 
 
 }

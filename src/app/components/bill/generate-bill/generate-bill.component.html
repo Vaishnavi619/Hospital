@@ -1,54 +1,86 @@
 <app-back-button></app-back-button>
 <div class="container mt-4">
-  <h2>Generate Bill</h2>
-  <form [formGroup]="billForm" (ngSubmit)="onSubmit()">
-    
-    <!-- Patient Dropdown -->
-    <div class="mb-3">
-      <label class="form-label">Select Patient</label>
-      <select class="form-select" formControlName="patientId" required>
-        <option value="" disabled selected>Select Patient</option>
-        <option *ngFor="let patient of patients" [value]="patient.patientId">
-          {{ patient.fullName }}
-        </option>
-      </select>
-    </div>
+  <div class="card shadow-sm p-4 rounded-4">
+    <h2 class="text-center text-primary mb-4">Generate Bill</h2>
 
-    <!-- Prescription Diagnosis Dropdown -->
-    <div class="mb-3">
-  <label for="diagnosis" class="form-label">Diagnosis</label>
-  <select
-    id="diagnosis"
-    class="form-select"
-    formControlName="prescriptionId"
-  >
-    <option value="" disabled selected>Select Diagnosis</option>
-    <option *ngFor="let p of prescriptions" [value]="p.prescriptionId">
-      {{ p.diagnosis }}
-    </option>
-  </select>
-</div>
+    <form [formGroup]="billForm" (ngSubmit)="onSubmit()">
 
+      <!-- Patient Dropdown -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Select Patient</label>
+        <select
+          class="form-select"
+          formControlName="patientId"
+          (change)="onPatientChange($event)"
+          required
+        >
+          <option value="" disabled>Select Patient</option>
+          <option *ngFor="let patient of patients" [value]="patient.patientId">
+            {{ patient.fullName }}
+          </option>
+        </select>
+      </div>
 
-    <!-- Consultation Fee Input -->
-    <div class="mb-3">
-      <label for="consultationFee" class="form-label">Consultation Fee</label>
-      <input
-        type="number"
-        id="consultationFee"
-        class="form-control"
-        formControlName="consultationFee"
-        min="0"
-        required
-      />
-    </div>
+      <!-- Prescription Dropdown -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Select Prescription</label>
+        <select
+          class="form-select"
+          formControlName="prescriptionId"
+          (change)="onPrescriptionChange($event)"
+          required
+        >
+          <option value="">-- Select Prescription --</option>
+          <option *ngFor="let p of prescriptions" [value]="p.id">
+            {{ p.diagnosis }} (ID: {{ p.id }})
+          </option>
+        </select>
+      </div>
 
-    <!-- Total (Optional Display) -->
-    <div *ngIf="selectedPrescription">
-      <p><strong>Medicine Price:</strong> ₹{{ selectedPrescription.medicinePrice }}</p>
-      <p><strong>Total (Est.):</strong> ₹{{ selectedPrescription.medicinePrice + billForm.value.consultationFee }}</p>
-    </div>
+      <!-- Consultation Fee Input -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Consultation Fee</label>
+        <input
+          type="number"
+          class="form-control"
+          formControlName="consultationFee"
+          (input)="updateTotal()"
+          min="0"
+          required
+        />
+      </div>
 
-    <button class="btn btn-primary" [disabled]="billForm.invalid">Generate Bill</button>
-  </form>
+      <!-- Medicine Charges (auto) -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Medicine Charges (auto)</label>
+        <input
+          type="number"
+          class="form-control"
+          [value]="medicineCharges"
+          readonly
+        />
+      </div>
+
+      <!-- Total Amount -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Total Amount</label>
+        <input
+          type="number"
+          class="form-control"
+          [value]="totalAmount"
+          readonly
+        />
+      </div>
+
+      <div class="text-center">
+        <button
+          type="submit"
+          class="btn btn-primary px-5 mt-3"
+          [disabled]="billForm.invalid"
+        >
+          ✅ Generate Bill
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

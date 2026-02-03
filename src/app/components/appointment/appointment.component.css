@@ -1,3 +1,92 @@
-button {
-  border-radius: 8px;
+.appointments-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc, #eef2f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.appointments-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 50px 40px;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.page-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #15803d;
+  margin-bottom: 10px;
+}
+
+.page-subtitle {
+  color: #6b7280;
+  margin-bottom: 50px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.action-tile {
+  border-radius: 20px;
+  padding: 35px 25px;
+  background: #f9fafb;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-tile:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+}
+
+.action-tile .icon {
+  font-size: 44px;
+  margin-bottom: 15px;
+}
+
+.action-tile h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.action-tile p {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 22px;
+}
+
+/* Buttons */
+.tile-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  text-decoration: none;
+  color: white;
+  transition: opacity 0.3s ease;
+}
+
+.tile-btn:hover {
+  opacity: 0.9;
+}
+
+/* Color accents */
+.schedule .tile-btn {
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+}
+
+.view .tile-btn {
+  background: linear-gradient(to right, #16a34a, #22c55e);
 }

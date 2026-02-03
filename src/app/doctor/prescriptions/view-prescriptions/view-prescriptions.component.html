@@ -15,47 +15,64 @@
 
   <!-- 📋 Table -->
   <div class="table-responsive">
-    <table class="table table-sm table-bordered table-striped align-middle text-center shadow-sm" style="font-size: 0.85rem;">
+    <table class="table table-bordered table-striped align-middle text-center shadow-sm">
       <thead class="table-dark">
         <tr>
-          <th>#</th>
+          <th>SL No</th>
           <th>Diagnosis</th>
-          <th>Advice</th>
           <th>Date</th>
           <th>Medicines</th>
-          <th>Price (₹)</th>
-          <th>Dosage</th>
-          <th>Days</th>
-          <th>App.ID</th>
           <th>Patient</th>
           <th>Actions</th>
         </tr>
       </thead>
 
       <tbody *ngIf="paginatedPrescriptions.length > 0; else noPrescriptions">
-        <tr *ngFor="let prescription of paginatedPrescriptions; let i = index">
+        <tr *ngFor="let p of paginatedPrescriptions; let i = index">
           <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
-          <td>{{ prescription.diagnosis }}</td>
-          <td>{{ prescription.advice || '-' }}</td>
-          <td>{{ prescription.date }}</td>
-          <td>{{ prescription.medicineName || 'N/A' }}</td>
-          <td>₹{{ prescription.medicinePrice || 0 }}</td>
-          <td>{{ prescription.dosage }}</td>
-          <td>{{ prescription.durationDays }}</td>
-          <td>{{ prescription.appointment?.appointmentId }}</td>
-          <td>{{ prescription.appointment?.patient?.fullName || 'N/A' }}</td>
-          <td>
-            <div class="d-flex flex-column gap-1">
-              <button class="btn btn-warning btn-sm"
-                      [routerLink]="['/doctor/prescriptions/update', prescription.prescriptionId]">
-                update
-              </button>
-              <button class="btn btn-outline-danger btn-sm"
-                      (click)="deletePrescription(prescription.prescriptionId)">
-                delete
-              </button>
-            </div>
+          <td>{{ p.diagnosis }}</td>
+          <td>{{ p.date }}</td>
+          <td class="text-start">
+            <table class="table table-sm table-bordered mb-0">
+              <thead>
+                <tr>
+                  <th>Medicine</th>
+                  <th>Dosage</th>
+                  <th>Morning</th>
+                  <th>Noon</th>
+                  <th>Evening</th>
+                  <th>Price (₹)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let med of p.medicines">
+                  <td>{{ med.medicineName }}</td>
+                  <td>{{ med.dosage }}</td>
+                  <td>{{ med.morning ? '✔️' : '-' }}</td>
+                  <td>{{ med.afternoon ? '✔️' : '-' }}</td>
+                  <td>{{ med.night ? '✔️' : '-' }}</td>
+                  <td>{{ med.price }}</td>
+                </tr>
+              </tbody>
+            </table>
           </td>
+          <td>{{ p.appointment?.patient?.fullName || 'N/A' }}</td>
+          <td>
+  <div class="d-flex flex-column gap-1">
+    <!-- 📝 Update button -->
+    <button class="btn btn-warning btn-sm"
+            [routerLink]="['/doctor/prescriptions/update', p.id]">
+      Update
+    </button>
+
+    <!-- 🗑 Delete button -->
+    <button class="btn btn-outline-danger btn-sm"
+            (click)="deletePrescription(p.id)">
+      Delete
+    </button>
+  </div>
+</td>
+
         </tr>
       </tbody>
     </table>
@@ -63,19 +80,13 @@
 
   <!-- 📄 Pagination -->
   <div class="text-center mt-3" *ngIf="filteredPrescriptions.length > pageSize">
-    <button class="btn btn-outline-secondary me-2" (click)="prevPage()" [disabled]="currentPage === 1">
-      ← Prev
-    </button>
+    <button class="btn btn-outline-secondary me-2" (click)="prevPage()" [disabled]="currentPage === 1">← Prev</button>
     <span class="fw-semibold">Page {{ currentPage }} of {{ totalPages }}</span>
-    <button class="btn btn-outline-secondary ms-2" (click)="nextPage()" [disabled]="currentPage === totalPages">
-      Next →
-    </button>
+    <button class="btn btn-outline-secondary ms-2" (click)="nextPage()" [disabled]="currentPage === totalPages">Next →</button>
   </div>
 
   <!-- ❗ No Data -->
   <ng-template #noPrescriptions>
-    <div class="alert alert-warning text-center mt-4">
-      No prescriptions found.
-    </div>
+    <div class="alert alert-warning text-center mt-4">No prescriptions found.</div>
   </ng-template>
 </div>

@@ -20,28 +20,23 @@ export class PatientViewAppointmentComponent implements OnInit {
   constructor(private http: HttpClient,private appointmentService:AppointmentService) {}
 
   ngOnInit(): void {
-    this.appointmentService.getAppointmentsForLoggedInPatient().subscribe({
-      next: (response) => {
-        console.log("✅ Loaded patient appointments:", response);
-        this.appointments = response.data;// ✅ make sure you're assigning response.data
-      },
-      error: (err) => {
-        console.error("❌ Error loading appointments:", err);
-      }
-    });
-  }
+  this.loadPatientAppointments();
+}
 
 
-  loadAppointments(): void {
-    this.http.get<any>('http://localhost:8081/api/appointments').subscribe({
-      next: (res) => {
-        this.appointments = res.data;
-      },
-      error: (err) => {
-        console.error("Error fetching appointments", err);
-      }
-    });
-  }
+
+loadPatientAppointments(): void {
+  this.appointmentService.getAppointmentsForLoggedInPatient().subscribe({
+    next: (response) => {
+      console.log("✅ Loaded patient appointments:", response);
+      this.appointments = response.data || [];
+    },
+    error: (err) => {
+      console.error("❌ Error loading appointments:", err);
+    }
+  });
+}
+
   get filteredAppointments(): any[] {
     const search = this.searchText.toLowerCase();
     return this.appointments.filter(appt =>
@@ -68,4 +63,23 @@ export class PatientViewAppointmentComponent implements OnInit {
   prevPage(): void {
     if (this.currentPage > 1) this.currentPage--;
   }
+
+  cancelAppointment(appointmentId: number) {
+  if (!confirm("Are you sure you want to cancel this appointment?")) return;
+
+  // This calls the backend cancelAppointment(int appointmentId, int loggedInUserId)
+  this.appointmentService.cancelAppointment(appointmentId).subscribe({
+    next: (res) => {
+      alert("✅ Appointment cancelled successfully!");
+      // This refresh ensures the UI shows 'Cancelled' immediately
+      this.loadPatientAppointments(); 
+    },
+    error: (err) => {
+      console.error("Cancellation error:", err);
+      alert(err.error?.message || "❌ Failed to cancel appointment");
+    }
+  });
 }
+}
+
+

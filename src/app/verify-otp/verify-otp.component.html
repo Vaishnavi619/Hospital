@@ -1,26 +1,39 @@
-<app-back-button></app-back-button>
-<div class="container mt-5">
-  <div class="row justify-content-center">
-    <div class="col-md-5">
-      <div class="card shadow p-4">
-        <h2 class="text-center text-primary mb-4">Enter OTP</h2>
+<div class="login-wrapper d-flex align-items-center justify-content-center">
+  <div class="container">
+    <div class="row justify-content-center shadow-lg rounded-4 overflow-hidden bg-white g-0" style="min-height: 550px;">
+      
+      <div class="col-lg-5 d-none d-lg-flex flex-column justify-content-center p-5 text-white bg-primary text-center position-relative">
+        <div class="mb-4">
+           <i class="bi bi-patch-check display-1 text-white-50"></i>
+        </div>
+        <h2 class="fw-bold">Almost There!</h2>
+        <p class="opacity-75">We've sent a 6-digit verification code to your email. Enter it here to access your CityCare dashboard.</p>
+      </div>
 
-        <form (ngSubmit)="verifyOtp()">
-          <div class="mb-3">
-            <label for="otp" class="form-label">OTP</label>
-            <input
-              type="text"
-              class="form-control"
-              id="otp"
-              [(ngModel)]="otp"
-              name="otp"
-              placeholder="Enter the OTP sent to email"
-              required
-            />
-          </div>
+      <div class="col-lg-7 p-4 p-md-5 position-relative bg-light-subtle">
+        <app-back-button class="position-absolute top-0 end-0 m-3"></app-back-button>
+        
+        <div class="form-content mt-4">
+          <h2 class="fw-bold text-dark mb-1">Verify OTP</h2>
+          <p class="text-muted mb-4">Code sent to: <span class="text-primary fw-semibold">{{displayEmail}}</span></p>
 
-          <button type="submit" class="btn btn-primary w-100">Verify OTP</button>
-        </form>
+          <form (ngSubmit)="verifyOtp()">
+            <div class="otp-input-container mb-4">
+              <input 
+                type="text" 
+                class="form-control otp-styled-input text-center" 
+                [(ngModel)]="otpCode" 
+                name="otp" 
+                placeholder="- - - - - - " 
+                maxlength="6" 
+                required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 shadow py-3 fw-bold transition-all">
+              Verify & Login <i class="bi bi-shield-lock ms-2"></i>
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </div>

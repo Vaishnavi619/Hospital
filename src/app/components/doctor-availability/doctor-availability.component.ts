@@ -41,7 +41,22 @@ export class DoctorAvailabilityComponent implements OnInit {
     private router: Router,
     private availabilityService: DoctorAvailabilityService
   ) {}
+// Add these properties to your class
+hours: string[] = ['01','02','03','04','05','06','07','08','09','10','11','12'];
+minutes: string[] = ['00','15','30','45'];
+periods: string[] = ['AM', 'PM'];
 
+// Form models for the dropdowns
+startModel = { h: '09', m: '00', p: 'AM' };
+endModel = { h: '05', m: '00', p: 'PM' };
+
+// HELPER: Convert the dropdown selection back to 24h for your API
+convertTo24h(h: string, m: string, p: string): string {
+  let hour = parseInt(h);
+  if (p === 'PM' && hour < 12) hour += 12;
+  if (p === 'AM' && hour === 12) hour = 0;
+  return `${hour.toString().padStart(2, '0')}:${m}`;
+}
   ngOnInit(): void {
     this.doctorId = Number(this.route.snapshot.paramMap.get('doctorId') || this.route.snapshot.paramMap.get('id'));
     if (!this.doctorId) {
@@ -53,23 +68,23 @@ export class DoctorAvailabilityComponent implements OnInit {
   }
 
   // Load rows for this doctor
-  loadAvailabilities(): void {
+ loadAvailabilities(): void {
     this.loading = true;
     this.availabilityService.getAvailabilityByDoctor(this.doctorId).subscribe({
       next: (rows) => {
+        // Sort and assign
         this.availabilities = this.sortAvailabilities(rows || []);
         this.loading = false;
       },
       error: (err) => {
-        console.error('Failed to fetch availabilities', err);
         this.loading = false;
-        alert('Failed to load availability.');
       }
     });
   }
-
   // Add new row
   addAvailability(): void {
+    this.newAvailability.startTime = this.convertTo24h(this.startModel.h, this.startModel.m, this.startModel.p);
+  this.newAvailability.endTime = this.convertTo24h(this.endModel.h, this.endModel.m, this.endModel.p);
     if (!this.newAvailability.dayOfWeek || !this.newAvailability.startTime || !this.newAvailability.endTime) {
       alert('Please select day, start time, and end time.');
       return;
@@ -167,5 +182,14 @@ export class DoctorAvailabilityComponent implements OnInit {
       if (d !== 0) return d;
       return a.startTime.localeCompare(b.startTime);
     });
+  }
+
+  formatTime12h(time: string): string {
+    if (!time) return '';
+    const [hours, minutes] = time.split(':');
+    let h = parseInt(hours);
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return `${h}:${minutes} ${ampm}`;
   }
 }

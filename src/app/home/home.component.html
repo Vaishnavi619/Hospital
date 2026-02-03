@@ -1,11 +1,107 @@
-<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light">
-  <div class="text-center border rounded p-5 shadow-sm bg-white">
-    <h1 class="mb-3 fw-bold text-primary">Hospital Management System</h1>
-    <p class="mb-4 text-muted fs-5">Simplifying healthcare with efficient patient, doctor, and appointment management.</p>
-
-    <div class="d-flex justify-content-center gap-3">
-      <button class="btn btn-primary px-4" (click)="goToSignUp()">Sign Up</button>
-      <button class="btn btn-outline-secondary px-4" (click)="goToSignIn()">Sign In</button>
+<section class="hero-section d-flex align-items-center">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 animate__animated animate__fadeInLeft">
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3">24/7 Premium Healthcare</span>
+        <h1 class="display-3 fw-bold text-dark mb-4">Your Health. <br><span class="text-primary">Our Priority.</span></h1>
+        <p class="lead text-secondary mb-5">
+          Experience world-class medical care with our team of expert doctors. 
+          Modern technology, trusted service, and compassionate care — all in one place.
+        </p>
+        <div class="d-flex gap-3">
+           <button class="btn btn-primary btn-lg px-5 shadow-sm fw-bold" (click)="goToSignUp()">Sign Up</button>
+      <button class="btn btn-outline-primary btn-lg px-5 fw-bold" (click)="goToSignIn()">Sign In</button>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block animate__animated animate__zoomIn">
+        <div class="hero-image-wrapper">
+          <img src="https://img.freepik.com/free-photo/successful-medical-team_329181-9252.jpg" alt="Medical Team" class="img-fluid rounded-4 shadow-lg">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="container action-cards">
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-4">
+      <div class="action-card shadow-sm p-4 text-center bg-white border-0 h-100">
+        <div class="icon-circle bg-primary-subtle text-primary mb-3 mx-auto">
+          <i class="bi bi-calendar-check fs-3"></i>
+        </div>
+        <h4>Book Appointment</h4>
+        <p class="text-muted small">Schedule a visit with our specialists in minutes.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="action-card shadow-sm p-4 text-center bg-white border-0 h-100">
+        <div class="icon-circle bg-success-subtle text-success mb-3 mx-auto">
+          <i class="bi bi-person-badge fs-3"></i>
+        </div>
+        <h4>Find a Doctor</h4>
+        <p class="text-muted small">Browse our directory of world-class specialists.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="action-card shadow-sm p-4 text-center bg-white border-0 h-100">
+        <div class="icon-circle bg-danger-subtle text-danger mb-3 mx-auto">
+          <i class="bi bi-telephone-outbound fs-3"></i>
+        </div>
+        <h4>Emergency Care</h4>
+        <p class="text-muted small">Immediate 24/7 assistance for critical situations.</p>
+      </div>
     </div>
   </div>
 </div>
+<footer class="bg-dark text-white pt-5 pb-4 mt-5">
+  <div class="container text-center text-md-start">
+    <div class="row text-center text-md-start">
+      
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-primary">HealthPlus</h5>
+        <p class="small text-secondary">
+          Providing world-class healthcare with expert doctors and modern technology. 
+          Your wellness is our lifelong commitment.
+        </p>
+      </div>
+
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-primary">Services</h5>
+        <p><a href="#" class="text-white-50 text-decoration-none small">Diagnostics</a></p>
+        <p><a href="#" class="text-white-50 text-decoration-none small">Treatment</a></p>
+        <p><a href="#" class="text-white-50 text-decoration-none small">Surgery</a></p>
+        <p><a href="#" class="text-white-50 text-decoration-none small">Emergency</a></p>
+      </div>
+
+      <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-primary">Contact</h5>
+        <p class="small"><i class="bi bi-geo-alt-fill me-2"></i> 123 Healthcare Way, NY</p>
+<p class="small"><i class="bi bi-envelope-fill me-2"></i> support&#64;healthplus.com</p>        <p class="small"><i class="bi bi-telephone-fill me-2"></i> +1 234 567 890</p>
+      </div>
+
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3 text-center">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-primary">Follow Us</h5>
+        <div class="d-flex justify-content-center gap-3 fs-4">
+          <a href="#" class="text-white-50"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="mb-4 mt-5 border-secondary opacity-25">
+
+    <div class="row align-items-center">
+      <div class="col-md-7 col-lg-8">
+        <p class="small mb-0 text-white-50 text-center text-md-start">
+          © {{currentYear}} <strong>HealthPlus</strong>. All rights reserved.
+        </p>
+      </div>
+      <div class="col-md-5 col-lg-4">
+        <div class="text-center text-md-end">
+          <a href="#" class="text-white-50 text-decoration-none small me-3">Privacy Policy</a>
+          <a href="#" class="text-white-50 text-decoration-none small">Terms</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

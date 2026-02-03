@@ -1,7 +1,98 @@
-<app-back-button></app-back-button>
-<div class="container py-5">
-  <h2 class="text-primary text-center">Contact Us</h2>
-  <p class="lead text-center">
-    You can reach us at <strong>support&#64;hospital.com</strong> or call <strong>+91-9876543210</strong>
-  </p>
+<section class="contact-header bg-primary text-white py-5 mb-5">
+  <div class="container">
+    <app-back-button></app-back-button>
+    <div class="text-center">
+      <h1 class="display-5 fw-bold">Get In Touch</h1>
+      <p class="lead">We are here to assist you 24/7. Reach out for appointments or queries.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container mb-5">
+  <div class="row g-5">
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm p-4 p-md-5">
+        
+        @if (!isSubmitted) {
+          <h3 class="mb-4 text-dark fw-bold animate__animated animate__fadeIn">Send us a Message</h3>
+          <form (submit)="submitMessage(); $event.preventDefault()" class="animate__animated animate__fadeIn">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-floating mb-3">
+                  <input type="text" class="form-control" id="name" placeholder="Full Name" required>
+                  <label for="name">Full Name</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating mb-3">
+                  <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                  <label for="email">Email Address</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-floating mb-3">
+              <select class="form-select" id="dept">
+                <option selected>General Inquiry</option>
+                <option>Appointment Booking</option>
+                <option>Billing & Insurance</option>
+                <option>Diagnostic Reports</option>
+              </select>
+              <label for="dept">How can we help?</label>
+            </div>
+            <div class="form-floating mb-4">
+              <textarea class="form-control" placeholder="Leave a message here" id="message" style="height: 150px" required></textarea>
+              <label for="message">Your Message</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm fw-bold">Send Message</button>
+          </form>
+        } @else {
+          <div class="text-center py-5 animate__animated animate__zoomIn">
+            <div class="mb-4">
+              <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+            </div>
+            <h2 class="fw-bold text-dark">Message Sent!</h2>
+            <p class="text-secondary mb-4">
+              Thank you for contacting CityCare Hospital. <br>
+              We have received your message and will respond shortly.
+            </p>
+            <button (click)="resetForm()" class="btn btn-outline-primary rounded-pill px-4">
+              Send Another Message
+            </button>
+          </div>
+        }
+
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="d-flex flex-column gap-4">
+        <div class="contact-info-item d-flex align-items-center shadow-sm p-3 bg-white rounded-3">
+          <div class="icon-box bg-primary-subtle text-primary me-3">
+            <i class="bi bi-geo-alt-fill"></i>
+          </div>
+          <div>
+            <h6 class="mb-0 fw-bold">Our Location</h6>
+            <small class="text-muted">123 Health Ave, Medical District, NY</small>
+          </div>
+        </div>
+
+        <div class="contact-info-item d-flex align-items-center shadow-sm p-3 bg-white rounded-3">
+          <div class="icon-box bg-success-subtle text-success me-3">
+            <i class="bi bi-telephone-fill"></i>
+          </div>
+          <div>
+            <h6 class="mb-0 fw-bold">Emergency Call</h6>
+            <small class="text-muted">+91-9876543210 (24/7)</small>
+          </div>
+        </div>
+
+        <div class="map-container shadow-sm rounded-3 overflow-hidden" style="height: 250px;">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.4221991274733!2d-73.985428!3d40.748817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1647450000000!5m2!1sen!2sus" 
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

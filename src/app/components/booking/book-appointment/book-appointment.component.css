@@ -1,0 +1,69 @@
+.booking-container { background-color: #f0f2f5; min-height: 100vh; }
+
+.doctor-card { cursor: pointer; transition: 0.3s; border-radius: 12px; }
+.doctor-card:hover { transform: scale(1.02); background: #fff; }
+.active-doc { background: #0d6efd !important; color: white !important; }
+.active-doc .text-muted { color: #e0e0e0 !important; }
+
+.doc-avatar {
+    width: 45px; height: 45px; background: #dee2e6; color: #495057;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; font-weight: bold; font-size: 1.2rem;
+}
+.active-doc .doc-avatar { background: rgba(255,255,255,0.2); color: white; }
+
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
+.slot-pill {
+    background: white; border: 1px solid #dee2e6; border-radius: 8px;
+    padding: 10px; font-size: 0.9rem; transition: 0.2s;
+}
+.slot-pill:hover { border-color: #0d6efd; color: #0d6efd; }
+.selected-slot { background: #0d6efd !important; color: white !important; border-color: #0d6efd !important; }
+
+.form-control:focus { box-shadow: none; border-color: #0d6efd; }
+.btn-primary { border-radius: 10px; background: #0d6efd; border: none; }
+
+
+.booking-container { background-color: #f8f9fa; min-height: 100vh; }
+
+/* Doctor Card Styles */
+.doctor-card { cursor: pointer; transition: all 0.25s ease; border: 1px solid transparent !important; }
+.doctor-card:hover { transform: translateY(-3px); background: #ffffff; box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important; }
+.active-doc { background: #0d6efd !important; color: white !important; transform: scale(1.02); }
+.active-doc .text-muted { color: rgba(255,255,255,0.8) !important; }
+
+.doc-avatar {
+    width: 48px; height: 48px; background: #e9ecef; color: #0d6efd;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px; font-weight: 800; font-size: 1.25rem;
+}
+.active-doc .doc-avatar { background: rgba(255,255,255,0.2); color: white; }
+
+/* Slot Grid Styles */
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 12px; }
+.slot-pill {
+    background: white; border: 2px solid #edf2f7; border-radius: 10px;
+    padding: 12px 5px; font-weight: 600; font-size: 0.85rem; transition: 0.2s;
+}
+.slot-pill:hover { border-color: #0d6efd; color: #0d6efd; background: #f0f7ff; }
+.selected-slot { background: #0d6efd !important; color: white !important; border-color: #0d6efd !important; box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3); }
+
+/* Animations */
+.pulse-dot {
+  width: 8px; height: 8px; background-color: #198754; border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(25, 135, 84, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(25, 135, 84, 0); }
+}
+
+.spin { animation: fa-spin 1s infinite linear; }
+@keyframes fa-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.animate-pop { animation: pop 0.3s ease-out; }
+@keyframes pop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+.border-dashed { border-style: dashed !important; border-width: 2px !important; }

@@ -38,8 +38,9 @@
           <td><span class="badge bg-info text-dark">{{ bill.prescription.prescriptionId }}</span></td>
           <td>{{ bill.prescription.diagnosis }}</td>
           <td>₹{{ bill.consultationFee }}</td>
-          <td>₹{{ bill.medicineCharges }}</td>
-          <td><strong class="text-success">₹{{ bill.totalAmount }}</strong></td>
+          <td>₹{{ bill.medicineCharges.toFixed(2) }}</td>
+          <td><strong class="text-success">₹{{ bill.totalAmount.toFixed(2) }}</strong></td>
+
           <td>{{ bill.billDate }}</td>
           <td>
             <button class="btn btn-sm btn-outline-warning me-2" (click)="onEdit(bill.billId)">

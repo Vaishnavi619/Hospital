@@ -1,38 +1,58 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f8f9fa;
-}
 .hero-section {
-    padding: 100px 0;
-    color: white;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+  min-height: 85vh;
+  background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
 }
-.hero-image {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
-    filter: brightness(0.5);
+
+/* Abstract background shapes for a premium look */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: rgba(13, 110, 253, 0.03);
+  border-radius: 50%;
+  z-index: 0;
 }
-.hero-content {
-    position: relative;
-    z-index: 1;
+
+.hero-image-wrapper img {
+  border: 10px solid white;
+  transition: transform 0.5s ease;
 }
-.content-section {
-    padding: 80px 0;
+
+.hero-image-wrapper:hover img {
+  transform: scale(1.02);
 }
-.feature-icon {
-    font-size: 3rem;
-    color: #0d6efd;
+
+.action-cards {
+  margin-top: -60px; /* Pulls cards up into the hero section */
+  position: relative;
+  z-index: 10;
 }
-.footer {
-    background-color: #343a40;
-    color: white;
-    padding: 40px 0;
-    text-align: center;
+
+.action-card {
+  border-radius: 20px;
+  transition: all 0.3s ease;
 }
+
+.action-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+}
+
+.icon-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-primary-subtle { background-color: #e7f1ff; }
+.bg-success-subtle { background-color: #d1e7dd; }
+.bg-danger-subtle { background-color: #f8d7da; }

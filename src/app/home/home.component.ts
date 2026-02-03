@@ -7,6 +7,9 @@ import { Router } from '@angular/router';
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent {
+
+  currentYear: number = new Date().getFullYear();
+
   constructor(private router: Router) {}
 
   goToSignUp() {

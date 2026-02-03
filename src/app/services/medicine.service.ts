@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpEvent, HttpHeaders, HttpRequest } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { Medicine } from '../models/medicine';
 
@@ -28,19 +28,17 @@ export class MedicineService {
     });
   }
 
-  getAllMedicines(): Observable<Medicine[]> {
-  return this.http.get<any>(`${this.baseUrl}`).pipe(
-    map(response => response.data ? response.data : response) // handle both cases
-  );
+  getAllMedicines(): Observable<any[]> {
+    return this.http.get<any[]>(this.baseUrl).pipe(
+      map((res: any) => res.data ?? res)   // ✅ handle wrapped or plain list
+    );
+  }
+
+  getMedicineById(id: number): Observable<any> {
+  return this.http.get<any>(`http://localhost:8081/api/medicines/${id}`);
 }
 
 
-  // ✅ Get Medicine by ID
-  getMedicineById(id: number): Observable<Medicine> {
-    return this.http.get<Medicine>(`${this.baseUrl}/${id}`, {
-      headers: this.getAuthHeaders()
-    });
-  }
 
   // ✅ Update Medicine
   updateMedicine(id: number, medicine: Medicine): Observable<Medicine> {
@@ -57,21 +55,21 @@ export class MedicineService {
   }
 
   // ✅ Bulk Upload Medicines via CSV
-  uploadMedicines(file: File): Observable<string> {
-    const token = localStorage.getItem('token');
-    let headers = new HttpHeaders();
-    if (token) {
-      headers = headers.set('Authorization', `Bearer ${token}`);
-    }
-
+  uploadMedicines(file: File): Observable<HttpEvent<any>> {
     const formData = new FormData();
     formData.append('file', file);
 
-    return this.http
-      .post(`${this.baseUrl}/upload-medicines`, formData, {
-        headers,
+    // Use HttpRequest to track progress
+    const req = new HttpRequest(
+      'POST',
+      `${this.baseUrl}/upload-medicines`,
+      formData,
+      {
+        reportProgress: true,
         responseType: 'json'
-      })
-      .pipe(map((res: any) => res.data)); // ✅ Extract success message only
+      }
+    );
+
+    return this.http.request(req);
   }
 }

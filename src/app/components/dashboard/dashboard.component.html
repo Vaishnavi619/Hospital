@@ -1,69 +1,103 @@
-<app-back-button></app-back-button>
-<div class="container py-5">
-  <h2 class="text-center text-primary mb-4">Welcome, {{ role }}</h2>
+<div class="app-layout">
+  <nav class="sidebar shadow-lg">
+    <div class="sidebar-header">
+      <i class="bi bi-heart-pulse-fill fs-2 text-primary"></i>
+      <span class="brand-name text-dark">CityCare</span>
+    </div>
 
-  <!-- ADMIN Section -->
-  <div *ngIf="role === 'ADMIN'" class="row g-4 justify-content-center">
-    <div class="col-md-4" *ngFor="let item of adminItems">
-      <div class="card shadow-sm border-primary h-100 text-center">
-        <div class="card-body">
-          <i class="bi bi-person-badge fs-1 text-primary mb-3"></i>
-          <h5 class="card-title">{{ item.label }}</h5>
-          <a [routerLink]="item.link" class="btn btn-outline-primary mt-2 w-100">Go</a>
-        </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard" class="nav-item active">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span class="link-text">Dashboard</span>
+      </a>
+
+      @if (role === 'ADMIN') {
+        <a *ngFor="let item of adminItems" [routerLink]="item.link" class="nav-item">
+          <i class="bi bi-shield-check"></i>
+          <span class="link-text">{{ item.label }}</span>
+        </a>
+      }
+      @if (role === 'RECEPTIONIST') {
+        <a *ngFor="let item of receptionistItems" [routerLink]="item.link" class="nav-item">
+          <i class="bi bi-person-badge"></i>
+          <span class="link-text">{{ item.label }}</span>
+        </a>
+      }
+    </div>
+
+    <div class="sidebar-footer">
+      <a (click)="onLogout()" class="nav-item logout-link">
+        <i class="bi bi-box-arrow-left"></i>
+        <span class="link-text">Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="dashboard-wrapper container py-5">
+      
+      <div class="text-center mb-5 animate__animated animate__fadeIn">
+        <span class="badge rounded-pill bg-soft-primary text-primary px-3 py-2 mb-3 fw-bold letter-spacing">
+          AUTHORIZED ACCESS: {{ role }}
+        </span>
+        <h1 class="display-5 fw-bold text-dark">{{ role | titlecase }} Control Center</h1>
+        <p class="text-muted">Efficiently manage hospital resources and patient care.</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        
+        @if (role === 'ADMIN') {
+          <div class="col-xl-4 col-md-6 animate__animated animate__fadeInUp" *ngFor="let item of adminItems">
+            <div class="glass-card admin-variant">
+              <div class="icon-box"><i class="bi bi-gear-wide-connected"></i></div>
+              <h4>{{ item.label }}</h4>
+              <p class="text-muted">High-level management and data monitoring for {{ item.label.toLowerCase() }}.</p>
+              <a [routerLink]="item.link" class="btn-action">Open Module <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        }
+
+        @if (role === 'DOCTOR') {
+          <div class="col-xl-4 col-md-6 animate__animated animate__fadeInUp">
+            <div class="glass-card doctor-variant">
+              <div class="icon-box"><i class="bi bi-calendar-event"></i></div>
+              <h4>Appointments</h4>
+              <p class="text-muted">Review your scheduled consultations and medical rounds.</p>
+              <a routerLink="/doctor/view-appointments" class="btn-action">Check Schedule <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-xl-4 col-md-6 animate__animated animate__fadeInUp">
+            <div class="glass-card doctor-variant">
+              <div class="icon-box"><i class="bi bi-file-earmark-medical"></i></div>
+              <h4>Prescriptions</h4>
+              <p class="text-muted">Issue and manage digital prescriptions for patients.</p>
+              <a routerLink="/doctor/prescriptions" class="btn-action">View Records <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        }
+
+        @if (role === 'RECEPTIONIST') {
+          <div class="col-xl-4 col-md-6 animate__animated animate__fadeInUp" *ngFor="let item of receptionistItems">
+            <div class="glass-card receptionist-variant">
+              <div class="icon-box"><i class="bi bi-hospital"></i></div>
+              <h4>{{ item.label }}</h4>
+              <p class="text-muted">Patient onboarding and operational management for {{ item.label.toLowerCase() }}.</p>
+              <a [routerLink]="item.link" class="btn-action">Go to Panel <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        }
+
+        @if (role === 'PATIENT') {
+          <div class="col-xl-4 col-md-6 animate__animated animate__fadeInUp" *ngFor="let item of patientItems">
+            <div class="glass-card patient-variant">
+              <div class="icon-box"><i class="bi bi-person-heart"></i></div>
+              <h4>{{ item.label }}</h4>
+              <p class="text-muted">Access your personal healthcare journey and {{ item.label.toLowerCase() }}.</p>
+              <a [routerLink]="item.link" class="btn-action">View My Data <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        }
       </div>
     </div>
-  </div>
-
-  <!-- DOCTOR Section -->
-<div *ngIf="role === 'DOCTOR'" class="row g-4 justify-content-center">
-  <!-- View Appointments -->
-  <div class="col-md-4">
-    <div class="card shadow-sm border-warning h-100 text-center">
-      <div class="card-body">
-        <i class="bi bi-calendar-check fs-1 text-warning mb-3"></i>
-        <h5 class="card-title">View Appointments</h5>
-        <a routerLink="/doctor/view-appointments" class="btn btn-outline-warning mt-2 w-100">Go</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Prescriptions -->
-  <div class="col-md-4">
-    <div class="card shadow-sm border-success h-100 text-center">
-      <div class="card-body">
-        <i class="bi bi-file-earmark-medical fs-1 text-success mb-3"></i>
-        <h5 class="card-title">Prescriptions</h5>
-        <a routerLink="/doctor/prescriptions" class="btn btn-outline-success mt-2 w-100">Go</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-  <!-- RECEPTIONIST Section -->
-  <div *ngIf="role === 'RECEPTIONIST'" class="row g-4 justify-content-center">
-    <div class="col-md-4" *ngFor="let item of receptionistItems">
-      <div class="card shadow-sm border-success h-100 text-center">
-        <div class="card-body">
-          <i class="bi bi-building fs-1 text-success mb-3"></i>
-          <h5 class="card-title">{{ item.label }}</h5>
-          <a [routerLink]="item.link" class="btn btn-outline-success mt-2 w-100">Go</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PATIENT Section -->
-  <div *ngIf="role === 'PATIENT'" class="row g-4 justify-content-center">
-    <div class="col-md-4" *ngFor="let item of patientItems">
-      <div class="card shadow-sm border-info h-100 text-center">
-        <div class="card-body">
-          <i class="bi bi-heart-pulse fs-1 text-info mb-3"></i>
-          <h5 class="card-title">{{ item.label }}</h5>
-          <a [routerLink]="item.link" class="btn btn-outline-info mt-2 w-100">Go</a>
-        </div>
-      </div>
-    </div>
-  </div>
+  </main>
 </div>

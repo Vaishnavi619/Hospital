@@ -1,27 +1,42 @@
 <app-back-button></app-back-button>
+
 <div class="container mt-4" *ngIf="appointmentForm">
   <h3 class="text-center text-success mb-4">Update Appointment</h3>
 
   <form [formGroup]="appointmentForm" (ngSubmit)="updateAppointment()">
-     <div class="mb-3">
-  <label class="form-label">Appointment Date</label>
-  <input
-    type="date"
-    class="form-control"
-    formControlName="appointmentDate"
-    [min]="getTodayDate()"
-    required
-  />
-</div>
 
+    <!-- Date -->
     <div class="mb-3">
-      <label class="form-label">Appointment Time</label>
-      <input type="time" class="form-control" formControlName="appointmentTime">
+      <label class="form-label">Appointment Date</label>
+      <input
+        type="date"
+        class="form-control"
+        formControlName="appointmentDate"
+        [min]="getTodayDate()"
+        required
+      />
     </div>
+
+    <!-- Time Slot Dropdown -->
+    <div class="mb-3">
+      <label class="form-label">Appointment Time Slot</label>
+      <select class="form-select" formControlName="slot" required>
+        <option value="" disabled>-- Select Time Slot --</option>
+        <option *ngFor="let slot of timeSlots" [ngValue]="slot">
+          {{ slot.label }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Reason -->
     <div class="mb-3">
       <label class="form-label">Reason</label>
-      <input type="text" class="form-control" formControlName="reason">
+      <input type="text" class="form-control" formControlName="reason" required />
     </div>
-    <button type="submit" class="btn btn-primary">Update</button>
+
+    <button type="submit" class="btn btn-primary w-100">
+      Update Appointment
+    </button>
+
   </form>
 </div>

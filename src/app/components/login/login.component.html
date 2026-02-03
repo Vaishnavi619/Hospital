@@ -1,28 +1,60 @@
-<app-back-button></app-back-button>
-<div class="container mt-5">
-  <div class="row justify-content-center">
-    <div class="col-md-5">
-      <div class="card shadow p-4">
-        <h2 class="text-center text-primary mb-4">Login via Email OTP</h2>
+<div class="login-wrapper d-flex align-items-center justify-content-center">
+  <div class="container">
+    <div class="row justify-content-center shadow-lg rounded-4 overflow-hidden bg-white g-0" style="min-height: 550px;">
+      
+      <div class="col-lg-5 d-none d-lg-flex flex-column justify-content-center p-5 text-white bg-primary text-center position-relative">
+        <div class="mb-4">
+           <i class="bi bi-shield-check display-1 text-white-50"></i>
+        </div>
+        <h2 class="fw-bold">Secure Access</h2>
+        <p class="opacity-75">Enter your registered email to receive a secure one-time password (OTP). We keep your medical data protected.</p>
+        
+        <div class="position-absolute top-0 start-0 translate-middle rounded-circle bg-white opacity-10" style="width: 200px; height: 200px;"></div>
+      </div>
 
-        <form (ngSubmit)="sendOtp()">
-          <div class="mb-3">
-            <label for="email" class="form-label">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              class="form-control"
-              [(ngModel)]="email"
-              name="email"
-              placeholder="Enter your registered email"
-              required
-            />
-          </div>
+      <div class="col-lg-7 p-4 p-md-5 position-relative bg-light-subtle">
+        <app-back-button class="position-absolute top-0 end-0 m-3"></app-back-button>
+        
+        <div class="form-content mt-4">
+          <h2 class="fw-bold text-dark mb-1">Login</h2>
+          <p class="text-muted mb-4">Verification required to continue</p>
 
-          <button type="submit" class="btn btn-primary w-100">
-            Send OTP
-          </button>
-        </form>
+          <form #otpForm="ngForm" (ngSubmit)="sendOtp()">
+            
+            <div class="form-floating mb-4">
+              <input 
+                type="email" 
+                class="form-control border-0 shadow-sm" 
+                id="email" 
+                [(ngModel)]="email" 
+                name="email" 
+                #uEmail="ngModel"
+                placeholder="Email Address" 
+                required 
+                email>
+              <label for="email">Registered Email Address</label>
+              
+              @if (uEmail.invalid && uEmail.touched) {
+                <small class="text-danger ps-1 mt-1 d-block animate__animated animate__headShake">
+                  Please enter a valid hospital email.
+                </small>
+              }
+            </div>
+
+            <button 
+              type="submit" 
+              [disabled]="otpForm.invalid"
+              class="btn btn-primary btn-lg w-100 rounded-3 shadow py-3 fw-bold transition-all">
+              Send OTP <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+
+            <div class="text-center mt-5">
+              <p class="text-muted small">Don't have an account? 
+                <a routerLink="/register" class="text-primary fw-bold text-decoration-none">Create one</a>
+              </p>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   </div>

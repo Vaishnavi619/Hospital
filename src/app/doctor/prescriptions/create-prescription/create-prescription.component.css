@@ -1,4 +1,93 @@
-.btn-close {
-  font-size: 0.6rem;
-  line-height: 0.5;
+/* Container Background */
+.prescription-page {
+  background: #f8fbff;
+  min-height: 100vh;
+}
+
+/* Custom Back Button */
+.btn-back {
+  color: #6c757d;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+.btn-back:hover {
+  color: #0d6efd;
+  transform: translateX(-5px);
+}
+
+/* Modern Inputs */
+.form-control:focus {
+  background-color: #fff;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+}
+
+/* ng-select Custom Styling */
+.custom-select .ng-select-container {
+  border: none !important;
+  background-color: #f1f4f9 !important;
+  border-radius: 12px !important;
+  min-height: 48px;
+}
+
+.custom-select .ng-dropdown-panel {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.bg-soft-primary {
+  background-color: rgba(13, 110, 253, 0.1) !important;
+}
+
+/* Medicine Cards */
+.medicine-card {
+  transition: transform 0.2s;
+  border: 1px solid transparent;
+}
+.medicine-card:hover {
+  transform: scale(1.01);
+  border-color: #0d6efd;
+}
+
+/* Schedule Toggles */
+.schedule-toggle-group {
+  border: 1px solid #e9ecef;
+}
+
+.form-check-input:checked {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+/* Action Buttons */
+.btn-add-medicine {
+  background: #fff;
+  border: 2px dashed #0d6efd;
+  color: #0d6efd;
+  font-weight: bold;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+.btn-add-medicine:hover {
+  background: #0d6efd;
+  color: white;
+}
+
+.btn-save-prescription {
+  background: linear-gradient(135deg, #0d6efd 0%, #0052cc 100%);
+  border: none;
+  border-radius: 15px;
+  font-weight: bold;
+  color: white;
+}
+
+.btn-remove {
+  background: transparent;
+  border: none;
+  transition: 0.3s;
+}
+.btn-remove:hover {
+  background: #fff0f0;
+  border-radius: 50%;
 }

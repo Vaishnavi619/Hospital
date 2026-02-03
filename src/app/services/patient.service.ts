@@ -83,4 +83,12 @@ searchPatientsByName(name: string): Observable<Patient[]> {
     return this.http.get<Patient[]>(`${this.baseUrl}/search/name/${name}`);
   }
 
+// ✅ Get the currently logged-in patient's profile
+getLoggedInPatient(): Observable<Patient> {
+  return this.http.get<any>(`${this.baseUrl}/appointments`).pipe(
+    map(response => response.data)
+  );
+}
+
+  
 }

@@ -1,0 +1,122 @@
+<div class="booking-container py-5 px-3">
+  <div class="container bg-white shadow-lg rounded-4 overflow-hidden p-0 animate-fade-in">
+    <div class="row g-0">
+      
+      <div class="col-lg-4 border-end bg-light">
+        <div class="p-4">
+          <h5 class="fw-bold mb-4 text-primary">
+            <i class="bi bi-person-badge-fill me-2"></i>Select Specialist
+          </h5>
+          
+          <div *ngIf="loadingDoctors" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="text-muted mt-2 small">Loading specialists...</p>
+          </div>
+
+          <div class="doctor-scroll custom-scrollbar" style="max-height: 550px; overflow-y: auto;">
+            <div *ngFor="let doc of doctors" 
+                 class="card mb-3 doctor-card border-0 shadow-sm"
+                 [class.active-doc]="selectedDoctor?.doctorId === doc.doctorId"
+                 (click)="selectDoctor(doc)">
+              <div class="card-body d-flex align-items-center p-3">
+                <div class="doc-avatar me-3 shadow-sm">{{ doc.doctorName[0] }}</div>
+                <div class="flex-grow-1">
+                  <h6 class="mb-0 fw-bold">{{ doc.doctorName }}</h6>
+                  <small class="text-muted d-block">{{ doc.specialization }}</small>
+                </div>
+                <i class="bi bi-chevron-right small text-muted"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="p-4 p-md-5">
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+              <h4 class="fw-bold mb-0">Confirm Your Slot</h4>
+              <p class="text-muted small mb-0" *ngIf="selectedDoctor">
+                Consultation with <strong>{{ selectedDoctor.doctorName }}</strong>
+              </p>
+              <p class="text-primary small mb-0 mt-1" *ngIf="lastUpdated && !loadingSlots">
+                <i class="bi bi-clock-history me-1"></i> <small>Last synced at {{ lastUpdated }}</small>
+              </p>
+            </div>
+            <button class="btn btn-sm btn-light border shadow-sm px-3" 
+                    [disabled]="!selectedDoctor || loadingSlots"
+                    (click)="fetchSlotsForSelectedDate()">
+              <i class="bi bi-arrow-clockwise me-1" [class.spin]="loadingSlots"></i> 
+              {{ loadingSlots ? 'Refreshing...' : 'Refresh' }}
+            </button>
+          </div>
+
+          <hr class="mb-4 opacity-75">
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-bold small text-uppercase text-secondary">Consultation Date</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0"><i class="bi bi-calendar3"></i></span>
+                <input type="date" class="form-control form-control-lg border-start-0 ps-0" 
+                       [min]="todayDate" [(ngModel)]="selectedDate" (change)="onDateChange($event)">
+              </div>
+            </div>
+            <div class="col-md-6 d-flex align-items-end justify-content-md-end mt-3 mt-md-0">
+               <div class="d-flex align-items-center bg-success bg-opacity-10 px-3 py-2 rounded-pill">
+                  <span class="pulse-dot me-2"></span>
+                  <small class="text-success fw-bold">Live Availability</small>
+               </div>
+            </div>
+          </div>
+
+          <label class="form-label fw-bold small text-uppercase text-secondary mb-3">Available Time Slots</label>
+          
+          <div *ngIf="loadingSlots" class="py-4 text-center">
+            <div class="spinner-grow spinner-grow-sm text-primary me-2"></div>
+            <span class="text-primary fw-medium">Checking live slots...</span>
+          </div>
+          
+          <div class="slot-grid mb-4" *ngIf="!loadingSlots">
+            <div *ngFor="let s of availableSlots" 
+                    type="button"
+                    class="btn slot-pill animate-pop"
+                    [class.selected-slot]="selectedSlot === s"
+                    (click)="selectedSlot = s">
+              {{ s.display }}
+            </div>
+
+            <div *ngIf="!selectedDoctor" class="text-muted italic py-3 px-3 border rounded bg-light border-dashed w-100">
+              <i class="bi bi-info-circle me-2"></i>Please select a specialist from the left to view available timings.
+            </div>
+
+            <div *ngIf="selectedDoctor && availableSlots.length === 0" class="alert alert-warning border-0 shadow-sm w-100">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>No slots available for this date. 
+              <span class="d-block small text-muted mt-1">Note: All current bookings are occupied. Try a different date or specialist.</span>
+            </div>
+          </div>
+
+          <form [formGroup]="bookingForm" (ngSubmit)="submitBooking()">
+            <div class="mb-4">
+              <label class="form-label fw-bold small text-uppercase text-secondary">Reason for Visit</label>
+              <textarea formControlName="reason" class="form-control shadow-sm border-2" rows="3" 
+                        placeholder="Please describe your symptoms briefly..."></textarea>
+              <div *ngIf="bookingForm.get('reason')?.touched && bookingForm.get('reason')?.invalid" class="text-danger small mt-1">
+                Reason is required (min 3 characters).
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg shadow-lg fw-bold py-3 transition-btn"
+                    [disabled]="bookingInProgress || !selectedSlot || bookingForm.invalid">
+              <span *ngIf="!bookingInProgress">Confirm & Book Appointment <i class="bi bi-arrow-right ms-2"></i></span>
+              <span *ngIf="bookingInProgress">
+                <span class="spinner-border spinner-border-sm me-2"></span>Processing...
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

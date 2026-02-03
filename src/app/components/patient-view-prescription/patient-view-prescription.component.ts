@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-patient-view-prescription',
   standalone: true,
-  imports: [CommonModule,BackButtonComponent,FormsModule],
+  imports: [CommonModule, BackButtonComponent, FormsModule],
   templateUrl: './patient-view-prescription.component.html',
   styleUrls: ['./patient-view-prescription.component.css']
 })
@@ -17,13 +17,34 @@ export class PatientViewPrescriptionComponent implements OnInit {
   currentPage: number = 1;
   pageSize: number = 5;
   searchText: string = '';
-  constructor(private http: HttpClient,private prescriptionService:PrescriptionService) {}
+
+  constructor(
+    private http: HttpClient,
+    private prescriptionService: PrescriptionService
+  ) {}
 
   ngOnInit(): void {
+    this.loadPrescriptions();
+  }
+
+  // ✅ Fetch prescriptions for logged-in patient
+  loadPrescriptions(): void {
     this.prescriptionService.getPrescriptionsForLoggedInPatient().subscribe({
       next: (response) => {
         console.log("✅ Loaded patient prescriptions:", response);
-        this.prescriptions = response.data;
+        this.prescriptions = (response.data || []).map((p: any) => {
+          // ✅ Parse medicinesJson into an array
+          if (p.medicinesJson) {
+            try {
+              p.medicines = JSON.parse(p.medicinesJson);
+            } catch {
+              p.medicines = [];
+            }
+          } else {
+            p.medicines = [];
+          }
+          return p;
+        });
       },
       error: (err) => {
         console.error("❌ Error loading prescriptions:", err);
@@ -31,33 +52,17 @@ export class PatientViewPrescriptionComponent implements OnInit {
     });
   }
 
-
-  fetchPrescriptions(): void {
-    this.http.get<any>('http://localhost:8081/api/prescriptions')
-      .subscribe({
-        next: (response) => {
-          this.prescriptions = response.data;
-        },
-        error: (err) => {
-          console.error('Error fetching prescriptions:', err);
-        }
-      });
-  }
-   get filteredPrescriptions(): any[] {
+  // ✅ Search
+  get filteredPrescriptions(): any[] {
     const search = this.searchText.toLowerCase();
     return this.prescriptions.filter(p =>
       p.diagnosis?.toLowerCase().includes(search) ||
-      p.advice?.toLowerCase().includes(search) ||
       p.date?.toLowerCase().includes(search) ||
-      p.medicineName?.toLowerCase().includes(search) ||
-      p.medicinePrice?.toString().includes(search) ||
-      p.dosage?.toString().includes(search) ||
-      p.durationDays?.toString().includes(search) ||
-      p.appointment?.appointmentId?.toString().includes(search) ||
-      p.appointment?.patient?.fullName?.toLowerCase().includes(search)
+      p.appointment?.doctor?.fullName?.toLowerCase().includes(search)
     );
   }
 
+  // ✅ Pagination
   get paginatedPrescriptions(): any[] {
     const start = (this.currentPage - 1) * this.pageSize;
     return this.filteredPrescriptions.slice(start, start + this.pageSize);

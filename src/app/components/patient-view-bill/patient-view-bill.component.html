@@ -1,77 +1,72 @@
 <app-back-button></app-back-button>
+
 <div class="container mt-4">
-  <h2 class="text-center mb-4 text-primary fw-bold">Your Bills</h2>
-<div class="table-responsive">
-    <table class="table table-hover align-middle shadow rounded">
+  <h2 class="text-center mb-4 text-primary fw-bold">Your Billing Dashboard</h2>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle shadow-sm rounded border">
       <thead class="table-dark text-center">
         <tr>
           <th>Bill ID</th>
           <th>Patient</th>
-          <th>Prescription ID</th>
           <th>Diagnosis</th>
-          <th>Consultation Fee</th>
-          <th>Medicine Charges</th>
           <th>Total Amount</th>
           <th>Bill Date</th>
           <th>Status</th>
           <th>Action</th>
         </tr>
       </thead>
+
       <tbody class="text-center">
         <tr *ngFor="let bill of bills">
           <td><span class="badge rounded-pill bg-secondary px-3 py-2">{{ bill.billId }}</span></td>
           <td><strong>{{ bill.patient.fullName }}</strong></td>
-          <td>
-            <span class="badge rounded-pill bg-info text-dark px-3">
-              {{ bill.prescription.prescriptionId }}
-            </span>
-          </td>
           <td>{{ bill.prescription.diagnosis }}</td>
-          <td>₹{{ bill.consultationFee }}</td>
-          <td>₹{{ bill.medicineCharges }}</td>
-          <td><strong class="text-success">₹{{ bill.totalAmount }}</strong></td>
-          <td>{{ bill.billDate }}</td>
+          <td><strong class="text-success">₹{{ bill.totalAmount | number:'1.2-2' }}</strong></td>
+          <td>{{ bill.billDate | date: 'mediumDate' }}</td>
           <td>
-            <span
-              [ngClass]="{
-                'badge rounded-pill bg-success px-3 py-2': bill.paymentStatus === 'PAID',
-                'badge rounded-pill bg-danger px-3 py-2': bill.paymentStatus !== 'PAID'
-              }"
-              [attr.title]="bill.paymentStatus === 'PAID' ? 'Payment complete' : 'Payment pending'"
-            >
-              <i
-                [ngClass]="{
-                  'bi bi-check-circle-fill me-1': bill.paymentStatus === 'PAID',
-                  'bi bi-exclamation-circle-fill me-1': bill.paymentStatus !== 'PAID'
-                }"
-              ></i>
-              {{ bill.paymentStatus === 'PAID' ? 'PAID' : 'UNPAID' }}
+            <span [ngClass]="bill.paymentStatus === 'PAID' ? 'badge bg-success' : 'badge bg-danger'" class="rounded-pill px-3 py-2">
+              <i [ngClass]="bill.paymentStatus === 'PAID' ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill'" class="bi me-1"></i>
+              {{ bill.paymentStatus }}
             </span>
           </td>
+
           <td>
-            <ng-container *ngIf="bill.paymentStatus !== 'PAID'">
-              <button
-                class="btn btn-outline-primary btn-sm rounded-pill"
-                (click)="payBill(bill)"
-                title="Click to pay"
-              >
-                <i class="bi bi-wallet2 me-1"></i>
-                PAY
+            <div class="d-flex justify-content-center gap-2">
+              <button *ngIf="bill.paymentStatus !== 'PAID'" class="btn btn-sm btn-success" (click)="openPaymentOptions(bill)">
+                <i class="bi bi-credit-card me-1"></i> Pay Now
               </button>
-            </ng-container>
-            <ng-container *ngIf="bill.paymentStatus === 'PAID'">
-              <button
-                class="btn btn-outline-success btn-sm rounded-pill"
-                (click)="downloadInvoice(bill.billId)"
-                title="Download invoice"
-              >
-                <i class="bi bi-download me-1"></i>
-                INVOICE
+
+              <button class="btn btn-sm btn-outline-secondary" (click)="downloadInvoice(bill.billId)">
+                <i class="bi bi-file-earmark-pdf me-1"></i> Invoice
               </button>
-            </ng-container>
+            </div>
           </td>
         </tr>
       </tbody>
     </table>
+  </div>
+</div>
+
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Secure Checkout</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center p-4">
+        <div class="mb-4">
+            <i class="bi bi-shield-check text-success display-4"></i>
+            <p class="mt-2 text-muted">You are paying for Bill <strong>#{{ selectedBill?.billId }}</strong></p>
+            <h3 class="fw-bold">₹{{ selectedBill?.totalAmount | number:'1.2-2' }}</h3>
+        </div>
+        
+        <button class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm" (click)="payWithRazorpay()">
+          <i class="bi bi-lock-fill me-2"></i>Pay with Razorpay
+        </button>
+        <p class="mt-3 small text-muted font-italic">Encrypted and Secure Payment</p>
+      </div>
+    </div>
   </div>
 </div>

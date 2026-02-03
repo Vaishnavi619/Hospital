@@ -1,4 +1,186 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #f8fafc;
+}
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  background: white;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
 .main-content {
-  margin-left: 220px; /* Same as sidebar width */
-  padding: 2rem;
+  margin-left: 260px;
+  flex-grow: 1;
+  width: calc(100% - 260px);
+}
+
+.stat-card, .glass-card {
+  background: white;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover { transform: translateY(-5px); }
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.reports-jumbotron {
+  background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+}
+
+.announcement-input input {
+  width: 250px;
+  background: #fff;
+  border: 1px solid #ced4da;
+}
+
+/* RED MAINTENANCE STATE */
+.maintenance-active {
+  background-color: #450a0a !important; /* Extremely dark red */
+}
+
+.maintenance-active .main-content h1, 
+.maintenance-active .main-content p.text-muted {
+  color: #fecaca !important;
+}
+
+.maintenance-active .stat-card, 
+.maintenance-active .glass-card {
+  background: #7f1d1d !important;
+  color: #fff !important;
+  border: 1px solid #991b1b;
+}
+
+.maintenance-active .table { color: #fecaca; }
+
+.maintenance-active .sidebar {
+  background: #991b1b;
+  border-right: 1px solid #7f1d1d;
+}
+
+.maintenance-active .sidebar .nav-item { color: #fecaca; }
+.maintenance-active .sidebar .brand-name { color: #fff; }
+
+
+/* Layout Container */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  transition: all 0.5s ease;
+  background-color: #f4f7fe;
+}
+
+/* Sidebar Styling - Fixed to Left */
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  position: fixed; /* Keeps sidebar fixed */
+  left: 0;
+  top: 0;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  border-right: 1px solid #e2e8f0;
+}
+
+/* Content Area - Pushed to the right of sidebar */
+.main-content {
+  margin-left: 280px; /* Must match sidebar width */
+  flex-grow: 1;
+  min-height: 100vh;
+  width: calc(100% - 280px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sidebar Nav Links */
+.nav-links {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #64748b;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.nav-item i {
+  font-size: 1.2rem;
+  margin-right: 15px;
+}
+
+.nav-item:hover, .nav-item.active {
+  background: #f1f5f9;
+  color: #0d6efd;
+}
+
+/* Maintenance Mode Colors */
+.maintenance-active {
+  background-color: #450a0a !important;
+}
+
+.maintenance-active .sidebar {
+  background-color: #7f1d1d;
+  color: white;
+  border-right-color: #991b1b;
+}
+
+.maintenance-active .sidebar .brand-name, 
+.maintenance-active .nav-item {
+  color: #fecaca;
+}
+
+.maintenance-active .sidebar .nav-item:hover {
+  background: #991b1b;
+  color: white;
+}
+
+.maintenance-active .main-content h1 {
+  color: white !important;
+}
+
+/* Cards and Tables */
+.stat-card, .glass-card {
+  background: white;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.maintenance-active .stat-card, 
+.maintenance-active .glass-card {
+  background: #991b1b !important;
+  color: white !important;
+  border: 1px solid #b91c1c;
+}
+
+.maintenance-active .text-muted {
+  color: #fca5a5 !important;
+}
+
+/* Marquee Bar */
+.announcement-bar {
+  width: 100%;
 }

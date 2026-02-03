@@ -1,64 +1,123 @@
 <app-back-button></app-back-button>
+
 <div class="container py-5">
   <h2 class="text-center text-primary mb-4">Update Patient</h2>
+
   <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
 
     <!-- Full Name -->
     <div class="mb-3">
       <label>Full Name</label>
-      <input type="text" formControlName="fullName" class="form-control"
-             [ngClass]="{ 'is-invalid': patientForm.get('fullName')?.touched && patientForm.get('fullName')?.invalid }"/>
-      <div class="invalid-feedback" *ngIf="patientForm.get('fullName')?.touched && patientForm.get('fullName')?.invalid">
-        Full name is required.
+      <input
+        type="text"
+        class="form-control"
+        formControlName="fullName"
+        (keypress)="allowOnlyLetters($event)"
+        [ngClass]="{'is-invalid': isInvalid('fullName')}"
+      />
+      <div class="invalid-feedback">
+        <div *ngIf="patientForm.get('fullName')?.errors?.['required']">
+          Full name is required
+        </div>
+        <div *ngIf="patientForm.get('fullName')?.errors?.['pattern']">
+          Only letters and spaces allowed
+        </div>
+        <div *ngIf="patientForm.get('fullName')?.errors?.['minlength']">
+          Minimum 3 characters required
+        </div>
       </div>
     </div>
 
     <!-- Age -->
     <div class="mb-3">
       <label>Age</label>
-      <input type="number" formControlName="age" class="form-control"
-             required min="1" (keydown)="preventNegative($event)"
-             [ngClass]="{ 'is-invalid': patientForm.get('age')?.touched && patientForm.get('age')?.invalid }"/>
-      <div class="invalid-feedback" *ngIf="patientForm.get('age')?.touched && patientForm.get('age')?.invalid">
-        Valid age is required.
+      <input
+        type="number"
+        class="form-control"
+        formControlName="age"
+        min="1"
+        max="120"
+        (keydown)="preventInvalidAgeKeys($event)"
+        [ngClass]="{'is-invalid': isInvalid('age')}"
+      />
+      <div class="invalid-feedback">
+        <div *ngIf="patientForm.get('age')?.errors?.['required']">
+          Age is required
+        </div>
+        <div *ngIf="patientForm.get('age')?.errors?.['min']">
+          Age must be at least 1
+        </div>
+        <div *ngIf="patientForm.get('age')?.errors?.['max']">
+          Age must be less than or equal to 120
+        </div>
       </div>
     </div>
 
     <!-- Gender -->
     <div class="mb-3">
       <label>Gender</label>
-      <input type="text" formControlName="gender" class="form-control"
-             [ngClass]="{ 'is-invalid': patientForm.get('gender')?.touched && patientForm.get('gender')?.invalid }"/>
-      <div class="invalid-feedback" *ngIf="patientForm.get('gender')?.touched && patientForm.get('gender')?.invalid">
-        Gender is required.
+      <select
+        class="form-control"
+        formControlName="gender"
+        [ngClass]="{'is-invalid': isInvalid('gender')}"
+      >
+        <option value="">Select</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+      <div class="invalid-feedback">
+        Gender is required
       </div>
     </div>
 
     <!-- Phone -->
     <div class="mb-3">
-  <label>Phone</label>
-  <input
-    type="tel"
-    formControlName="phone"
-    class="form-control"
-    [ngClass]="{ 'is-invalid': patientForm.get('phone')?.touched && patientForm.get('phone')?.invalid }"
-/>
-  <div class="invalid-feedback" *ngIf="patientForm.get('phone')?.touched && patientForm.get('phone')?.invalid">
-    <span *ngIf="patientForm.get('phone')?.errors?.['required']">Phone number is required.</span>
-    <span *ngIf="patientForm.get('phone')?.errors?.['pattern']">Phone must be exactly 10 digits.</span>
-  </div>
-</div>
-    <!-- Address -->
-    <div class="mb-3">
-      <label>Address</label>
-      <input type="text" formControlName="address" class="form-control"
-             [ngClass]="{ 'is-invalid': patientForm.get('address')?.touched && patientForm.get('address')?.invalid }"/>
-      <div class="invalid-feedback" *ngIf="patientForm.get('address')?.touched && patientForm.get('address')?.invalid">
-        Address is required.
+      <label>Phone</label>
+      <input
+        type="tel"
+        class="form-control"
+        formControlName="phone"
+        maxlength="10"
+        (keypress)="allowOnlyDigits($event)"
+        [ngClass]="{'is-invalid': isInvalid('phone')}"
+      />
+      <div class="invalid-feedback">
+        <div *ngIf="patientForm.get('phone')?.errors?.['required']">
+          Phone number is required
+        </div>
+        <div *ngIf="patientForm.get('phone')?.errors?.['pattern']">
+          Phone number must be exactly 10 digits
+        </div>
       </div>
     </div>
 
-    <!-- Submit -->
-    <button class="btn btn-success w-100" type="submit">Update</button>
+    <!-- Address -->
+    <div class="mb-3">
+      <label>Address</label>
+      <textarea
+        rows="2"
+        class="form-control"
+        formControlName="address"
+        [ngClass]="{'is-invalid': isInvalid('address')}"
+      ></textarea>
+      <div class="invalid-feedback">
+        <div *ngIf="patientForm.get('address')?.errors?.['required']">
+          Address is required
+        </div>
+        <div *ngIf="patientForm.get('address')?.errors?.['minlength']">
+          Address must be at least 5 characters
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="btn btn-success w-100"
+      type="submit"
+      [disabled]="patientForm.invalid"
+    >
+      Update Patient
+    </button>
+
   </form>
 </div>

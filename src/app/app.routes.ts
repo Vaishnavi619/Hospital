@@ -42,6 +42,7 @@ import { VerifyOtpComponent } from './verify-otp/verify-otp.component';
 import { SuperadminDashboardComponent } from './components/superadmin-dashboard/superadmin-dashboard.component';
 import { ReportDashboardComponent } from './components/admin/report-dashboard/report-dashboard.component';
 import { DoctorAvailabilityComponent } from './components/doctor-availability/doctor-availability.component';
+import { BookAppointmentComponent } from './components/booking/book-appointment/book-appointment.component';
 export const routes: Routes = [
 
   { path: '', component: HomeComponent },
@@ -100,7 +101,12 @@ export const routes: Routes = [
   component: SuperadminDashboardComponent},
   { path: 'admin/reports', component: ReportDashboardComponent },
 
-  { path: 'doctor-availability/:id', component: DoctorAvailabilityComponent }
-
+  { path: 'doctor-availability/:id', component: DoctorAvailabilityComponent },
   
+
+  {
+  path: 'book-appointment',
+  component: BookAppointmentComponent
+}
+
 ];

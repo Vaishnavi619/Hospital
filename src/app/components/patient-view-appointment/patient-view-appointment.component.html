@@ -1,50 +1,98 @@
-<app-back-button></app-back-button>
+<app-back-button></app-back-button> 
 <div class="container mt-4">
-  <h2 class="text-center">Your Appointments</h2>
+  <h2 class="text-center fw-bold mb-4">Your Appointments</h2>
 
-  <div *ngIf="appointments.length === 0" class="alert alert-info">
-    No appointments scheduled.
+  <div *ngIf="appointments.length === 0" class="alert alert-info shadow-sm">
+    <i class="bi bi-info-circle me-2"></i> No appointments scheduled.
   </div>
-<div class="d-flex justify-content-end mb-3">
-    <input
-      type="text"
-      class="form-control w-25"
-      placeholder="🔍 Search appointments..."
-      [(ngModel)]="searchText"
-      (ngModelChange)="currentPage = 1"
-    />
+
+  <div class="d-flex justify-content-end mb-3" *ngIf="appointments.length > 0">
+    <div class="input-group w-25">
+      <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+      <input
+        type="text"
+        class="form-control border-start-0"
+        placeholder="Search appointments..."
+        [(ngModel)]="searchText"
+        (ngModelChange)="currentPage = 1"
+      />
+    </div>
   </div>
-  <div *ngIf="appointments.length > 0" class="table-responsive">
-    <table class="table table-bordered table-striped">
-      <thead class="thead-dark">
+
+  <div *ngIf="appointments.length > 0" class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle bg-white">
+      <thead class="table-dark">
         <tr>
-          <th>Appointment No.</th>
+          <th>No.</th>
           <th>Doctor</th>
           <th>Patient</th>
           <th>Date</th>
           <th>Time</th>
           <th>Reason</th>
-        </tr>
+          <th>Status</th> <th class="text-center">Action</th> </tr>
       </thead>
+
       <tbody>
         <tr *ngFor="let appt of paginatedAppointments; let i = index">
-          <td>{{ i + 1 }}</td>
-          <td>{{ appt.doctor?.doctorName }}</td>
+          <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+          <td>
+            <div class="fw-bold">{{ appt.doctor?.doctorName }}</div>
+            <small class="text-muted">{{ appt.doctor?.specialization }}</small>
+          </td>
           <td>{{ appt.patient?.fullName }}</td>
           <td>{{ appt.appointmentDate }}</td>
           <td>{{ appt.appointmentTime }}</td>
           <td>{{ appt.reason }}</td>
+          
+          <td>
+            <span [ngClass]="{
+              'badge bg-success': appt.status?.toUpperCase() === 'APPROVED',
+              'badge bg-secondary': appt.status?.toUpperCase() === 'CANCELLED',
+              'badge bg-warning text-dark': appt.status?.toUpperCase() === 'PENDING'
+            }">
+              {{ appt.status }}
+            </span>
+          </td>
+
+          <td class="text-center">
+            <button
+              class="btn btn-danger btn-sm px-3 shadow-sm"
+              *ngIf="appt.status?.toUpperCase() === 'APPROVED' || appt.status?.toUpperCase() === 'PENDING'"
+              (click)="cancelAppointment(appt.appointmentId)"
+            >
+              <i class="bi bi-x-circle me-1"></i> Cancel
+            </button>
+
+            <span
+              *ngIf="appt.status?.toUpperCase() === 'CANCELLED'"
+              class="text-muted small fw-bold italic"
+            >
+              No Action Required
+            </span>
+          </td>
         </tr>
       </tbody>
     </table>
-     <!-- ✅ Pagination Controls -->
-    <div class="text-center mt-3">
-      <button class="btn btn-outline-secondary me-2" (click)="prevPage()" [disabled]="currentPage === 1">
-        ← Prev
+
+    <div class="d-flex justify-content-center align-items-center mt-3 mb-5">
+      <button
+        class="btn btn-sm btn-outline-secondary me-3"
+        (click)="prevPage()"
+        [disabled]="currentPage === 1"
+      >
+        <i class="bi bi-chevron-left"></i> Prev
       </button>
-      <span class="fw-semibold">Page {{ currentPage }} of {{ totalPages }}</span>
-      <button class="btn btn-outline-secondary ms-2" (click)="nextPage()" [disabled]="currentPage === totalPages">
-        Next →
+
+      <span class="fw-semibold text-muted">
+        Page {{ currentPage }} of {{ totalPages }}
+      </span>
+
+      <button
+        class="btn btn-sm btn-outline-secondary ms-3"
+        (click)="nextPage()"
+        [disabled]="currentPage === totalPages"
+      >
+        Next <i class="bi bi-chevron-right"></i>
       </button>
     </div>
   </div>

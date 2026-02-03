@@ -1,6 +1,8 @@
 <app-back-button></app-back-button>
 <div class="container py-4">
   <h3 class="text-center text-primary mb-4">Your Prescriptions</h3>
+
+  <!-- 🔍 Search -->
   <div class="d-flex justify-content-end mb-3">
     <input
       type="text"
@@ -10,51 +12,70 @@
       (ngModelChange)="currentPage = 1"
     />
   </div>
-  <div *ngIf="prescriptions.length > 0; else noPrescriptions">
-    <table class="table table-bordered table-striped text-center">
+
+  <!-- 📋 Prescriptions Table -->
+  <div class="table-responsive" *ngIf="paginatedPrescriptions.length > 0; else noPrescriptions">
+    <table class="table table-bordered table-striped align-middle text-center shadow-sm">
       <thead class="table-dark">
         <tr>
-          <th>ID</th>
+          <th>#</th>
           <th>Diagnosis</th>
-          <th>Advice</th>
           <th>Date</th>
-          <th>Medicine Name</th>
-          <th>Price (₹)</th>
-          <th>Dosage</th>
-          <th>Duration (Days)</th>
-          <th>Appointment ID</th>
-          <th>Patient Name</th>
+          <th>Medicines</th>
         </tr>
       </thead>
+
       <tbody>
-         <tr *ngFor="let prescription of paginatedPrescriptions; let i = index">
-          <td>{{ prescription.prescriptionId }}</td>
-          <td>{{ prescription.diagnosis }}</td>
-          <td>{{ prescription.advice || '-' }}</td>
-          <td>{{ prescription.date }}</td>
-          <td>{{ prescription.medicineName || 'N/A' }}</td>
-          <td>{{ prescription.medicinePrice || 'N/A' }}</td>
-          <td>{{ prescription.dosage }}</td>
-          <td>{{ prescription.durationDays }}</td>
-          <td>{{ prescription.appointment?.appointmentId }}</td>
-          <td>{{ prescription.appointment?.patient?.fullName || 'N/A' }}</td>
+        <tr *ngFor="let p of paginatedPrescriptions; let i = index">
+          <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+          <td>{{ p.diagnosis }}</td>
+          <td>{{ p.date }}</td>
+
+          <!-- Nested table for medicine details -->
+          <td class="text-start">
+            <table class="table table-sm table-bordered mb-0">
+              <thead>
+                <tr>
+                  <th>Medicine Name</th>
+                  <th>Dosage</th>
+                  <th>Morning</th>
+                  <th>Noon</th>
+                  <th>Evening</th>
+                  <th>Price (₹)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let med of p.medicines">
+                  <td>{{ med.medicineName }}</td>
+                  <td>{{ med.dosage }}</td>
+                  <td>{{ med.morning ? '✔️' : '-' }}</td>
+                  <td>{{ med.afternoon ? '✔️' : '-' }}</td>
+                  <td>{{ med.night ? '✔️' : '-' }}</td>
+                  <td>{{ med.price }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
         </tr>
       </tbody>
     </table>
-     <div class="text-center mt-3">
-      <button class="btn btn-outline-secondary me-2" (click)="prevPage()" [disabled]="currentPage === 1">
-        ← Prev
-      </button>
-      <span class="fw-semibold">Page {{ currentPage }} of {{ totalPages }}</span>
-      <button class="btn btn-outline-secondary ms-2" (click)="nextPage()" [disabled]="currentPage === totalPages">
-        Next →
-      </button>
-    </div>
   </div>
 
+  <!-- 📄 Pagination -->
+  <div class="text-center mt-3" *ngIf="filteredPrescriptions.length > pageSize">
+    <button class="btn btn-outline-secondary me-2" (click)="prevPage()" [disabled]="currentPage === 1">
+      ← Prev
+    </button>
+    <span class="fw-semibold">Page {{ currentPage }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-secondary ms-2" (click)="nextPage()" [disabled]="currentPage === totalPages">
+      Next →
+    </button>
+  </div>
+
+  <!-- ❗ No Data -->
   <ng-template #noPrescriptions>
-    <div class="alert alert-warning text-center">
-      No prescriptions found.
+    <div class="alert alert-warning text-center mt-4">
+      No prescriptions found for you.
     </div>
   </ng-template>
 </div>

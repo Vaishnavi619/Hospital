@@ -1,0 +1,52 @@
+.divider {
+  height: 4px;
+  width: 60px;
+  background-color: #0d6efd;
+  border-radius: 2px;
+  margin-top: 10px;
+}
+
+.doctor-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.doctor-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12) !important;
+}
+
+.img-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.doctor-img {
+  height: 280px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.dept-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(13, 110, 253, 0.9);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 6px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.x-small {
+  font-size: 0.75rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+}

@@ -1,0 +1,98 @@
+.appointments-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding-bottom: 40px;
+}
+
+.table-card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.table-header {
+  padding: 20px 30px;
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+  color: white;
+}
+
+.table-header h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 30px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.appointments-table thead {
+  background: #f1f5f9;
+}
+
+.appointments-table th,
+.appointments-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.appointments-table th {
+  font-weight: 600;
+  color: #111827;
+}
+
+.appointments-table tbody tr {
+  transition: background 0.25s ease;
+}
+
+.appointments-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.reason-cell {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-update {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(to right, #f59e0b, #fbbf24);
+  color: #000;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-delete {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(to right, #ef4444, #dc2626);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-update:hover,
+.btn-delete:hover {
+  opacity: 0.9;
+}

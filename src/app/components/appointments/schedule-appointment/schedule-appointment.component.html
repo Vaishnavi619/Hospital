@@ -1,83 +1,106 @@
 <app-back-button></app-back-button>
-<div class="container py-5">
-  <h2 class="text-center text-primary mb-4">Schedule Appointment</h2>
 
-  <form (ngSubmit)="onSubmit()">
-    <!-- Doctor -->
-    <div class="mb-3">
-      <label for="doctorId">Select Doctor</label>
-      <select class="form-select"
-              [(ngModel)]="appointment.doctor.doctorId"
-              name="doctorId"
-              required
-              (change)="onDoctorOrDateChange()">
-        <option value="" disabled selected>Select Doctor</option>
-        <option *ngFor="let doctor of doctors" [value]="doctor.doctorId">
-          {{ doctor.doctorName }}
-        </option>
-      </select>
-    </div>
+<div class="schedule-page">
+  <div class="schedule-card">
 
-    <!-- Patient -->
-    <div class="mb-3">
-      <label for="patientId">Select Patient</label>
-      <select class="form-select"
-              [(ngModel)]="appointment.patient.patientId"
-              name="patientId"
-              required>
-        <option value="" disabled selected>Select Patient</option>
-        <option *ngFor="let patient of patients" [value]="patient.patientId">
-          {{ patient.fullName }}
-        </option>
-      </select>
-    </div>
+    <h2 class="form-title">Schedule Appointment</h2>
+    <p class="form-subtitle">
+      Select doctor, patient, date and available slot
+    </p>
 
-    <!-- Date -->
-    <div class="mb-3">
-      <label for="appointmentDate">Appointment Date</label>
-      <input
-        type="date"
-        class="form-control"
-        [(ngModel)]="appointment.appointmentDate"
-        name="appointmentDate"
-        [min]="todayDate"
-        required
-        (change)="onDoctorOrDateChange()"
-      />
-    </div>
+    <form (ngSubmit)="onSubmit()">
 
-    <!-- Slots (new) -->
-   <button
-  type="button"
-  class="btn"
-  [ngClass]="slot.startTime === appointment.startTime ? 'btn-primary' : 'btn-outline-primary'"
-  *ngFor="let slot of availableSlots"
-  (click)="selectSlot(slot)"
->
-  {{ slot.startTime }} - {{ slot.endTime }}
-</button>
+      <!-- Doctor -->
+      <div class="form-group">
+        <label>Select Doctor</label>
+        <select class="form-control"
+                [(ngModel)]="appointment.doctor.doctorId"
+                name="doctorId"
+                required
+                (change)="onDoctorOrDateChange()">
+          <option value="" disabled selected>Select Doctor</option>
+          <option *ngFor="let doctor of doctors" [value]="doctor.doctorId">
+            {{ doctor.doctorName }}
+          </option>
+        </select>
+      </div>
 
+      <!-- Patient -->
+      <div class="form-group">
+        <label>Select Patient</label>
+        <select class="form-control"
+                [(ngModel)]="appointment.patient.patientId"
+                name="patientId"
+                required>
+          <option value="" disabled selected>Select Patient</option>
+          <option *ngFor="let patient of patients" [value]="patient.patientId">
+            {{ patient.fullName }}
+          </option>
+        </select>
+      </div>
 
-    <!-- No slots message -->
-    <div class="mb-3"
-         *ngIf="appointment.doctor.doctorId && appointment.appointmentDate && availableSlotsLoaded && availableSlots.length === 0">
-      <div class="alert alert-warning m-0">
+      <!-- Date -->
+      <div class="form-group">
+        <label>Appointment Date</label>
+        <input type="date"
+               class="form-control"
+               [(ngModel)]="appointment.appointmentDate"
+               name="appointmentDate"
+               [min]="todayDate"
+               required
+               (change)="onDoctorOrDateChange()" />
+      </div>
+
+      <!-- Time Slot Dropdown -->
+      <div class="form-group">
+        <label>Available Time Slot</label>
+        <select class="form-control"
+                [(ngModel)]="selectedSlot"
+                name="slot"
+                required
+                (change)="onSlotChange()">
+
+          <option value="" selected>
+            -- Select Time Slot --
+          </option>
+
+          <option *ngFor="let slot of availableSlots"
+                  [ngValue]="slot">
+            {{ formatTimeToAmPm(slot.startTime) }}
+            –
+            {{ formatTimeToAmPm(slot.endTime) }}
+          </option>
+
+        </select>
+      </div>
+
+      <!-- No slots -->
+      <div class="alert alert-warning"
+           *ngIf="appointment.doctor.doctorId
+                  && appointment.appointmentDate
+                  && availableSlotsLoaded
+                  && availableSlots.length === 0">
         No slots available for the selected date.
       </div>
-    </div>
 
-    <!-- Reason -->
-    <div class="mb-3">
-      <label for="reason">Reason</label>
-      <textarea class="form-control" rows="3" [(ngModel)]="appointment.reason" name="reason" required></textarea>
-    </div>
+      <!-- Reason -->
+      <div class="form-group">
+        <label>Reason</label>
+        <textarea class="form-control"
+                  rows="3"
+                  placeholder="Enter reason for appointment"
+                  [(ngModel)]="appointment.reason"
+                  name="reason"
+                  required></textarea>
+      </div>
 
-   <button 
-  type="submit" 
-  class="btn btn-success w-100"
-  [disabled]="!appointment.appointmentDate || !appointment.startTime || !appointment.endTime">
-  Submit
-</button>
+      <!-- Submit -->
+      <button type="submit"
+              class="submit-btn"
+              [disabled]="!appointment.startTime || !appointment.endTime">
+        Confirm Appointment
+      </button>
 
-  </form>
+    </form>
+  </div>
 </div>

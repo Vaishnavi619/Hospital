@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class InvoiceService {
 
-  private baseUrl = 'http://localhost:8080/api/invoices'; // ✅ adjust backend URL
+  private baseUrl = 'http://localhost:8081/api/invoices'; // ✅ adjust backend URL
 
   constructor(private http: HttpClient) {}
 

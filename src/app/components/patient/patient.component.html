@@ -1,26 +1,53 @@
 <app-back-button></app-back-button>
-<div class="container py-5">
-  <h2 class="text-center mb-4 text-success">Patients</h2>
 
-  <div class="d-flex flex-column align-items-center gap-4">
-    <button class="btn btn-outline-primary btn-lg w-50" [routerLink]="['/register-patient']">
-      📝 Register Patient
-    </button>
+<div class="container mt-5">
 
-    <button class="btn btn-outline-secondary btn-lg w-50" [routerLink]="['/view-patients']">
-      📋 View Patients
-    </button>
+  <!-- Page Title -->
+  <div class="text-center mb-5">
+    <h2 class="text-success fw-bold">Patients</h2>
+    <p class="text-muted">
+      Register new patients or manage existing records
+    </p>
+  </div>
 
-    <!-- 📂 Add Bulk Patients (CSV Upload) -->
-    <button class="btn btn-outline-success btn-lg w-50" (click)="fileInputRef.click()">
-      📂 Add Bulk Patients
-    </button>
+  <!-- Action Cards -->
+  <div class="row justify-content-center">
 
-    <!-- Hidden file input -->
-    <input type="file"
-           #fileInputRef
-           
-           (change)="onFileSelected($event)"
-           style="display: none;" />
+    <!-- Register Patient -->
+    <div class="col-md-5 mb-4">
+      <div class="card shadow-sm h-100 patient-card">
+        <div class="card-body text-center p-4">
+          <div class="icon mb-3">📝</div>
+          <h4 class="fw-semibold">Register Patient</h4>
+          <p class="text-muted">
+            Add a new patient to the system
+          </p>
+          <a
+            routerLink="/register-patient"
+            class="btn btn-success px-4 rounded-pill">
+            Continue →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Patients -->
+    <div class="col-md-5 mb-4">
+      <div class="card shadow-sm h-100 patient-card">
+        <div class="card-body text-center p-4">
+          <div class="icon mb-3">📋</div>
+          <h4 class="fw-semibold">View Patients</h4>
+          <p class="text-muted">
+            View, edit and manage patient details
+          </p>
+          <a
+            routerLink="/view-patients"
+            class="btn btn-primary px-4 rounded-pill">
+            Continue →
+          </a>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>

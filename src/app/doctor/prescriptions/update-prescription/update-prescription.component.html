@@ -1,48 +1,122 @@
 <app-back-button></app-back-button>
-<div class="container py-5">
-  <h2 class="text-center text-primary mb-4">Update Prescription</h2>
-
-  <form [formGroup]="prescriptionForm" (ngSubmit)="onSubmit()">
-    <!-- Diagnosis -->
-    <div class="mb-3">
-      <label for="diagnosis" class="form-label">Diagnosis</label>
-      <input type="text" id="diagnosis" formControlName="diagnosis" class="form-control" required />
+<div class="prescription-page py-4">
+  <div class="container">
+    <div class="header-container text-center mb-4">
+      <h2 class="fw-bold text-primary mb-1">Update Prescription</h2>
+      <p class="text-muted small">Prescription ID: #{{prescriptionId}}</p>
     </div>
 
-    <!-- Advice -->
-    <div class="mb-3">
-      <label for="advice" class="form-label">Advice</label>
-      <textarea id="advice" formControlName="advice" class="form-control" rows="3"></textarea>
-    </div>
+    <form [formGroup]="prescriptionForm" (ngSubmit)="onSubmit()">
+      <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+        <div class="card-body p-4">
+          <div class="row g-4">
+            <div class="col-md-8">
+              <label class="form-label fw-bold text-secondary small">DIAGNOSIS <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><i class="bi bi-stethoscope text-primary"></i></span>
+                <input type="text" class="form-control bg-light border-start-0 ps-0" formControlName="diagnosis" placeholder="Update diagnosis info..." />
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-bold text-secondary small">DATE</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><i class="bi bi-calendar-event text-primary"></i></span>
+                <input type="date" class="form-control bg-light border-start-0 ps-0" formControlName="date" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-    <!-- Date -->
-    <div class="mb-3">
-      <label for="date" class="form-label">Date</label>
-      <input type="date" id="date" formControlName="date" class="form-control" required />
-    </div>
+      <div class="section-header d-flex align-items-center mb-3">
+        <h5 class="fw-bold mb-0 me-3 text-dark">Medicines List</h5>
+        <hr class="flex-grow-1 opacity-10">
+      </div>
 
-    <!-- Medicine Dropdown -->
-    <div class="mb-3">
-      <label for="medicineId" class="form-label">Medicine *</label>
-      <select formControlName="medicineId" class="form-select" required>
-        <option value="">Select Medicine</option>
-        <option *ngFor="let med of medicines" [value]="med.medicineId">{{ med.name }}</option>
-      </select>
-    </div>
+      <div class="medicine-list" formArrayName="medicines">
+        <div class="d-none d-lg-flex row px-4 py-2 mb-2 text-secondary small fw-bold text-uppercase">
+          <div class="col-lg-4">Medicine Name</div>
+          <div class="col-lg-2 text-center">Dosage (Max 30)</div>
+          <div class="col-lg-3 text-center">Schedule</div>
+          <div class="col-lg-2 text-center">Price (₹)</div>
+          <div class="col-lg-1"></div>
+        </div>
 
-    <!-- Dosage -->
-    <div class="mb-3">
-      <label for="dosage" class="form-label">Dosage *</label>
-      <input type="text" id="dosage" formControlName="dosage" class="form-control" required />
-    </div>
+        <div *ngFor="let med of medicines.controls; let i = index" [formGroupName]="i" 
+             class="medicine-card card border-0 shadow-sm rounded-4 mb-3">
+          <div class="card-body p-3 p-lg-4">
+            <div class="row align-items-center g-3">
+              
+              <div class="col-lg-4">
+                <label class="d-lg-none fw-bold small text-muted">Medicine</label>
+                <ng-select
+                  [items]="medicineList"
+                  bindLabel="name"
+                  bindValue="medicineId"
+                  formControlName="medicineId"
+                  placeholder="🔍 Search medicine..."
+                  [searchable]="true"
+                  [clearable]="true"
+                  (change)="onMedicineSelected(i)"
+                  class="custom-select">
+                </ng-select>
+              </div>
 
-    <!-- Duration Days -->
-    <div class="mb-3">
-      <label for="durationDays" class="form-label">Duration (in days) *</label>
-      <input type="number" id="durationDays" formControlName="durationDays" class="form-control" required min="1" />
-    </div>
+              <div class="col-lg-2">
+                <label class="d-lg-none fw-bold small text-muted text-center d-block">Dosage</label>
+                <input type="number" 
+                       class="form-control text-center bg-light border-0" 
+                       [class.is-invalid]="med.get('dosage')?.invalid && med.get('dosage')?.touched"
+                       formControlName="dosage" 
+                       placeholder="Qty" />
+                <div class="text-danger x-small mt-1 text-center" *ngIf="med.get('dosage')?.hasError('max')">
+                  Limit: 30
+                </div>
+              </div>
 
-    <!-- Submit Button -->
-    <button type="submit" class="btn btn-primary w-100">Update</button>
-  </form>
+              <div class="col-lg-3">
+                <label class="d-lg-none d-block fw-bold small text-muted mb-2 text-center">Schedule</label>
+                <div class="d-flex justify-content-around bg-light p-2 rounded-3">
+                  <div class="form-check m-0">
+                    <input type="checkbox" class="form-check-input" id="m{{i}}" formControlName="morning">
+                    <label class="form-check-label small" for="m{{i}}">M</label>
+                  </div>
+                  <div class="form-check m-0">
+                    <input type="checkbox" class="form-check-input" id="n{{i}}" formControlName="afternoon">
+                    <label class="form-check-label small" for="n{{i}}">N</label>
+                  </div>
+                  <div class="form-check m-0">
+                    <input type="checkbox" class="form-check-input" id="e{{i}}" formControlName="night">
+                    <label class="form-check-label small" for="e{{i}}">E</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-2 text-center">
+                <label class="d-lg-none fw-bold small text-muted">Price</label>
+                <div class="fw-bold text-primary">₹{{ med.get('price')?.value || '0.00' }}</div>
+              </div>
+
+              <div class="col-lg-1 text-end">
+                <button type="button" class="btn btn-link text-danger p-0 shadow-none" (click)="removeMedicine(i)">
+                  <i class="bi bi-trash3 fs-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-5 gap-3">
+        <button type="button" class="btn btn-outline-primary rounded-3 px-4 py-2" (click)="addMedicine()">
+          <i class="bi bi-plus-circle me-2"></i> Add Medicine
+        </button>
+        
+        <button type="submit" class="btn btn-success btn-lg shadow px-5 rounded-3 fw-bold" 
+                [disabled]="prescriptionForm.invalid">
+          Update Prescription
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

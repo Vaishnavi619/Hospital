@@ -11,36 +11,23 @@ export class PrescriptionService {
 
   constructor(private http: HttpClient) {}
 
-  // ✅ Create Prescription with appointmentId in URL
-  createPrescription(appointmentId: number, prescriptionData: any): Observable<Prescription> {
-    const token = localStorage.getItem('token');
-
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`
-    });
-
-    const url = `${this.baseUrl}/${appointmentId}`;
-    return this.http.post<Prescription>(url, prescriptionData, { headers });
-  }
-  
-getPrescriptionsForLoggedInDoctor(): Observable<Prescription[]> {
-  const token = localStorage.getItem('token');
-  const headers = new HttpHeaders({
-    Authorization: `Bearer ${token}`
-  });
-
-  return this.http.get<Prescription[]>(`${this.baseUrl}/doctor/view-prescriptions`, { headers });
+ createPrescription(appointmentId: number, data: any): Observable<any> {
+  return this.http.post(`${this.baseUrl}/${appointmentId}`, data);
 }
+
+ 
+  // fallback if backend supports POST /api/prescriptions (without appointment)
+  createPrescriptionWithoutAppointment(prescriptionData: any): Observable<any> {
+    return this.http.post<any>(this.baseUrl, prescriptionData);
+  }
+getPrescriptionsForLoggedInDoctor(): Observable<any> {
+  return this.http.get('http://localhost:8081/api/prescriptions/doctor/view-prescriptions');
+}
+
 
 getPrescriptionsForLoggedInPatient(): Observable<any> {
-  const token = localStorage.getItem('token');
-  const headers = new HttpHeaders({
-    Authorization: `Bearer ${token}`
-  });
-  return this.http.get(`${this.baseUrl}/patient/view-prescriptions`, { headers });
+  return this.http.get('http://localhost:8081/api/prescriptions/patient/view-prescriptions');
 }
-
 
 
   // ✅ Get all prescriptions

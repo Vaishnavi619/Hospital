@@ -11,56 +11,52 @@ import { BackButtonComponent } from '../../shared/back-button/back-button.compon
   templateUrl: './register-patient.component.html',
   styleUrls: ['./register-patient.component.css'],
   standalone: true,
-  imports: [FormsModule, CommonModule,BackButtonComponent]
+  imports: [FormsModule, CommonModule, BackButtonComponent]
 })
 export class RegisterPatientComponent implements OnInit {
+
+  // ✅ START WITH EMPTY VALUES
   patient: Patient = {
     fullName: '',
-    age: 1,
+    age: null as any,
     gender: '',
-    phone: 0,
+    phone: null as any,
     address: '',
     registeredDate: '',
-    email: ''  // ✅ Added email field
+    email: ''
   };
 
-  todayDate: string = '';
+  todayDate = '';
 
-  constructor(private patientService: PatientService, private route: Router) {}
+  constructor(
+    private patientService: PatientService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
-    const today = new Date();
-    this.todayDate = today.toISOString().split('T')[0]; // Format as 'YYYY-MM-DD'
+    this.todayDate = new Date().toISOString().split('T')[0];
   }
 
-  onSubmit() {
-    if (this.patient.age <= 0) {
-      alert("Age must be greater than 0");
+  onSubmit(): void {
+
+    if (!this.patient.age || this.patient.age <= 0) {
+      alert('⚠️ Please enter a valid age');
       return;
     }
 
     this.patientService.registerPatient(this.patient).subscribe({
       next: () => {
-        alert("✅ Patient registered successfully!");
-        this.route.navigate(['/view-patients']);
+        alert('✅ Patient registered successfully!');
+        this.router.navigate(['/view-patients']);
       },
-      error: (err) => {
-        console.error("Error:", err);
-        alert("❌ Failed to register patient");
+      error: () => {
+        alert('❌ Failed to register patient');
       }
     });
   }
 
-  allowOnlyDigitss(event: KeyboardEvent): void {
-    const char = event.key;
-    if (!/^[0-9]$/.test(char)) {
-      event.preventDefault();
-    }
-  }
-
-  allowOnlyDigits(event: KeyboardEvent) {
-    const charCode = event.key.charCodeAt(0);
-    if (charCode < 48 || charCode > 57) {
+  allowOnlyDigits(event: KeyboardEvent): void {
+    if (!/^[0-9]$/.test(event.key)) {
       event.preventDefault();
     }
   }

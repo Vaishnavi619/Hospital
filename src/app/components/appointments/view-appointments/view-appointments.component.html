@@ -1,46 +1,64 @@
 <app-back-button></app-back-button>
-<div class="container mt-4">
-  <h2 class="text-center">All Appointments</h2>
 
-  <div *ngIf="appointments.length === 0" class="alert alert-info">
-    No appointments scheduled.
-  </div>
+<div class="appointments-page container mt-4">
 
-  <div *ngIf="appointments.length > 0" class="table-responsive">
-    <table class="table table-bordered table-striped">
-      <thead class="thead-dark">
-        <tr>
-          <th>Appointment Id</th>
-          <th>Doctor</th>
-          <th>Patient</th>
-          <th>Date</th>
-          <th>Time</th>
-          <th>Reason</th>
-          <th>Actions</th> <!-- ✅ New column -->
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let appt of appointments; let i = index">
-          <td>{{ i + 1 }}</td>
-          <td>{{ appt.doctor?.doctorName }}</td>
-          <td>{{ appt.patient?.fullName }}</td>
-          <td>{{ appt.appointmentDate }}</td>
-         <td>
-  <ng-container *ngIf="appt.startTime && appt.endTime; else singleTime">
-    {{ appt.startTime }} - {{ appt.endTime }}
-  </ng-container>
-  <ng-template #singleTime>
-    {{ appt.appointmentTime || '-' }}
-  </ng-template>
-</td>
+  <div class="table-card">
 
-          <td>{{ appt.reason }}</td>
-          <td>
-            <button class="btn btn-warning btn-sm me-2" (click)="onEdit(appt.appointmentId)">Update</button>
-            <button class="btn btn-danger btn-sm" (click)="onDelete(appt.appointmentId)">Delete</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-header">
+      <h2>All Appointments</h2>
+    </div>
+
+    <div *ngIf="appointments.length === 0" class="empty-state">
+      No appointments scheduled.
+    </div>
+
+    <div *ngIf="appointments.length > 0" class="table-responsive">
+      <table class="appointments-table">
+        <thead>
+          <tr>
+            <th>SL No</th>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Reason</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let appt of appointments; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ appt.doctor?.doctorName }}</td>
+            <td>{{ appt.patient?.fullName }}</td>
+            <td>{{ appt.appointmentDate }}</td>
+
+            <td>
+              <ng-container *ngIf="appt.startTime && appt.endTime; else singleTime">
+                {{ appt.startTime }} – {{ appt.endTime }}
+              </ng-container>
+              <ng-template #singleTime>
+                {{ appt.appointmentTime || '-' }}
+              </ng-template>
+            </td>
+
+            <td class="reason-cell">{{ appt.reason }}</td>
+
+            <td class="actions">
+              <button class="btn-update"
+                      (click)="onEdit(appt.appointmentId)">
+                Update
+              </button>
+              <button class="btn-delete"
+                      (click)="onDelete(appt.appointmentId)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
   </div>
 </div>
