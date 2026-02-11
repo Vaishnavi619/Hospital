@@ -1,186 +1,233 @@
+/* Layout Structure */
 .app-layout {
-  display: flex;
-  min-height: 100vh;
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  background-color: #f8fafc;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f8fafc;
 }
 
+/* Sidebar */
 .sidebar {
-  width: 260px;
-  height: 100vh;
-  position: fixed;
-  background: white;
-  border-right: 1px solid #e2e8f0;
-  display: flex;
-  flex-direction: column;
+    width: 280px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    z-index: 100;
+    border-right: 1px solid #e2e8f0;
 }
 
-.main-content {
-  margin-left: 260px;
-  flex-grow: 1;
-  width: calc(100% - 260px);
+.sidebar-header {
+    padding: 2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.stat-card, .glass-card {
-  background: white;
-  border: 1px solid transparent;
-  transition: all 0.3s ease;
+.logo-box {
+    background: #3b82f6;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
 }
 
-.stat-card:hover { transform: translateY(-5px); }
-
-.icon-box {
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
+.brand-name {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: #1e293b;
+    letter-spacing: -0.5px;
 }
 
-.reports-jumbotron {
-  background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
-}
-
-.announcement-input input {
-  width: 250px;
-  background: #fff;
-  border: 1px solid #ced4da;
-}
-
-/* RED MAINTENANCE STATE */
-.maintenance-active {
-  background-color: #450a0a !important; /* Extremely dark red */
-}
-
-.maintenance-active .main-content h1, 
-.maintenance-active .main-content p.text-muted {
-  color: #fecaca !important;
-}
-
-.maintenance-active .stat-card, 
-.maintenance-active .glass-card {
-  background: #7f1d1d !important;
-  color: #fff !important;
-  border: 1px solid #991b1b;
-}
-
-.maintenance-active .table { color: #fecaca; }
-
-.maintenance-active .sidebar {
-  background: #991b1b;
-  border-right: 1px solid #7f1d1d;
-}
-
-.maintenance-active .sidebar .nav-item { color: #fecaca; }
-.maintenance-active .sidebar .brand-name { color: #fff; }
-
-
-/* Layout Container */
-.app-layout {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-  transition: all 0.5s ease;
-  background-color: #f4f7fe;
-}
-
-/* Sidebar Styling - Fixed to Left */
-.sidebar {
-  width: 280px;
-  height: 100vh;
-  position: fixed; /* Keeps sidebar fixed */
-  left: 0;
-  top: 0;
-  background: white;
-  display: flex;
-  flex-direction: column;
-  z-index: 1000;
-  border-right: 1px solid #e2e8f0;
-}
-
-/* Content Area - Pushed to the right of sidebar */
-.main-content {
-  margin-left: 280px; /* Must match sidebar width */
-  flex-grow: 1;
-  min-height: 100vh;
-  width: calc(100% - 280px);
-  display: flex;
-  flex-direction: column;
-}
-
-/* Sidebar Nav Links */
 .nav-links {
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+    flex: 1;
+    padding: 0 1rem;
+    overflow-y: auto;
 }
 
 .nav-item {
-  display: flex;
-  align-items: center;
-  padding: 12px 20px;
-  text-decoration: none;
-  color: #64748b;
-  border-radius: 12px;
-  transition: 0.3s;
-}
-
-.nav-item i {
-  font-size: 1.2rem;
-  margin-right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    color: #64748b;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-bottom: 4px;
 }
 
 .nav-item:hover, .nav-item.active {
-  background: #f1f5f9;
-  color: #0d6efd;
+    background: #eff6ff;
+    color: #3b82f6;
 }
 
-/* Maintenance Mode Colors */
-.maintenance-active {
-  background-color: #450a0a !important;
+.sidebar-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #f1f5f9;
 }
 
-.maintenance-active .sidebar {
-  background-color: #7f1d1d;
-  color: white;
-  border-right-color: #991b1b;
+.maint-btn {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 12px;
+    border: 1px solid #ef4444;
+    background: transparent;
+    color: #ef4444;
+    font-weight: 700;
+    transition: 0.3s;
 }
 
-.maintenance-active .sidebar .brand-name, 
-.maintenance-active .nav-item {
-  color: #fecaca;
+.maint-active {
+    background: #ef4444;
+    color: white;
 }
 
-.maintenance-active .sidebar .nav-item:hover {
-  background: #991b1b;
-  color: white;
+/* Main Content area */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
-.maintenance-active .main-content h1 {
-  color: white !important;
-}
-
-/* Cards and Tables */
-.stat-card, .glass-card {
-  background: white;
-  border-radius: 16px;
-  transition: 0.3s;
-}
-
-.maintenance-active .stat-card, 
-.maintenance-active .glass-card {
-  background: #991b1b !important;
-  color: white !important;
-  border: 1px solid #b91c1c;
-}
-
-.maintenance-active .text-muted {
-  color: #fca5a5 !important;
-}
-
-/* Marquee Bar */
 .announcement-bar {
-  width: 100%;
+    padding: 10px 0;
+    font-size: 0.85rem;
+    color: white;
+    font-weight: 700;
+}
+
+.live-bg { background: #3b82f6; }
+.maint-bg { background: #1e293b; }
+
+.content-container {
+    padding: 2rem;
+}
+
+/* Header Section */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    margin-top: 1rem;
+}
+
+.page-title {
+    font-weight: 800;
+    color: #0f172a;
+    font-size: 1.875rem;
+    margin: 0;
+}
+
+.page-subtitle {
+    color: #64748b;
+    margin: 0;
+}
+
+.broadcast-control {
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    width: 350px;
+    border: 1px solid #e2e8f0;
+}
+
+.broadcast-control input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+}
+
+/* Stat Cards */
+.stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stat-label {
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-weight: 800;
+    margin: 0;
+    color: #1e293b;
+}
+
+/* Audit Log Table */
+.glass-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+}
+
+.outcome-badge {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.outcome-success { background: #dcfce7; color: #166534; }
+.outcome-blocked { background: #fee2e2; color: #991b1b; }
+
+/* Global Reports Jumbotron */
+.reports-box {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 24px;
+    padding: 2.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.report-icon-bg {
+    font-size: 4rem;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    opacity: 0.1;
+}
+
+.btn-reports {
+    background: white;
+    color: #0f172a;
+    font-weight: 700;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.btn-reports:hover {
+    background: #f1f5f9;
+    transform: translateY(-2px);
 }

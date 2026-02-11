@@ -1,1 +1,5 @@
+/* Fix content going under navbar */
+body {
+  padding-top: 80px;   /* adjust if navbar is taller */
+}
 /* You can add global styles to this file, and also import other style files */

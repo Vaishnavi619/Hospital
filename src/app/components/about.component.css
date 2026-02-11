@@ -1,52 +1,69 @@
-.divider {
-  height: 4px;
-  width: 60px;
-  background-color: #0d6efd;
-  border-radius: 2px;
-  margin-top: 10px;
+/* Apply this to the main container of your pages */
+.container {
+  /* 80px to 100px is usually enough to clear a standard navbar */
+  margin-top: 90px !important; 
+}
+.filter-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(38, 141, 224, 0.1) !important;
 }
 
 .doctor-card {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: 12px;
+  border: none;
+  border-radius: 20px;
   overflow: hidden;
+  transition: all 0.4s ease;
+  background: white;
 }
 
 .doctor-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.12) !important;
-}
-
-.img-container {
-  position: relative;
-  overflow: hidden;
+  transform: translateY(-12px);
+  box-shadow: 0 15px 35px rgba(38, 141, 224, 0.15) !important;
 }
 
 .doctor-img {
   height: 280px;
   object-fit: cover;
-  object-position: top;
+  transition: transform 0.5s ease;
+}
+
+.doctor-card:hover .doctor-img {
+  transform: scale(1.05);
 }
 
 .dept-overlay {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(13, 110, 253, 0.9);
+  bottom: 10px;
+  right: 10px;
+  background: rgba(38, 141, 224, 0.9);
   color: white;
+  padding: 4px 12px;
+  border-radius: 30px;
   font-size: 0.7rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  padding: 6px;
-  text-align: center;
-  letter-spacing: 1px;
+  font-weight: 600;
 }
 
-.x-small {
+.exp-badge {
+  background: rgba(38, 141, 224, 0.08);
+  color: #268de0;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
   font-size: 0.75rem;
 }
 
-.card-title {
-  font-size: 1.1rem;
+/* Connect Button Styling */
+.btn-connect {
+  background: #268de0;
+  color: white;
+  border: none;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.btn-connect:hover {
+  background: #1e74ba;
+  color: white;
+  box-shadow: 0 4px 12px rgba(38, 141, 224, 0.3);
 }

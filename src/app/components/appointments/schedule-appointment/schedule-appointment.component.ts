@@ -6,6 +6,7 @@ import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { BackButtonComponent } from '../../shared/back-button/back-button.component';
+import Swal from 'sweetalert2'; // ✅ Added SweetAlert2
 
 type Slot = {
   startTime: string;
@@ -54,14 +55,18 @@ export class ScheduleAppointmentComponent implements OnInit {
   loadDoctors(): void {
     this.doctorService.getAllDoctors().subscribe({
       next: res => this.doctors = (res as any).data ?? res,
-      error: () => alert('❌ Failed to load doctors')
+      error: () => {
+        Swal.fire({ icon: 'error', title: 'Fetch Error', text: 'Failed to load doctors list.', confirmButtonColor: '#3b82f6' });
+      }
     });
   }
 
   loadPatients(): void {
     this.patientService.getAllPatients().subscribe({
       next: res => this.patients = (res as any).data ?? res,
-      error: () => alert('❌ Failed to load patients')
+      error: () => {
+        Swal.fire({ icon: 'error', title: 'Fetch Error', text: 'Failed to load patients list.', confirmButtonColor: '#3b82f6' });
+      }
     });
   }
 
@@ -85,11 +90,14 @@ export class ScheduleAppointmentComponent implements OnInit {
       next: (res: any) => {
         this.availableSlots = Array.isArray(res) ? res : (res?.data ?? []);
         this.availableSlotsLoaded = true;
+        if (this.availableSlots.length === 0) {
+          Swal.fire({ icon: 'info', title: 'No Slots', text: 'No available time slots for the selected date.', confirmButtonColor: '#3b82f6' });
+        }
       },
       error: () => {
         this.availableSlots = [];
         this.availableSlotsLoaded = true;
-        alert('❌ Failed to load available slots');
+        Swal.fire({ icon: 'error', title: 'Slot Error', text: 'Failed to fetch available time slots.', confirmButtonColor: '#3b82f6' });
       }
     });
   }
@@ -103,20 +111,41 @@ export class ScheduleAppointmentComponent implements OnInit {
 
   onSubmit(): void {
     if (!this.appointment.startTime || !this.appointment.endTime) {
-      alert('⚠️ Please select a time slot');
+      Swal.fire({ icon: 'warning', title: 'Missing Info', text: 'Please select an available time slot before submitting.', confirmButtonColor: '#3b82f6' });
       return;
     }
 
+    // Show loading state while saving
+    Swal.fire({
+      title: 'Scheduling...',
+      text: 'Please wait while we secure your slot.',
+      allowOutsideClick: false,
+      didOpen: () => { Swal.showLoading(); }
+    });
+
     this.appointmentService.scheduleAppointment(this.appointment).subscribe({
       next: () => {
-        alert('✅ Appointment scheduled successfully!');
-        this.router.navigate(['/appointments/view']);
+        Swal.fire({
+          icon: 'success',
+          title: 'Confirmed!',
+          text: 'Appointment scheduled successfully!',
+          timer: 2000,
+          showConfirmButton: false
+        }).then(() => {
+          this.router.navigate(['/appointments/view']);
+        });
       },
-      error: () => alert('❌ Error scheduling appointment')
+      error: (err) => {
+        Swal.fire({
+          icon: 'error',
+          title: 'Scheduling Failed',
+          text: err.error?.message || 'There was an error scheduling the appointment. Please try again.',
+          confirmButtonColor: '#3b82f6'
+        });
+      }
     });
   }
 
-  // ✅ Time formatting helper (AM/PM)
   formatTimeToAmPm(time: string): string {
     const [hours, minutes] = time.split(':').map(Number);
     const date = new Date();

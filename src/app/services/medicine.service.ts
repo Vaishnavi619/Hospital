@@ -72,4 +72,18 @@ export class MedicineService {
 
     return this.http.request(req);
   }
+//   searchMedicines(keyword: string) {
+//   return this.http.get<any[]>(
+//     `${this.baseUrl}/search?keyword=${keyword}`
+//   );
+// }
+
+searchMedicines(keyword: string) {
+  return this.http.get<Medicine[]>(
+    'http://localhost:8081/api/medicines/search',
+    { params: { keyword } }
+  );
+}
+
+
 }

@@ -1,86 +1,90 @@
 <app-back-button></app-back-button>
+
 <div class="container mt-4">
   <div class="card shadow-sm p-4 rounded-4">
     <h2 class="text-center text-primary mb-4">Generate Bill</h2>
 
     <form [formGroup]="billForm" (ngSubmit)="onSubmit()">
 
-      <!-- Patient Dropdown -->
+      <!-- ================= PATIENT ================= -->
       <div class="mb-3">
         <label class="form-label fw-semibold">Select Patient</label>
         <select
           class="form-select"
           formControlName="patientId"
-          (change)="onPatientChange($event)"
-          required
-        >
-          <option value="" disabled>Select Patient</option>
-          <option *ngFor="let patient of patients" [value]="patient.patientId">
+          (change)="onPatientChange($event)">
+          <option value="" disabled selected>Select Patient</option>
+          <option
+            *ngFor="let patient of patients"
+            [value]="patient.patientId">
             {{ patient.fullName }}
           </option>
         </select>
       </div>
 
-      <!-- Prescription Dropdown -->
+      <!-- ================= PRESCRIPTION ================= -->
       <div class="mb-3">
         <label class="form-label fw-semibold">Select Prescription</label>
         <select
           class="form-select"
           formControlName="prescriptionId"
-          (change)="onPrescriptionChange($event)"
-          required
-        >
-          <option value="">-- Select Prescription --</option>
-          <option *ngFor="let p of prescriptions" [value]="p.id">
+          (change)="onPrescriptionChange($event)">
+          <option value="" disabled selected>Select Prescription</option>
+          <option
+            *ngFor="let p of prescriptions"
+            [value]="p.id">
             {{ p.diagnosis }} (ID: {{ p.id }})
           </option>
         </select>
       </div>
 
-      <!-- Consultation Fee Input -->
+      <!-- ================= CONSULTATION FEE ================= -->
       <div class="mb-3">
         <label class="form-label fw-semibold">Consultation Fee</label>
         <input
           type="number"
           class="form-control"
           formControlName="consultationFee"
-          (input)="updateTotal()"
           min="0"
-          required
-        />
+          placeholder="Enter consultation fee" />
       </div>
 
-      <!-- Medicine Charges (auto) -->
+      <!-- ================= MEDICINE CHARGES ================= -->
       <div class="mb-3">
-        <label class="form-label fw-semibold">Medicine Charges (auto)</label>
-        <input
-          type="number"
-          class="form-control"
-          [value]="medicineCharges"
-          readonly
-        />
-      </div>
+  <label class="form-label fw-semibold">Medicine Charges</label>
 
-      <!-- Total Amount -->
+  <input
+    *ngIf="medicineCharges > 0"
+    type="number"
+    class="form-control"
+    [value]="medicineCharges"
+    readonly />
+
+  <div *ngIf="medicineCharges === 0" class="text-warning small">
+    ⚠ Medicine quantity not available for this prescription.
+  </div>
+</div>
+
+      <!-- ================= TOTAL AMOUNT ================= -->
       <div class="mb-3">
         <label class="form-label fw-semibold">Total Amount</label>
         <input
           type="number"
-          class="form-control"
+          class="form-control fw-bold"
           [value]="totalAmount"
-          readonly
-        />
+          readonly />
       </div>
 
+      <!-- ================= SUBMIT ================= -->
       <div class="text-center">
         <button
           type="submit"
           class="btn btn-primary px-5 mt-3"
-          [disabled]="billForm.invalid"
-        >
+          [disabled]="billForm.invalid">
           ✅ Generate Bill
         </button>
       </div>
+
     </form>
   </div>
 </div>

@@ -1,0 +1,71 @@
+/* Card & Table Styling */
+.card {
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+}
+
+.custom-table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #6c757d;
+  padding: 15px;
+}
+
+.custom-table tbody td {
+  padding: 15px;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+/* Patient Avatar Circle */
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  background: #3b82f6;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Modern Search Input */
+.search-group {
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.search-group:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Pagination Styling */
+.page-link {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3b82f6;
+  border: none;
+  font-weight: 600;
+}
+
+.active .page-link {
+  background-color: #3b82f6 !important;
+  color: white !important;
+}
+
+/* Button Hover Effects */
+.btn-sm {
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-outline-primary:hover {
+  background-color: #3b82f6;
+}

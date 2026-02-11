@@ -1,0 +1,32 @@
+<div class="container mt-5">
+  <h3 class="text-center mb-4">
+    Your Health Plan <span class="text-danger">starts here</span>
+  </h3>
+
+ <form (ngSubmit)="submitBooking()">
+
+  <input type="text"
+         placeholder="Your Full Name"
+         [(ngModel)]="booking.patientName"
+         name="patientName"
+         required />
+
+  <input type="email"
+         placeholder="Email Address"
+         [(ngModel)]="booking.email"
+         name="email"
+         required />
+
+  <input type="text"
+         placeholder="Phone Number"
+         [(ngModel)]="booking.phone"
+         name="phone"
+         required />
+
+  <button type="submit" class="btn btn-primary w-100">
+    PROCEED TO BOOKING
+  </button>
+
+</form>
+
+</div>

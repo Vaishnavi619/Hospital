@@ -1,0 +1,15 @@
+.oncology-hero {
+  background: linear-gradient(rgba(48, 20, 20, 0.85), rgba(48, 20, 20, 0.85)), 
+              url('https://img.freepik.com/free-photo/scientist-researcher-looking-microscope_23-2148827827.jpg') center/cover;
+}
+
+.badge-experience {
+  background-color: #fce4ec;
+  color: #c2185b;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  display: inline-block;
+  margin-top: 8px;
+}

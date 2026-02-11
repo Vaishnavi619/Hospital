@@ -1,0 +1,319 @@
+/* Card Styling */
+.package-card {
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.package-card:hover {
+  transform: translateY(-10px);
+}
+
+.package-header {
+  background: #1a237e; /* Dark Medical Blue */
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-line {
+  width: 60px;
+  height: 4px;
+  background: #dc3545;
+  border-radius: 2px;
+}
+
+/* Test List Styling */
+.tests-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.test-item {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  color: #444;
+}
+
+/* Price Styling */
+.offer-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #1a237e;
+  letter-spacing: 1px;
+}
+
+.offer-price {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #1a237e;
+  line-height: 1;
+}
+
+/* Booking Form Styling */
+.rounded-pill-custom {
+  border-radius: 50px;
+  border: 1px solid #dee2e6;
+}
+
+.booking-section {
+  background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), 
+              url('https://www.transparenttextures.com/patterns/hexellence.png');
+}
+
+.form-control:focus, .form-select:focus {
+  box-shadow: none;
+}
+
+.input-group-text {
+  padding-right: 0;
+}
+
+/* Premium Section Background */
+.booking-section-premium {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); /* CityCare Blue Gradient */
+  border-top: 5px solid #ffffff;
+}
+
+.accent-text {
+  color: #ffca28; /* Subtle Gold accent for the 'starts here' text */
+}
+
+/* Central Card Styling */
+.booking-card {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+/* Long Custom Inputs */
+.input-container {
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.input-container:focus-within {
+  border-bottom-color: #3b82f6;
+}
+
+.form-icon {
+  font-size: 1.4rem;
+  color: #1e3a8a;
+}
+
+.form-control-custom, .form-select-custom {
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  font-size: 1.1rem;
+  color: #1e293b;
+  outline: none;
+}
+
+.form-control-custom::placeholder {
+  color: #94a3b8;
+}
+
+/* Booking Button */
+.btn-booking-submit {
+  background-color: #1e3a8a;
+  color: white;
+  border-radius: 50px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  width: 100%;
+}
+
+.btn-booking-submit:hover {
+  background-color: #ffffff;
+  color: #1e3a8a;
+  border-color: #1e3a8a;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.booking-section-premium {
+  background: #1e3a8a; /* Deep Blue CityCare Base */
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  overflow: hidden;
+}
+
+.accent-yellow { color: #facc15; }
+
+/* Glassmorphism Card */
+.glass-booking-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.input-label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.icon-lead {
+  padding: 0 15px;
+  color: #3b82f6;
+  font-size: 1.2rem;
+}
+
+.premium-input, .premium-select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 12px 15px 12px 0;
+  outline: none;
+  font-size: 1rem;
+  color: #1e293b;
+}
+
+/* Dropdown Fix: Prevents the list from breaking the container */
+.select-container select {
+  appearance: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.icon-trail {
+  position: absolute;
+  right: 15px;
+  pointer-events: none;
+  color: #64748b;
+}
+
+/* Submit Button Animation */
+.btn-premium-book {
+  background: #1e3a8a;
+  color: white;
+  width: 100%;
+  padding: 18px;
+  border-radius: 15px;
+  border: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-premium-book:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4);
+}
+
+.btn-premium-book:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+/* Container styling with a subtle blue border */
+.premium-booking-container {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 25px;
+  max-width: 600px;
+  margin: 0 auto;
+  border-bottom: 5px solid #1e3a8a; /* CityCare Blue Accent */
+}
+
+/* Custom Input Wrapper */
+.input-group-custom {
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.input-group-custom:focus-within {
+  border-color: #1e3a8a;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+.icon-box {
+  padding: 12px 18px;
+  background: transparent;
+  font-size: 1.2rem;
+}
+
+/* Long Input Fields */
+.form-control-premium, .form-select-premium {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 15px 5px;
+  font-size: 1rem;
+  color: #334155;
+  outline: none;
+}
+
+/* Specific Dropdown Styling */
+.form-select-premium {
+  appearance: none; /* Removes default browser arrow */
+  cursor: pointer;
+  z-index: 2;
+}
+
+.arrow-box {
+  padding-right: 18px;
+  pointer-events: none;
+  color: #64748b;
+}
+
+/* The Premium Button matching your Reference */
+.btn-premium-book {
+  background-color: #6d83b4; /* Muted Premium Blue-Gray */
+  color: #ffffff;
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-premium-book:hover:not(:disabled) {
+  background-color: #1e3a8a; /* Darker CityCare Blue on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.2);
+}
+
+.btn-premium-book:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

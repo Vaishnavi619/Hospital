@@ -4,37 +4,57 @@
     <div class="text-center mt-3">
       <h1 class="display-5 fw-bold text-primary">CityCare Hospital</h1>
       <p class="lead text-muted mx-auto" style="max-width: 800px;">
-        Providing world-class healthcare since 1998. Our facility is home to over 50+ specialized medical wings 
-        and a team of doctors dedicated to your long-term well-being.
+        Providing world-class healthcare since 1998. Dedicated to your long-term well-being.
       </p>
     </div>
   </div>
 </section>
 
 <div class="container py-5">
-  <div class="row mb-5 text-center">
-    <div class="col-12">
-      <h2 class="fw-bold">Our Medical Specialists</h2>
-      <p class="text-secondary">Expert care across Eyes, Dental, ENT, and more.</p>
-      <div class="divider mx-auto"></div>
+  <div class="row mb-5 justify-content-center">
+    <div class="col-lg-10">
+      <div class="filter-panel p-4 rounded-4 shadow-sm border">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-primary"></i></span>
+              <input type="text" class="form-control border-start-0 ps-0" placeholder="Search by name or speciality..." 
+                     [(ngModel)]="searchTerm" (input)="applyFilter()">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <select class="form-select" [(ngModel)]="selectedDept" (change)="applyFilter()">
+              <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+            </select>
+          </div>
+          <div class="col-md-2 text-md-end text-center">
+            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">
+              {{ filteredDoctors.length }} Doctors
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="row g-4">
-    <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let doc of doctors">
+    <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let doc of filteredDoctors">
       <div class="card h-100 border-0 shadow-sm doctor-card">
-        <div class="img-container">
+        <div class="img-container position-relative">
           <img [src]="doc.image" class="card-img-top doctor-img" [alt]="doc.name">
           <div class="dept-overlay">{{ doc.dept }}</div>
         </div>
-        <div class="card-body text-center">
+        <div class="card-body d-flex flex-column text-center">
           <h5 class="card-title mb-1 fw-bold text-dark">{{ doc.name }}</h5>
           <p class="text-primary small fw-semibold mb-2">{{ doc.title }}</p>
           <hr class="my-2 opacity-25">
           <p class="card-text small text-muted mb-1"><strong>Spec:</strong> {{ doc.speciality }}</p>
-          <p class="card-text text-success fw-bold x-small">
-            <i class="bi bi-clock-history"></i> {{ doc.exp }} Exp
-          </p>
+          <div class="mb-3">
+            <span class="exp-badge">{{ doc.exp }} Exp</span>
+          </div>
+          <button class="btn btn-connect mt-auto rounded-pill py-2 fw-bold" (click)="onConnect()">
+            Connect <i class="bi bi-arrow-right-short"></i>
+          </button>
         </div>
       </div>
     </div>

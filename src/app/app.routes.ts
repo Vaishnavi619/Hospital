@@ -43,6 +43,20 @@ import { SuperadminDashboardComponent } from './components/superadmin-dashboard/
 import { ReportDashboardComponent } from './components/admin/report-dashboard/report-dashboard.component';
 import { DoctorAvailabilityComponent } from './components/doctor-availability/doctor-availability.component';
 import { BookAppointmentComponent } from './components/booking/book-appointment/book-appointment.component';
+import { MessagesComponent } from './admin/messages/messages.component';
+import { CardiologyDetailComponent } from './components/cardiology-detail/cardiology-detail.component';
+import { OrthopedicsDetailComponent } from './components/orthopedics-detail/orthopedics-detail.component';
+import { OncologyDetailComponent } from './components/oncology-detail/oncology-detail.component';
+import { NeurologyDetailComponent } from './components/neurology-detail/neurology-detail.component';
+import { GastroDetailComponent } from './components/gastro-detail/gastro-detail.component';
+import { NephroUrologyDetailComponent } from './components/nephro-urology-detail/nephro-urology-detail.component';
+import { HistoryAppointmentsComponent } from './components/appointments/history-appointments/history-appointments.component';
+import { AdminViewReviewsComponent } from './components/admin-view-reviews/admin-view-reviews.component';
+import { BookHealthPackageComponent } from './components/book-health-package/book-health-package.component';
+import { HealthPackagesComponent } from './components/health-packages/health-packages.component';
+import { AdminHealthPackageBookingsComponent } from './components/admin/admin-health-package-bookings/admin-health-package-bookings.component';
+import { AddHealthPackageComponent } from './components/admin/add-health-package/add-health-package.component';
+import { ViewHealthPackagesComponent } from './components/admin/view-health-packages/view-health-packages.component';
 export const routes: Routes = [
 
   { path: '', component: HomeComponent },
@@ -107,6 +121,57 @@ export const routes: Routes = [
   {
   path: 'book-appointment',
   component: BookAppointmentComponent
+},
+{
+  path: 'admin/messages',
+  component: MessagesComponent
+},
+{
+  path: 'admin/appointments',
+  component: ViewAppointmentComponent
 }
+
+,{
+  path: 'admin/prescriptions',
+  component: ViewPrescriptionsComponent
+}
+,
+{
+  path: 'admin/view-bills',
+  component: ViewBillsComponent
+}
+,
+{ path: 'cardiology-detail', component: CardiologyDetailComponent },
+{ path: 'orthopedics-detail', component: OrthopedicsDetailComponent },
+{ path: 'oncology-detail', component: OncologyDetailComponent },
+{ path: 'neurology-detail', component: NeurologyDetailComponent },
+{ path: 'gastro-detail', component: GastroDetailComponent },
+
+{ path: 'nephro-urology-detail', component: NephroUrologyDetailComponent },
+{
+  path: 'appointments/history',
+  component: HistoryAppointmentsComponent
+},
+{
+  path: 'admin/reviews',
+  component: AdminViewReviewsComponent
+},
+{ path: 'health-packages', component: HealthPackagesComponent },
+ // { path: 'book-health-package', component: BookHealthPackageComponent },
+  {
+  path: 'admin/health-package-bookings',
+  component: AdminHealthPackageBookingsComponent
+},
+{ path: 'book-health-package/:id', component: BookHealthPackageComponent },
+{
+    path: 'admin/health-packages',
+    component: AddHealthPackageComponent
+  },
+  {
+  path: 'admin/health-packages/view',
+  component: ViewHealthPackagesComponent
+}
+
+
 
 ];

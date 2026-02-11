@@ -1,0 +1,137 @@
+<div class="main-content-wrapper">
+
+  <!-- PACKAGES LIST -->
+  <section class="container mt-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-dark display-6">Health Checkup Packages</h2>
+      <p class="text-muted">Comprehensive screening designed for your well-being</p>
+      <div class="header-line mx-auto"></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4 mb-4" *ngFor="let pkg of packages">
+        <div class="card h-100 package-card border-0 shadow-lg">
+
+          <div class="package-header text-center p-3 text-white">
+            <h5 class="fw-bold mb-0">{{ pkg.packageName }}</h5>
+          </div>
+
+          <div class="card-body p-4">
+            <div class="tests-container mb-4">
+              <div class="test-item" *ngFor="let test of pkg.testsIncluded">
+                <i class="bi bi-check-lg text-danger me-2"></i>
+                <span>{{ test }}</span>
+              </div>
+            </div>
+
+            <div class="price-footer border-top pt-3">
+              <div class="d-flex justify-content-between">
+                <div class="text-decoration-line-through text-secondary">
+                  ₹{{ pkg.actualPrice }}
+                </div>
+                <div class="fw-bold text-primary">
+                  ₹{{ pkg.offerPrice }}
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM (SAME PAGE) -->
+<section class="booking-section-premium py-5 position-relative">
+  <div class="container text-center py-5">
+    <h1 class="display-4 fw-light text-white mb-2">
+      Your Health Plan <span class="fw-bold accent-text">starts here</span>
+    </h1>
+    <p class="text-white-50 mb-5 fs-5">Please select your preferred Health Package for a comprehensive check-up.</p>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="booking-card shadow-lg p-5">
+          
+          <form class="booking-form" #bookingForm="ngForm" (ngSubmit)="bookingForm.form.valid && submitBooking()">
+            
+            <div class="mb-3 text-start">
+              <input type="text"
+                     class="form-control"
+                     placeholder="Your Full Name*"
+                     name="patientName"
+                     #pName="ngModel"
+                     [(ngModel)]="booking.patientName"
+                     required
+                     minlength="3" />
+              <div *ngIf="pName.invalid && (pName.dirty || pName.touched)" class="text-danger small mt-1">
+                <span *ngIf="pName.errors?.['required']">Name is required.</span>
+                <span *ngIf="pName.errors?.['minlength']">Name must be at least 3 characters.</span>
+              </div>
+            </div>
+
+            <div class="mb-3 text-start">
+              <input type="email"
+                     class="form-control"
+                     placeholder="Email Address*"
+                     name="email"
+                     #email="ngModel"
+                     [(ngModel)]="booking.email"
+                     required
+                     pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" />
+              <div *ngIf="email.invalid && (email.dirty || email.touched)" class="text-danger small mt-1">
+                <span *ngIf="email.errors?.['required']">Email is required.</span>
+                <span *ngIf="email.errors?.['pattern']">Please enter a valid email address.</span>
+              </div>
+            </div>
+
+            <div class="mb-3 text-start">
+              <input type="tel"
+                     class="form-control"
+                     placeholder="Phone Number*"
+                     name="phone"
+                     #phone="ngModel"
+                     [(ngModel)]="booking.phone"
+                     required
+                     pattern="^[0-9]{10}$" />
+              <div *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="text-danger small mt-1">
+                <span *ngIf="phone.errors?.['required']">Phone number is required.</span>
+                <span *ngIf="phone.errors?.['pattern']">Enter a valid 10-digit number.</span>
+              </div>
+            </div>
+
+            <div class="mb-4 text-start">
+              <select class="form-control"
+                      name="healthPackageId"
+                      #pkg="ngModel"
+                      [(ngModel)]="booking.healthPackageId"
+                      required>
+                <option [ngValue]="null" disabled selected>Choose Your Health Package*</option>
+                <option *ngFor="let pkg of packages" [ngValue]="pkg.id">
+                  {{ pkg.packageName }}
+                </option>
+              </select>
+              <div *ngIf="pkg.invalid && (pkg.dirty || pkg.touched)" class="text-danger small mt-1">
+                Please select a package.
+              </div>
+            </div>
+
+            <button type="submit"
+                    [disabled]="bookingForm.form.invalid"
+                    class="btn btn-booking-submit btn-lg w-100">
+              Proceed to Booking
+            </button>
+          </form>
+
+          <div *ngIf="successMessage" class="alert alert-success mt-4 d-flex align-items-center">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            {{ successMessage }}
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>

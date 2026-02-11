@@ -1,88 +1,102 @@
-<app-back-button></app-back-button>
-<div class="container py-4">
-  <h2 class="text-center text-success mb-4">List of Medicines</h2>
-
-  <!-- 🔍 Search bar -->
-  <div class="d-flex justify-content-end mb-3">
-    <input
-      type="text"
-      class="form-control w-25"
-      placeholder="🔍 Search medicines..."
-      [(ngModel)]="searchText"
-      (ngModelChange)="page = 1"
-    />
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <app-back-button></app-back-button>
+    <h2 class="fw-bold text-success mb-0">Medicine Inventory</h2>
+    <div class="search-box">
+      <div class="input-group shadow-sm">
+        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control border-start-0"
+          placeholder="Search name, type or composition..."
+          [(ngModel)]="searchText"
+          (input)="onSearch()"
+        />
+      </div>
+    </div>
   </div>
 
-  <!-- 📋 Medicines table -->
-  <table class="table table-bordered table-hover" *ngIf="filteredMedicines.length > 0; else noData">
-    <thead class="table-success text-center">
-      <tr>
-        <th>SL No</th>
-        <th>Name</th>
-        <th>Price (₹)</th>
-        <th>Manufacturer</th>
-        <th>Type</th>
-        <th>Pack Size</th>
-        <th>Composition 1</th>
-        <th>Composition 2</th>
-        <th>Discontinued?</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
+  <div class="card border-0 shadow-sm rounded-4">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0" *ngIf="filteredMedicines.length > 0; else noData">
+        <thead class="bg-success text-white">
+          <tr>
+            <th class="ps-4">SL</th>
+            <th>Medicine Details</th>
+            <th>Commercial</th>
+            <th>Type</th>
+            <th>Composition</th>
+            <th class="text-center">Status</th>
+            <th class="text-center pe-4">Actions</th>
+          </tr>
+        </thead>
 
-    <tbody class="text-center">
-      <tr *ngFor="let medicine of paginatedMedicines; let i = index">
-        <td>{{ (page - 1) * pageSize + i + 1 }}</td>
-        <td>{{ medicine.name }}</td>
-        <td>₹{{ medicine.price }}</td>
-        <td>{{ medicine.manufacturerName }}</td>
-        <td>{{ medicine.type }}</td>
-        <td>{{ medicine.packSizeLabel }}</td>
-        <td>{{ medicine.shortComposition1 }}</td>
-        <td>{{ medicine.shortComposition2 }}</td>
-        <td>
-          <span class="badge" [ngClass]="medicine.discontinued ? 'bg-danger' : 'bg-success'">
-            {{ medicine.discontinued ? 'Yes' : 'No' }}
-          </span>
-        </td>
-        <td>
-          <a
-            [routerLink]="['/admin/update-medicine', medicine.medicineId]"
-            class="btn btn-sm btn-outline-primary me-2"
-          >Update</a>
-          <button
-            (click)="deleteMedicine(medicine.medicineId)"
-            class="btn btn-sm btn-outline-danger"
-          >
-            Delete
-          </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+        <tbody>
+          <tr *ngFor="let medicine of paginatedMedicines; let i = index">
+            <td class="ps-4 text-muted small">{{ (page - 1) * pageSize + i + 1 }}</td>
+            
+            <td>
+              <div class="fw-bold text-dark">{{ medicine.name }}</div>
+              <div class="text-muted small">{{ medicine.manufacturerName }}</div>
+            </td>
 
-  <!-- 🛑 No Data -->
+            <td>
+              <div class="text-success fw-bold">₹{{ medicine.price }}</div>
+              <div class="x-small text-muted">{{ medicine.packSizeLabel }}</div>
+            </td>
+
+            <td><span class="badge bg-light text-dark border">{{ medicine.type }}</span></td>
+
+            <td>
+              <div class="small text-truncate" style="max-width: 150px;" [title]="medicine.shortComposition1">
+                {{ medicine.shortComposition1 }}
+              </div>
+              <div class="x-small text-muted text-truncate" style="max-width: 150px;">
+                {{ medicine.shortComposition2 }}
+              </div>
+            </td>
+
+            <td class="text-center">
+              <span class="status-indicator" [class.discontinued]="medicine.discontinued">
+                {{ medicine.discontinued ? 'Discontinued' : 'Active' }}
+              </span>
+            </td>
+
+            <td class="text-center pe-4">
+              <div class="btn-group">
+                <a [routerLink]="['/admin/update-medicine', medicine.medicineId]" class="btn btn-sm btn-outline-primary">
+                  <i class="bi bi-pencil-square"></i>
+                </a>
+                <button (click)="deleteMedicine(medicine.medicineId)" class="btn btn-sm btn-outline-danger">
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
   <ng-template #noData>
-    <div class="alert alert-warning text-center">No medicines found.</div>
+    <div class="text-center py-5 bg-white rounded-4 shadow-sm mt-3">
+      <i class="bi bi-capsule-pill text-muted display-1"></i>
+      <h4 class="mt-3 text-muted">No medicines found matching your search.</h4>
+    </div>
   </ng-template>
 
-  <!-- 📑 Pagination -->
-  <nav *ngIf="filteredMedicines.length > pageSize" class="mt-3">
+  <nav *ngIf="filteredMedicines.length > pageSize" class="mt-4">
     <ul class="pagination justify-content-center">
       <li class="page-item" [class.disabled]="page === 1">
-        <button class="page-link" (click)="goToPage(page - 1)">Previous</button>
+        <button class="page-link shadow-sm" (click)="goToPage(page - 1)"><i class="bi bi-chevron-left"></i></button>
       </li>
 
-      <li
-        class="page-item"
-        *ngFor="let pg of [].constructor(totalPages); let i = index"
-        [class.active]="page === i + 1"
-      >
-        <button class="page-link" (click)="goToPage(i + 1)">{{ i + 1 }}</button>
+      <li class="page-item mx-1" *ngFor="let pg of [].constructor(totalPages); let i = index" [class.active]="page === i + 1">
+        <button class="page-link shadow-sm rounded-circle" (click)="goToPage(i + 1)">{{ i + 1 }}</button>
       </li>
 
       <li class="page-item" [class.disabled]="page === totalPages">
-        <button class="page-link" (click)="goToPage(page + 1)">Next</button>
+        <button class="page-link shadow-sm" (click)="goToPage(page + 1)"><i class="bi bi-chevron-right"></i></button>
       </li>
     </ul>
   </nav>

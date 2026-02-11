@@ -1,0 +1,28 @@
+/* Orthopedics Specific Hero */
+.orthopedics-hero {
+  background: linear-gradient(rgba(20, 48, 44, 0.85), rgba(20, 48, 44, 0.85)), 
+              url('https://img.freepik.com/free-photo/orthopedic-doctor-working-with-skeleton-model_23-2148827827.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Ensure consistent specialist badge styling */
+.badge-experience {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  display: inline-block;
+  margin-top: 8px;
+}
+
+/* Reusing your perfected doctor card image CSS */
+.doctor-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: top;
+  border-right: 1px solid rgba(0,0,0,0.05);
+}

@@ -3,16 +3,18 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import Swal from 'sweetalert2';
 import { BackButtonComponent } from '../../components/shared/back-button/back-button.component';
 
 @Component({
   selector: 'app-register-doctor',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule,BackButtonComponent],
+  imports: [CommonModule, ReactiveFormsModule, BackButtonComponent],
   templateUrl: './register-doctor.component.html',
   styleUrls: ['./register-doctor.component.css']
 })
 export class RegisterDoctorComponent implements OnInit {
+
   doctorForm!: FormGroup;
 
   constructor(
@@ -21,46 +23,91 @@ export class RegisterDoctorComponent implements OnInit {
     private router: Router
   ) {}
 
-  ngOnInit(): void {
-    this.doctorForm = this.fb.group({
-      doctorName: ['', Validators.required],
-      specialization: ['', Validators.required],
-      experience: ['', [Validators.required, Validators.min(1)]],
-      timings: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]] // ✅ Added email field
-    });
-  }
+ngOnInit(): void {
+  this.doctorForm = this.fb.group({
+    doctorName: [
+      '',
+      [Validators.required, Validators.pattern('^[A-Za-z ]+$')]
+    ],
+    specialization: ['', Validators.required],
+    experience: [
+      '',
+      [Validators.required, Validators.min(1), Validators.max(50)]
+    ],
+    medicalLicenseNumber: [
+      '',
+      [
+        Validators.required,
+        Validators.pattern('^[A-Z]{2}\\/[0-9]{4,6}\\/[0-9]{4}$')
+      ]
+    ],
+    contactNumber: [
+      '',
+      [Validators.required, Validators.pattern('^[0-9]{10}$')]
+    ],
+    email: ['', [Validators.required, Validators.email]]
+  });
+}
+
+
 
   onSubmit(): void {
+
     if (this.doctorForm.invalid) {
-      alert('Please fill in all required fields');
+      Swal.fire({
+        icon: 'warning',
+        title: 'Incomplete Form',
+        text: 'Please fill all required fields properly'
+      });
       return;
     }
 
-    const doctorData = this.doctorForm.value;
+    // Send only required backend fields
+    const formValue = this.doctorForm.value;
+
+    const doctorData = {
+      doctorName: formValue.doctorName,
+      specialization: formValue.specialization,
+      experience: formValue.experience,
+      email: formValue.email
+      // timings not sent
+      // medicalLicenseNumber & contactNumber not sent (frontend only)
+    };
 
     this.http.post('http://localhost:8081/api/doctors', doctorData).subscribe({
       next: () => {
-        alert('Doctor registered successfully');
-        this.router.navigate(['/admin/view-doctors']);
+        Swal.fire({
+          icon: 'success',
+          title: 'Success',
+          text: 'Doctor registered successfully',
+          confirmButtonColor: '#3085d6'
+        }).then(() => {
+          this.router.navigate(['/admin/view-doctors']);
+        });
       },
       error: (err) => {
-        console.error('Registration failed:', err);
-        alert('Failed to register doctor');
+        console.error(err);
+        Swal.fire({
+          icon: 'error',
+          title: 'Registration Failed',
+          text: 'Something went wrong!'
+        });
       }
     });
   }
 
-  preventNegative(event: KeyboardEvent) {
-    if (event.key === '-' || event.key === 'e' || event.key === '0') {
-      event.preventDefault();
-    }
-  }
-
   allowOnlyDigits(event: KeyboardEvent): void {
-    const char = event.key;
-    if (!/^[1-9]$/.test(char)) {
-      event.preventDefault(); // Block non-digit characters and 0
-    }
+  const char = event.key;
+  if (!/^[0-9]$/.test(char)) {
+    event.preventDefault();
   }
+}
+
+allowContactDigits(event: KeyboardEvent): void {
+  const char = event.key;
+  if (!/^[0-9]$/.test(char)) {
+    event.preventDefault();
+  }
+}
+
 }

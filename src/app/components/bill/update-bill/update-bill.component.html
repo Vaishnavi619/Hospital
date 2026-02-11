@@ -1,23 +1,50 @@
-<app-back-button></app-back-button>
 <div class="container mt-5">
-  <h2 class="text-center mb-4">Update Bill</h2>
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <app-back-button></app-back-button>
+      
+      <div class="card shadow-sm border-0 rounded-4 mt-3">
+        <div class="card-header bg-white border-bottom py-3">
+          <h4 class="text-center fw-bold text-primary mb-0">
+            <i class="bi bi-pencil-square me-2"></i>Update Bill Details
+          </h4>
+        </div>
+        
+        <div class="card-body p-4">
+          <form [formGroup]="billForm" (ngSubmit)="updateBill()">
+            
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-secondary">Consultation Fee (₹)</label>
+              <div class="input-group has-validation">
+                <span class="input-group-text bg-light">₹</span>
+                <input 
+                  type="number" 
+                  class="form-control form-control-lg" 
+                  formControlName="consultationFee"
+                  [class.is-invalid]="billForm.get('consultationFee')?.invalid && billForm.get('consultationFee')?.touched"
+                  placeholder="Enter amount"
+                />
+                <div class="invalid-feedback">
+                  <span *ngIf="billForm.get('consultationFee')?.hasError('required')">Consultation fee is required.</span>
+                  <span *ngIf="billForm.get('consultationFee')?.hasError('min')">Fee must be at least ₹1.</span>
+                </div>
+              </div>
+              <div class="form-text mt-2">Updating this will recalculate the total bill amount automatically.</div>
+            </div>
 
-  <form [formGroup]="billForm" (ngSubmit)="updateBill()">
-    <div class="mb-3">
-  <label class="form-label">Consultation Fee</label>
- <input type="number" class="form-control" formControlName="consultationFee" />
-
-
-  <div class="invalid-feedback" *ngIf="billForm.get('consultationFee')?.hasError('required') && billForm.get('consultationFee')?.touched">
-    Consultation fee is required.
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm" [disabled]="billForm.invalid">
+                <i class="bi bi-check-circle me-2"></i>Save Changes
+              </button>
+              <button type="button" class="btn btn-light btn-sm rounded-pill mt-2" (click)="billForm.reset()">
+                Reset Form
+              </button>
+            </div>
+            
+          </form>
+        </div>
+      </div>
+      
+    </div>
   </div>
-
-  <div class="invalid-feedback" *ngIf="billForm.get('consultationFee')?.hasError('min') && billForm.get('consultationFee')?.touched">
-    Consultation fee must be greater than 0.
-  </div>
-</div>
-
-
-    <button type="submit" class="btn btn-success" [disabled]="billForm.invalid">Update Bill</button>
-  </form>
 </div>

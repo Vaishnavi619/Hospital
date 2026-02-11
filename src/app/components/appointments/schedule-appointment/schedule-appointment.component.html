@@ -20,8 +20,9 @@
                 (change)="onDoctorOrDateChange()">
           <option value="" disabled selected>Select Doctor</option>
           <option *ngFor="let doctor of doctors" [value]="doctor.doctorId">
-            {{ doctor.doctorName }}
-          </option>
+  {{ doctor.doctorName }} - {{ doctor.specialization }}
+</option>
+
         </select>
       </div>
 

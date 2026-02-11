@@ -4,10 +4,12 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { BackButtonComponent } from '../../components/shared/back-button/back-button.component';
+import Swal from 'sweetalert2'; // ✅ Added SweetAlert2
 
 @Component({
   selector: 'app-update-medicine',
   templateUrl: './update-medicine.component.html',
+  styleUrls: ['./update-medicine.component.css'],
   imports: [ReactiveFormsModule, CommonModule, BackButtonComponent],
   standalone: true
 })
@@ -48,12 +50,30 @@ export class UpdateMedicineComponent implements OnInit {
         const med = res.data;
         this.medicineForm.patchValue(med);
       },
-      error: () => alert('❌ Failed to load medicine details')
+      error: () => {
+        // ✅ SweetAlert for Load Error
+        Swal.fire({
+          icon: 'error',
+          title: 'Data Load Error',
+          text: 'Failed to retrieve medicine details. Please try again.',
+          confirmButtonColor: '#3085d6'
+        });
+      }
     });
   }
 
   onSubmit() {
     if (this.medicineForm.invalid) return;
+
+    // ✅ SweetAlert Loading State
+    Swal.fire({
+      title: 'Updating...',
+      text: 'Applying changes to the medicine record',
+      allowOutsideClick: false,
+      didOpen: () => {
+        Swal.showLoading();
+      }
+    });
 
     const updatedMedicine = this.medicineForm.value;
     const token = localStorage.getItem('token');
@@ -62,10 +82,26 @@ export class UpdateMedicineComponent implements OnInit {
       headers: { Authorization: `Bearer ${token}` }
     }).subscribe({
       next: () => {
-        alert('✅ Medicine updated successfully!');
-        this.router.navigate(['/admin/view-medicines']);
+        // ✅ Success SweetAlert
+        Swal.fire({
+          icon: 'success',
+          title: 'Successfully Updated!',
+          text: 'The medicine record has been modified.',
+          timer: 2000,
+          showConfirmButton: false
+        }).then(() => {
+          this.router.navigate(['/admin/view-medicines']);
+        });
       },
-      error: () => alert('❌ Failed to update medicine')
+      error: () => {
+        // ✅ SweetAlert for Update Error
+        Swal.fire({
+          icon: 'error',
+          title: 'Update Failed',
+          text: 'There was an error saving your changes.',
+          confirmButtonColor: '#d33'
+        });
+      }
     });
   }
 

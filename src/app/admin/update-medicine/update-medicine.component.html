@@ -1,68 +1,94 @@
-<app-back-button></app-back-button>
-<div class="container py-4">
-  <h2 class="text-center text-primary mb-4">Update Medicine</h2>
+<div class="admin-bg py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10">
+        <app-back-button></app-back-button>
 
-  <form [formGroup]="medicineForm" (ngSubmit)="onSubmit()" class="p-4 border rounded shadow">
-    <!-- Name -->
-    <div class="mb-3">
-      <label for="name" class="form-label">Medicine Name</label>
-      <input type="text" id="name" class="form-control" formControlName="name" />
-    </div>
+        <div class="card border-0 shadow-lg rounded-4 mt-3">
+          <div class="card-header bg-success text-white py-4 text-center rounded-top-4">
+            <i class="bi bi-pencil-square display-5 mb-2"></i>
+            <h2 class="fw-bold mb-0">Modify Medicine Record</h2>
+            <p class="mb-0 opacity-75 small">ID: #{{ medicineId }} | Editing Pharmacy Inventory</p>
+          </div>
 
-    <!-- Price -->
-    <div class="mb-3">
-      <label for="price" class="form-label">Price (₹)</label>
-      <input
-        type="text"
-        id="price"
-        formControlName="price"
-        class="form-control"
-        pattern="^[1-9][0-9]*$"
-        maxlength="6"
-        (keypress)="allowOnlyDigits($event)"
-      />
-      <div *ngIf="medicineForm.get('price')?.touched && medicineForm.get('price')?.invalid" class="text-danger mt-1">
-        <div *ngIf="medicineForm.get('price')?.errors?.['pattern']">Price must be a number and not start with 0.</div>
-        <div *ngIf="medicineForm.get('price')?.errors?.['required']">Price is required.</div>
+          <div class="card-body p-4 p-md-5 bg-white">
+            <form [formGroup]="medicineForm" (ngSubmit)="onSubmit()">
+              
+              <div class="row">
+                <div class="col-12 mb-4">
+                  <label class="form-label small fw-bold text-muted">MEDICINE NAME</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="bi bi-capsule"></i></span>
+                    <input type="text" formControlName="name" class="form-control" placeholder="Enter medicine name" />
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <label class="form-label small fw-bold text-muted">PRICE (₹)</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">₹</span>
+                    <input
+                      type="text"
+                      formControlName="price"
+                      class="form-control"
+                      maxlength="6"
+                      (keypress)="allowOnlyDigits($event)"
+                    />
+                  </div>
+                  <div *ngIf="medicineForm.get('price')?.touched && medicineForm.get('price')?.invalid" class="text-danger small mt-1">
+                    Valid price is required.
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <label class="form-label small fw-bold text-muted">MEDICINE TYPE</label>
+                  <input type="text" formControlName="type" class="form-control" placeholder="Tablet, Syrup, Injection..." />
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <label class="form-label small fw-bold text-muted">MANUFACTURER</label>
+                  <input type="text" formControlName="manufacturerName" class="form-control" />
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <label class="form-label small fw-bold text-muted">PACK SIZE</label>
+                  <input type="text" formControlName="packSizeLabel" class="form-control" placeholder="10 tabs / 100ml" />
+                </div>
+
+                <div class="col-12 mb-4">
+                  <div class="p-3 bg-light rounded-3 border border-dashed">
+                    <h6 class="fw-bold text-success mb-3 small"><i class="bi bi-flask me-2"></i>CHEMICAL COMPOSITION</h6>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label x-small fw-bold">COMPOSITION 1</label>
+                        <input type="text" formControlName="shortComposition1" class="form-control bg-white" />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label x-small fw-bold">COMPOSITION 2</label>
+                        <input type="text" formControlName="shortComposition2" class="form-control bg-white" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 mb-4">
+                  <div class="form-check form-switch p-3 bg-light rounded-3 ms-0 d-flex align-items-center justify-content-between">
+                    <div>
+                      <label class="form-check-label fw-bold mb-0 text-dark ps-2" for="isDiscontinued">Discontinued Product</label>
+                      <p class="x-small text-muted mb-0 ps-2">Switch on if this medicine is no longer in stock.</p>
+                    </div>
+                    <input type="checkbox" id="isDiscontinued" class="form-check-input ms-0 me-2" style="width: 3em; height: 1.5em;" formControlName="isDiscontinued" />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-success btn-lg w-100 shadow-sm fw-bold py-3 mt-3 rounded-3" [disabled]="!medicineForm.valid">
+                <i class="bi bi-save me-2"></i> Save Changes
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
-
-    <!-- Manufacturer -->
-    <div class="mb-3">
-      <label for="manufacturerName" class="form-label">Manufacturer</label>
-      <input type="text" id="manufacturerName" class="form-control" formControlName="manufacturerName" />
-    </div>
-
-    <!-- Type -->
-    <div class="mb-3">
-      <label for="type" class="form-label">Type</label>
-      <input type="text" id="type" class="form-control" formControlName="type" />
-    </div>
-
-    <!-- Pack Size -->
-    <div class="mb-3">
-      <label for="packSizeLabel" class="form-label">Pack Size</label>
-      <input type="text" id="packSizeLabel" class="form-control" formControlName="packSizeLabel" />
-    </div>
-
-    <!-- Composition 1 -->
-    <div class="mb-3">
-      <label for="shortComposition1" class="form-label">Composition 1</label>
-      <input type="text" id="shortComposition1" class="form-control" formControlName="shortComposition1" />
-    </div>
-
-    <!-- Composition 2 -->
-    <div class="mb-3">
-      <label for="shortComposition2" class="form-label">Composition 2</label>
-      <input type="text" id="shortComposition2" class="form-control" formControlName="shortComposition2" />
-    </div>
-
-    <!-- Discontinued -->
-    <div class="mb-3 form-check">
-      <input type="checkbox" id="isDiscontinued" class="form-check-input" formControlName="isDiscontinued" />
-      <label for="isDiscontinued" class="form-check-label">Discontinued</label>
-    </div>
-
-    <button type="submit" class="btn btn-success w-100" [disabled]="!medicineForm.valid">Update</button>
-  </form>
+  </div>
 </div>

@@ -1,0 +1,120 @@
+/* --- Hero Section --- */
+.service-hero {
+  background: linear-gradient(rgba(20, 30, 48, 0.85), rgba(20, 30, 48, 0.85)), 
+              url('https://img.freepik.com/free-photo/doctor-working-with-futuristic-interface_23-2148827827.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 100px 0;
+}
+
+.text-primary-light {
+  color: #5dade2;
+}
+
+/* --- Treatment Cards Section --- */
+.treatment-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden; /* Important for treatment-img zoom */
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.treatment-img {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+  border-bottom: 3px solid #0d6efd;
+  transition: transform 0.5s ease;
+}
+
+.treatment-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.treatment-card:hover .treatment-img {
+  transform: scale(1.08);
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 1.5rem;
+}
+
+/* --- AI Visual Section --- */
+.ai-visual-section {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.ai-visual-section img {
+  height: 350px;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* --- Lead Specialist Section (Perfected) --- */
+.doctor-card {
+  background: #fff;
+  border-radius: 20px; /* Slightly rounder for premium feel */
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Perfect Photo Alignment */
+.doctor-card img {
+  width: 100%;
+  height: 280px; /* Fixed height for uniformity */
+  object-fit: cover;
+  object-position: top; /* Ensures doctor's face is always centered */
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.doctor-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12) !important;
+}
+
+.doctor-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Typography & Badges */
+.doctor-card h5 {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 4px;
+}
+
+.doctor-card .text-primary {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.x-small {
+  font-size: 0.8rem;
+  color: #6c757d;
+  line-height: 1.5;
+}
+
+.badge-experience {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* Helper Class */
+.object-fit-cover {
+  object-fit: cover;
+}

@@ -1,0 +1,15 @@
+.neurology-hero {
+  background: linear-gradient(rgba(14, 25, 43, 0.85), rgba(14, 25, 43, 0.85)), 
+              url('https://img.freepik.com/free-photo/doctor-analyzing-brain-activity_23-2148827827.jpg') center/cover;
+}
+
+.badge-experience {
+  background-color: #e0f2f1;
+  color: #00796b;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  display: inline-block;
+  margin-top: 8px;
+}

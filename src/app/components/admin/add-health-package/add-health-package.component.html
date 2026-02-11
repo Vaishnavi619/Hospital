@@ -1,0 +1,80 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-header bg-primary py-4 text-center border-0">
+          <i class="bi bi-heart-pulse text-white fs-1"></i>
+          <h2 class="text-white fw-bold mb-0 mt-2">Add New Health Package</h2>
+          <p class="text-white-50 mb-0">Create a new diagnostic bundle for patients</p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          <form (ngSubmit)="submit()">
+
+            <div class="mb-4">
+              <label class="form-label fw-bold text-secondary small text-uppercase">Package Name</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><i class="bi bi-tag"></i></span>
+                <input type="text"
+                       class="form-control bg-light border-start-0 ps-0"
+                       placeholder="e.g. Executive Cardiac Health Checkup"
+                       required
+                       [(ngModel)]="packageData.packageName"
+                       name="packageName">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label fw-bold text-secondary small text-uppercase">Actual Price (₹)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">₹</span>
+                  <input type="number"
+                         class="form-control bg-light border-start-0 ps-0"
+                         placeholder="0.00"
+                         required
+                         [(ngModel)]="packageData.actualPrice"
+                         name="actualPrice">
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <label class="form-label fw-bold text-secondary small text-uppercase">Offer Price (₹)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">₹</span>
+                  <input type="number"
+                         class="form-control bg-light border-start-0 ps-0"
+                         placeholder="0.00"
+                         required
+                         [(ngModel)]="packageData.offerPrice"
+                         name="offerPrice">
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-bold text-secondary small text-uppercase">Tests Included</label>
+              <div class="position-relative">
+                <textarea class="form-control bg-light"
+                          rows="4"
+                          placeholder="Blood Test, ECG, X-Ray, Lipid Profile..."
+                          [(ngModel)]="packageData.testsInput"
+                          name="testsInput"></textarea>
+                <div class="form-text mt-2"><i class="bi bi-info-circle me-1"></i>Separate each test with a comma ( , )</div>
+              </div>
+            </div>
+
+            <div class="d-grid mt-5">
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm py-3 transition-btn">
+                <i class="bi bi-plus-circle me-2"></i> Register Package
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

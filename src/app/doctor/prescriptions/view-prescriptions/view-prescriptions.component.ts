@@ -14,10 +14,11 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./view-prescriptions.component.css']
 })
 export class ViewPrescriptionsComponent implements OnInit {
+
   prescriptions: any[] = [];
-  currentPage: number = 1;
-  pageSize: number = 5;
-  searchText: string = '';
+  currentPage = 1;
+  pageSize = 5;
+  searchText = '';
 
   constructor(
     private http: HttpClient,
@@ -25,34 +26,72 @@ export class ViewPrescriptionsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-  this.fetchPrescriptions(); // ✅ Always fetch fresh data when the page loads
-}
+    this.fetchPrescriptions();
+  }
 
-// ✅ Move API call here (so it can be reused after update/delete)
-fetchPrescriptions(): void {
-  this.prescriptionService.getPrescriptionsForLoggedInDoctor().subscribe({
-    next: (response: any) => {
-      console.log("✅ Doctor prescriptions loaded:", response);
-      this.prescriptions = (response.data || []).map((p: any) => {
-        if (p.medicinesJson) {
+  // 🔁 Fetch prescriptions based on role
+  fetchPrescriptions(): void {
+
+    const role = localStorage.getItem('role');
+    let apiCall;
+
+    if (role === 'ADMIN' || role === 'SUPER_ADMIN' || role === 'RECEPTIONIST') {
+      apiCall = this.prescriptionService.getAllPrescriptions();
+    }
+    else if (role === 'DOCTOR') {
+      apiCall = this.prescriptionService.getPrescriptionsForLoggedInDoctor();
+    }
+    else if (role === 'PATIENT') {
+      apiCall = this.prescriptionService.getPrescriptionsForLoggedInPatient();
+    }
+    else {
+      console.error('Unknown role');
+      return;
+    }
+
+    apiCall.subscribe({
+      next: (response: any) => {
+        this.prescriptions = (response.data || []).map((p: any) => {
+
+          // ✅ Parse medicinesJson safely
           try {
-            p.medicines = JSON.parse(p.medicinesJson);
+            p.medicines = p.medicinesJson
+              ? JSON.parse(p.medicinesJson)
+              : [];
           } catch {
             p.medicines = [];
           }
-        } else {
-          p.medicines = [];
-        }
-        return p;
-      });
-    },
-    error: (err) => {
-      console.error("❌ Error loading prescriptions:", err);
-    }
-  });
-}
 
+          // ✅ Backward compatibility (old JSON)
+          p.medicines.forEach((m: any) => {
+            m.noon = m.noon ?? m.afternoon ?? false;
+            m.evening = m.evening ?? m.night ?? false;
+            p.medicines.forEach((m: any) => {
 
+  // backward compatibility for schedule
+  m.noon = m.noon ?? m.afternoon ?? false;
+  m.evening = m.evening ?? m.night ?? false;
+
+  // DO NOT force 0
+  if (m.durationDays === undefined || m.durationDays === null) {
+    m.durationDays = '-';
+  }
+
+  if (m.quantity === undefined || m.quantity === null) {
+    m.quantity = '-';
+  }
+});
+
+          });
+
+          return p;
+        });
+      },
+      error: err => console.error('❌ Error loading prescriptions:', err)
+    });
+  }
+
+  // 🔍 Search
   get filteredPrescriptions(): any[] {
     const search = this.searchText.toLowerCase();
     return this.prescriptions.filter(p =>
@@ -62,6 +101,7 @@ fetchPrescriptions(): void {
     );
   }
 
+  // 📄 Pagination
   get paginatedPrescriptions(): any[] {
     const start = (this.currentPage - 1) * this.pageSize;
     return this.filteredPrescriptions.slice(start, start + this.pageSize);
@@ -79,22 +119,24 @@ fetchPrescriptions(): void {
     if (this.currentPage > 1) this.currentPage--;
   }
 
+  // 🗑 Delete
   deletePrescription(prescriptionId: number): void {
-    if (confirm('Are you sure you want to delete this prescription?')) {
-      this.http.delete(`http://localhost:8081/api/prescriptions/${prescriptionId}`).subscribe({
+    if (!confirm('Are you sure you want to delete this prescription?')) return;
+
+    this.http.delete(`http://localhost:8081/api/prescriptions/${prescriptionId}`)
+      .subscribe({
         next: () => {
           alert('✅ Prescription deleted successfully!');
-          window.location.reload();
+          this.fetchPrescriptions(); // refresh
         },
         error: (error: HttpErrorResponse) => {
           console.error('❌ Delete error:', error);
           if (error.status === 403) {
-            alert('❌ You cannot delete this prescription, bill is generated for it.');
+            alert('❌ Cannot delete. Bill already generated.');
           } else {
-            alert('❌ Failed to delete prescription. Please try again.');
+            alert('❌ Failed to delete prescription.');
           }
         }
       });
-    }
   }
 }

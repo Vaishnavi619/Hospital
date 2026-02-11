@@ -1,123 +1,127 @@
 <app-back-button></app-back-button>
 
 <div class="container py-5">
-  <h2 class="text-center text-primary mb-4">Update Patient</h2>
-
-  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
-
-    <!-- Full Name -->
-    <div class="mb-3">
-      <label>Full Name</label>
-      <input
-        type="text"
-        class="form-control"
-        formControlName="fullName"
-        (keypress)="allowOnlyLetters($event)"
-        [ngClass]="{'is-invalid': isInvalid('fullName')}"
-      />
-      <div class="invalid-feedback">
-        <div *ngIf="patientForm.get('fullName')?.errors?.['required']">
-          Full name is required
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        
+        <div class="card-header bg-primary py-4 text-center border-0">
+          <h2 class="text-white fw-light m-0">
+            <i class="bi bi-person-gear me-2"></i>Update <span class="fw-bold">Patient Profile</span>
+          </h2>
         </div>
-        <div *ngIf="patientForm.get('fullName')?.errors?.['pattern']">
-          Only letters and spaces allowed
-        </div>
-        <div *ngIf="patientForm.get('fullName')?.errors?.['minlength']">
-          Minimum 3 characters required
+
+        <div class="card-body p-4 p-md-5">
+          <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+
+            <div class="mb-4">
+              <label class="form-label fw-bold text-secondary">Full Name</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-primary"></i></span>
+                <input
+                  type="text"
+                  class="form-control border-start-0 ps-0"
+                  formControlName="fullName"
+                  placeholder="Enter full name"
+                  (keypress)="allowOnlyLetters($event)"
+                  [ngClass]="{'is-invalid': isInvalid('fullName')}"
+                />
+                <div class="invalid-feedback">
+                  <span *ngIf="patientForm.get('fullName')?.errors?.['required']">Full name is required</span>
+                  <span *ngIf="patientForm.get('fullName')?.errors?.['pattern']">Only letters and spaces allowed</span>
+                  <span *ngIf="patientForm.get('fullName')?.errors?.['minlength']">Minimum 3 characters required</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Age</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-calendar-event text-primary"></i></span>
+                  <input
+                    type="number"
+                    class="form-control border-start-0 ps-0"
+                    formControlName="age"
+                    placeholder="Age"
+                    (keydown)="preventInvalidAgeKeys($event)"
+                    [ngClass]="{'is-invalid': isInvalid('age')}"
+                  />
+                  <div class="invalid-feedback">
+                    <span *ngIf="patientForm.get('age')?.errors?.['required']">Age required</span>
+                    <span *ngIf="patientForm.get('age')?.errors?.['min']">Min 1</span>
+                    <span *ngIf="patientForm.get('age')?.errors?.['max']">Max 120</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Gender</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-gender-ambiguous text-primary"></i></span>
+                  <select
+                    class="form-select border-start-0 ps-0"
+                    formControlName="gender"
+                    [ngClass]="{'is-invalid': isInvalid('gender')}"
+                  >
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="invalid-feedback">Gender is required</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-bold text-secondary">Phone Number</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><i class="bi bi-phone text-primary"></i></span>
+                <input
+                  type="tel"
+                  class="form-control border-start-0 ps-0"
+                  formControlName="phone"
+                  placeholder="10-digit number"
+                  maxlength="10"
+                  (keypress)="allowOnlyDigits($event)"
+                  [ngClass]="{'is-invalid': isInvalid('phone')}"
+                />
+                <div class="invalid-feedback">
+                  <span *ngIf="patientForm.get('phone')?.errors?.['required']">Phone is required</span>
+                  <span *ngIf="patientForm.get('phone')?.errors?.['pattern']">Must be 10 digits</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <label class="form-label fw-bold text-secondary">Current Address</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 pt-2 align-items-start"><i class="bi bi-geo-alt text-primary"></i></span>
+                <textarea
+                  rows="3"
+                  class="form-control border-start-0 ps-0"
+                  formControlName="address"
+                  placeholder="Enter residential address"
+                  [ngClass]="{'is-invalid': isInvalid('address')}"
+                ></textarea>
+                <div class="invalid-feedback">
+                  <span *ngIf="patientForm.get('address')?.errors?.['required']">Address is required</span>
+                  <span *ngIf="patientForm.get('address')?.errors?.['minlength']">At least 5 characters</span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm fw-bold"
+              type="submit"
+              [disabled]="patientForm.invalid"
+            >
+              UPDATE RECORD
+            </button>
+
+          </form>
         </div>
       </div>
     </div>
-
-    <!-- Age -->
-    <div class="mb-3">
-      <label>Age</label>
-      <input
-        type="number"
-        class="form-control"
-        formControlName="age"
-        min="1"
-        max="120"
-        (keydown)="preventInvalidAgeKeys($event)"
-        [ngClass]="{'is-invalid': isInvalid('age')}"
-      />
-      <div class="invalid-feedback">
-        <div *ngIf="patientForm.get('age')?.errors?.['required']">
-          Age is required
-        </div>
-        <div *ngIf="patientForm.get('age')?.errors?.['min']">
-          Age must be at least 1
-        </div>
-        <div *ngIf="patientForm.get('age')?.errors?.['max']">
-          Age must be less than or equal to 120
-        </div>
-      </div>
-    </div>
-
-    <!-- Gender -->
-    <div class="mb-3">
-      <label>Gender</label>
-      <select
-        class="form-control"
-        formControlName="gender"
-        [ngClass]="{'is-invalid': isInvalid('gender')}"
-      >
-        <option value="">Select</option>
-        <option value="Male">Male</option>
-        <option value="Female">Female</option>
-        <option value="Other">Other</option>
-      </select>
-      <div class="invalid-feedback">
-        Gender is required
-      </div>
-    </div>
-
-    <!-- Phone -->
-    <div class="mb-3">
-      <label>Phone</label>
-      <input
-        type="tel"
-        class="form-control"
-        formControlName="phone"
-        maxlength="10"
-        (keypress)="allowOnlyDigits($event)"
-        [ngClass]="{'is-invalid': isInvalid('phone')}"
-      />
-      <div class="invalid-feedback">
-        <div *ngIf="patientForm.get('phone')?.errors?.['required']">
-          Phone number is required
-        </div>
-        <div *ngIf="patientForm.get('phone')?.errors?.['pattern']">
-          Phone number must be exactly 10 digits
-        </div>
-      </div>
-    </div>
-
-    <!-- Address -->
-    <div class="mb-3">
-      <label>Address</label>
-      <textarea
-        rows="2"
-        class="form-control"
-        formControlName="address"
-        [ngClass]="{'is-invalid': isInvalid('address')}"
-      ></textarea>
-      <div class="invalid-feedback">
-        <div *ngIf="patientForm.get('address')?.errors?.['required']">
-          Address is required
-        </div>
-        <div *ngIf="patientForm.get('address')?.errors?.['minlength']">
-          Address must be at least 5 characters
-        </div>
-      </div>
-    </div>
-
-    <button
-      class="btn btn-success w-100"
-      type="submit"
-      [disabled]="patientForm.invalid"
-    >
-      Update Patient
-    </button>
-
-  </form>
+  </div>
 </div>

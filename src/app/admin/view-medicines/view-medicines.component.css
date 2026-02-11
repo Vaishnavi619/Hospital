@@ -1,0 +1,41 @@
+.card { overflow: hidden; }
+.table thead th { font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px; padding: 1rem; }
+.table tbody td { padding: 1rem; border-color: #f8f9fa; }
+
+.search-box { width: 350px; }
+.search-box .form-control:focus { box-shadow: none; border-color: #198754; }
+
+.status-indicator {
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-indicator.discontinued {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.x-small { font-size: 0.7rem; }
+
+.pagination .page-link {
+    border: none;
+    color: #198754;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 2px;
+}
+
+.pagination .active .page-link {
+    background-color: #198754 !important;
+    color: white;
+}
+
+.btn-group .btn { padding: 0.4rem 0.8rem; }

@@ -13,7 +13,12 @@ import { NgChartsModule } from 'ng2-charts';
   imports: [CommonModule, NgChartsModule]
 })
 export class ReportDashboardComponent implements OnInit {
-
+public quickStats = [
+    { label: 'Total Visits', value: '4,281', icon: 'bi-people', trend: '+12%', trendClass: 'trend-up', bgClass: 'bg-soft-primary' },
+    { label: 'Net Revenue', value: '₹12.4L', icon: 'bi-cash-stack', trend: '+8%', trendClass: 'trend-up', bgClass: 'bg-soft-success' },
+    { label: 'Pending Bills', value: '18', icon: 'bi-clock-history', trend: '-2%', trendClass: 'trend-down', bgClass: 'bg-soft-warning' },
+    { label: 'Wait Time', value: '14m', icon: 'bi-hourglass-split', trend: '-5%', trendClass: 'trend-up', bgClass: 'bg-soft-danger' }
+  ];
   // Bar Chart Data (Appointments)
   public barChartType: ChartType = 'bar';
   public barChartData: ChartData<'bar'> = {

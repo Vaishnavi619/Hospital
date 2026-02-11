@@ -1,0 +1,86 @@
+<app-back-button></app-back-button>
+
+<div class="container mt-4">
+
+  <h2 class="text-center text-primary mb-4 fw-bold">
+    Patient Reviews
+  </h2>
+
+  <div *ngIf="reviews.length === 0"
+       class="alert alert-info text-center">
+
+    No pending reviews
+
+  </div>
+
+  <div class="table-responsive" *ngIf="reviews.length > 0">
+
+    <table class="table table-bordered table-hover shadow">
+
+      <thead class="table-dark text-center">
+
+        <tr>
+          <th>SL No</th>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Rating</th>
+          <th>Comment</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+
+      </thead>
+
+      <tbody class="text-center">
+
+        <tr *ngFor="let r of reviews; let i = index">
+
+          <td>{{ i + 1 }}</td>
+
+          <td>{{ r.patient?.fullName }}</td>
+
+          <td>{{ r.doctor?.doctorName }}</td>
+
+          <td>
+            ⭐ {{ r.rating }}/5
+          </td>
+
+          <td class="text-start">
+            {{ r.comment }}
+          </td>
+
+          <td>
+            <span class="badge bg-warning">
+              {{ r.status }}
+            </span>
+          </td>
+
+          <td>
+
+            <button
+              class="btn btn-sm btn-success me-2"
+              (click)="approve(r.id)">
+
+              ✔ Approve
+
+            </button>
+
+            <button
+              class="btn btn-sm btn-danger"
+              (click)="reject(r.id)">
+
+              ✖ Reject
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

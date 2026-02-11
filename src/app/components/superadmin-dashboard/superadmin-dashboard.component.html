@@ -1,9 +1,11 @@
 <div class="app-layout" [class.maintenance-active]="isMaintenanceMode">
   
-  <nav class="sidebar shadow-lg">
-    <div class="sidebar-header p-4 d-flex align-items-center">
-      <i class="bi bi-shield-lock-fill fs-2 text-primary"></i>
-      <span class="brand-name ms-2 fw-bold fs-5">Super Admin</span>
+  <aside class="sidebar shadow-lg">
+    <div class="sidebar-header">
+      <div class="logo-box">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+      <span class="brand-name">Super Admin</span>
     </div>
 
     <div class="nav-links">
@@ -18,54 +20,45 @@
       </a>
     </div>
 
-    <div class="sidebar-footer p-3 border-top mt-auto">
-      <button (click)="toggleMaintenance()" class="btn w-100 rounded-pill fw-bold mb-3" 
-              [ngClass]="isMaintenanceMode ? 'btn-light text-danger' : 'btn-outline-danger'">
-        <i class="bi bi-exclamation-octagon me-2"></i>
-        {{ isMaintenanceMode ? 'Disable Maint.' : 'Go Maintenance' }}
-      </button>
-      
-      <a (click)="onLogout()" class="nav-item text-danger border-0 bg-transparent py-2">
+    <div class="sidebar-footer">
+      <button (click)="onLogout()" class="logout-btn border-0 bg-transparent">
         <i class="bi bi-power"></i>
         <span class="link-text">Logout</span>
-      </a>
+      </button>
     </div>
-  </nav>
+  </aside>
 
   <main class="main-content">
-    <div class="announcement-bar py-2" [ngClass]="isMaintenanceMode ? 'bg-dark' : 'bg-primary'">
-      <marquee behavior="scroll" direction="left" class="text-white fw-bold">
-        📢 BROADCAST: {{ announcementText }}
-      </marquee>
+    <div class="announcement-bar shadow-sm" [ngClass]="isMaintenanceMode ? 'maint-bg' : 'live-bg'">
+      <div class="marquee-wrapper">
+        <span class="badge bg-white text-dark me-2 px-3 py-1">GLOBAL BROADCAST</span>
+        <marquee behavior="scroll" direction="left">{{ announcementText }}</marquee>
+      </div>
     </div>
 
-    <div class="container-fluid px-4 py-4">
+    <div class="content-container">
       <app-back-button></app-back-button>
 
-      <div class="header-section mb-4 mt-3 d-flex justify-content-between align-items-center">
-        <div>
-          <h1 class="fw-bold mb-1">System Command Center</h1>
-          <p class="text-muted m-0">Global Hospital Infrastructure Monitoring</p>
+      <header class="header-section">
+        <div class="title-group">
+          <h1 class="page-title">System Command Center</h1>
+          <p class="page-subtitle">Global Hospital Infrastructure Monitoring</p>
         </div>
-        <div class="announcement-input d-flex align-items-center gap-2">
-          <span class="small text-muted d-none d-md-block">Update Broadcast:</span>
-          <input [(ngModel)]="announcementText" class="form-control form-control-sm rounded-pill shadow-sm" style="width: 250px;">
+        <div class="broadcast-control shadow-sm">
+          <i class="bi bi-megaphone me-2 text-primary"></i>
+          <input [(ngModel)]="announcementText" placeholder="Update broadcast message...">
         </div>
-      </div>
+      </header>
 
       <div class="row g-4 mb-4">
-        <div class="col-md-3" *ngFor="let stat of stats">
-          <div class="stat-card p-4 shadow-sm border-0">
-            <div class="d-flex align-items-center">
-              <div class="icon-box rounded-3 me-3 d-flex align-items-center justify-content-center" 
-                   [style.background-color]="stat.color + '20'" [style.color]="stat.color" 
-                   style="width: 45px; height: 45px;">
-                <i class="bi fs-4" [ngClass]="stat.icon"></i>
-              </div>
-              <div>
-                <h6 class="text-muted mb-0 small text-uppercase fw-bold">{{ stat.label }}</h6>
-                <h3 class="fw-bold mb-0">{{ stat.value }}</h3>
-              </div>
+        <div class="col-xl-3 col-md-6" *ngFor="let stat of stats">
+          <div class="stat-card border-0 shadow-sm">
+            <div class="stat-icon" [style.background-color]="stat.color + '15'" [style.color]="stat.color">
+              <i class="bi" [ngClass]="stat.icon"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">{{ stat.label }}</span>
+              <h3 class="stat-value">{{ stat.value }}</h3>
             </div>
           </div>
         </div>
@@ -73,22 +66,25 @@
 
       <div class="row g-4">
         <div class="col-lg-8">
-          <div class="glass-card p-4 shadow-sm h-100">
-            <h5 class="fw-bold mb-4"><i class="bi bi-shield-check me-2 text-primary"></i>Live Security Audit Log</h5>
+          <div class="glass-card shadow-sm h-100">
+            <div class="card-header-flex">
+              <h5 class="fw-bold m-0"><i class="bi bi-shield-check me-2 text-primary"></i>Live Security Audit Log</h5>
+              <span class="status-dot"></span>
+            </div>
             <div class="table-responsive">
-              <table class="table table-hover align-middle">
-                <thead class="table-light">
+              <table class="table table-hover mt-3">
+                <thead>
                   <tr>
                     <th>Timestamp</th><th>Activity</th><th>User</th><th>Outcome</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr *ngFor="let log of auditLogs">
-                    <td class="small font-monospace">{{log.time}}</td>
-                    <td class="fw-semibold">{{log.event}}</td>
-                    <td>{{log.user}}</td>
+                    <td class="font-monospace text-muted">{{log.time}}</td>
+                    <td class="fw-bold">{{log.event}}</td>
+                    <td class="text-secondary">{{log.user}}</td>
                     <td>
-                      <span class="badge rounded-pill" [ngClass]="log.status === 'Blocked' ? 'bg-danger' : 'bg-success-subtle text-success border border-success'">
+                      <span class="outcome-badge" [ngClass]="log.status === 'Blocked' ? 'outcome-blocked' : 'outcome-success'">
                         {{log.status}}
                       </span>
                     </td>
@@ -100,13 +96,14 @@
         </div>
 
         <div class="col-lg-4">
-          <div class="reports-jumbotron h-100 p-4 rounded-4 text-white shadow d-flex flex-column">
-            <div class="mb-4">
+          <div class="reports-box shadow-lg h-100">
+            <div class="reports-content">
+              <div class="report-icon-bg"><i class="bi bi-graph-up-arrow"></i></div>
               <h3 class="fw-bold">Global Reports</h3>
-              <p class="opacity-75">View detailed analytics across all hospital branches.</p>
-            </div>
-            <div class="mt-auto">
-                <a [routerLink]="['/admin/reports']" class="btn btn-light w-100 fw-bold py-3">📈 Enter Analytics</a>
+              <p>Execute multi-branch data synchronization and view detailed analytics across all hospital assets.</p>
+              <a [routerLink]="['/admin/reports']" class="btn btn-reports mt-4">
+                Enter Analytics <i class="bi bi-arrow-right ms-2"></i>
+              </a>
             </div>
           </div>
         </div>

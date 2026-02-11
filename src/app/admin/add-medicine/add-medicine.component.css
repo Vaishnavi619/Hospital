@@ -1,0 +1,32 @@
+.inventory-bg { background-color: #f4f7fe; min-height: 100vh; }
+.card { border-radius: 20px !important; }
+.form-label { letter-spacing: 0.5px; }
+
+.form-control, .form-select {
+  border: 1px solid #e2e8f0;
+  padding: 12px 15px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.input-group-text {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px 0 0 10px;
+  color: #64748b;
+}
+
+.transition-btn {
+  transition: all 0.3s;
+}
+
+.transition-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(13, 110, 253, 0.3) !important;
+}
+
+.x-small { font-size: 0.75rem; }

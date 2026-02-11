@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormsModule } 
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { BookingService } from '../../../services/booking.service';
+import Swal from 'sweetalert2'; // ✅ Added SweetAlert2
 
 @Component({
   selector: 'app-book-appointment',
@@ -23,8 +24,6 @@ export class BookAppointmentComponent implements OnInit {
   bookingInProgress = false;
   todayDate!: string;
   bookingForm!: FormGroup;
-
-  // ✅ New variable for the "Last Updated" timestamp
   lastUpdated: string | null = null; 
 
   constructor(
@@ -49,7 +48,10 @@ export class BookAppointmentComponent implements OnInit {
         this.doctors = res.data || [];
         this.loadingDoctors = false;
       },
-      error: () => this.loadingDoctors = false
+      error: () => {
+        this.loadingDoctors = false;
+        Swal.fire('Error', 'Unable to load doctors list.', 'error');
+      }
     });
   }
 
@@ -74,7 +76,6 @@ export class BookAppointmentComponent implements OnInit {
         next: (res) => {
           this.availableSlots = res.data || [];
           this.loadingSlots = false;
-          // ✅ Capture current time for the timestamp
           this.lastUpdated = new Date().toLocaleTimeString([], { 
             hour: '2-digit', 
             minute: '2-digit', 
@@ -92,7 +93,12 @@ export class BookAppointmentComponent implements OnInit {
   submitBooking() {
     const pId = localStorage.getItem('patientId');
     if (!this.selectedDoctor || !this.selectedSlot || !pId) {
-      alert("Please select a doctor, a slot, and ensure you are logged in.");
+      Swal.fire({
+        icon: 'warning',
+        title: 'Missing Selection',
+        text: 'Please select a doctor and a time slot.',
+        confirmButtonColor: '#3b82f6'
+      });
       return;
     }
 
@@ -104,20 +110,56 @@ export class BookAppointmentComponent implements OnInit {
       reason: this.bookingForm.value.reason
     };
 
+    // ✅ Confirmation step for better UX
+    Swal.fire({
+      title: 'Confirm Appointment',
+      html: `Confirm booking with <b>${this.selectedDoctor.doctorName}</b><br>on <b>${this.selectedDate}</b> at <b>${this.selectedSlot.display}</b>?`,
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, Confirm',
+      cancelButtonText: 'No, Wait',
+      confirmButtonColor: '#3b82f6',
+      cancelButtonColor: '#6c757d',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.processBooking(payload);
+      }
+    });
+  }
+
+  private processBooking(payload: any) {
     this.bookingInProgress = true;
+    
+    // Show a loading overlay
+    Swal.fire({
+      title: 'Scheduling...',
+      didOpen: () => { Swal.showLoading(); },
+      allowOutsideClick: false
+    });
+
     this.bookingService.scheduleAppointment(payload).subscribe({
       next: () => {
         this.bookingInProgress = false;
-        alert('✅ Appointment Booked Successfully!');
-        this.fetchSlotsForSelectedDate(); 
-        
-        // ✅ Valid route found in your app.routes.ts
-        this.router.navigate(['/patient/appointments']); 
+        Swal.fire({
+          icon: 'success',
+          title: 'Confirmed!',
+          text: 'Your appointment has been booked successfully.',
+          timer: 2000,
+          showConfirmButton: false
+        }).then(() => {
+          this.router.navigate(['/patient/appointments']); 
+        });
       },
-      error: (err) => {
+      error: () => {
         this.bookingInProgress = false;
-        alert('❌ Slot might have been taken. Refreshing availability...');
-        this.fetchSlotsForSelectedDate();
+        Swal.fire({
+          icon: 'error',
+          title: 'Slot Taken',
+          text: 'This slot was just booked by someone else. Please pick another one.',
+          confirmButtonText: 'Refresh Slots'
+        }).then(() => {
+          this.fetchSlotsForSelectedDate();
+        });
       }
     });
   }

@@ -80,4 +80,16 @@ generateQrImage(billId: number): Observable<Blob> {
     const headers = this.getAuthHeaders();
     return this.http.get(`${this.baseUrl}/${billId}/upi-qr`, { headers });
   }
+
+  getAllBillsForAdmin(): Observable<any> {
+  return this.http.get(
+    'http://localhost:8081/api/bills',
+    {
+      headers: new HttpHeaders({
+        Authorization: `Bearer ${localStorage.getItem('token')}`,
+      }),
+    }
+  );
+}
+
 }

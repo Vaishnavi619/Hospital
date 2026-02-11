@@ -1,42 +1,68 @@
-<app-back-button></app-back-button>
+<div class="update-viewport">
+  <app-back-button></app-back-button>
 
-<div class="container mt-4" *ngIf="appointmentForm">
-  <h3 class="text-center text-success mb-4">Update Appointment</h3>
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="glass-card shadow-lg" *ngIf="appointmentForm">
+      
+      <div class="card-header-gradient p-4 text-center text-white">
+        <div class="icon-box mb-2">
+          <i class="bi bi-calendar2-check-fill"></i>
+        </div>
+        <h3 class="fw-bold mb-1">Update Appointment</h3>
+        <p class="small opacity-75">Modify the scheduled visit details</p>
+      </div>
 
-  <form [formGroup]="appointmentForm" (ngSubmit)="updateAppointment()">
+      <div class="card-body p-4 p-md-5">
+        <form [formGroup]="appointmentForm" (ngSubmit)="updateAppointment()">
 
-    <!-- Date -->
-    <div class="mb-3">
-      <label class="form-label">Appointment Date</label>
-      <input
-        type="date"
-        class="form-control"
-        formControlName="appointmentDate"
-        [min]="getTodayDate()"
-        required
-      />
+          <div class="form-floating mb-4">
+            <input
+              type="date"
+              class="form-control border-0 bg-light rounded-3"
+              id="dateField"
+              formControlName="appointmentDate"
+              [min]="getTodayDate()"
+              placeholder="Date"
+            />
+            <label for="dateField"><i class="bi bi-calendar3 me-2"></i>Appointment Date</label>
+          </div>
+
+          <select
+  class="form-select"
+  formControlName="slot">
+
+  <option value="">Select Slot</option>
+
+  <option *ngFor="let s of availableSlots"
+          [ngValue]="s">
+
+    {{ s.display }}
+
+  </option>
+
+</select>
+
+
+          <div class="form-floating mb-4">
+            <textarea 
+              class="form-control border-0 bg-light rounded-3" 
+              placeholder="Reason" 
+              id="reasonField" 
+              style="height: 120px"
+              formControlName="reason"></textarea>
+            <label for="reasonField"><i class="bi bi-chat-left-dots me-2"></i>Reason for Visit</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary-modern w-100 py-3 mt-2 shadow-sm" [disabled]="appointmentForm.invalid">
+            Confirm Changes <i class="bi bi-check-circle-fill ms-2"></i>
+          </button>
+
+          <div class="text-center mt-3">
+            <small class="text-muted">Changes will be visible to the patient immediately.</small>
+          </div>
+
+        </form>
+      </div>
     </div>
-
-    <!-- Time Slot Dropdown -->
-    <div class="mb-3">
-      <label class="form-label">Appointment Time Slot</label>
-      <select class="form-select" formControlName="slot" required>
-        <option value="" disabled>-- Select Time Slot --</option>
-        <option *ngFor="let slot of timeSlots" [ngValue]="slot">
-          {{ slot.label }}
-        </option>
-      </select>
-    </div>
-
-    <!-- Reason -->
-    <div class="mb-3">
-      <label class="form-label">Reason</label>
-      <input type="text" class="form-control" formControlName="reason" required />
-    </div>
-
-    <button type="submit" class="btn btn-primary w-100">
-      Update Appointment
-    </button>
-
-  </form>
+  </div>
 </div>

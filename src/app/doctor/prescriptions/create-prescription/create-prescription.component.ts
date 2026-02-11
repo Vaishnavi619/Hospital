@@ -1,22 +1,22 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PrescriptionService } from '../../../services/prescription.service';
 import { MedicineService } from '../../../services/medicine.service';
+import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { NgSelectModule } from '@ng-select/ng-select';
+import Swal from 'sweetalert2'; // ✅ Added SweetAlert2
 
 @Component({
   selector: 'app-create-prescription',
   standalone: true,
   imports: [
-  CommonModule,
-  ReactiveFormsModule,
-  HttpClientModule,
-  NgSelectModule
-],
-
+    CommonModule,
+    ReactiveFormsModule,
+    HttpClientModule,
+    NgSelectModule
+  ],
   templateUrl: './create-prescription.component.html',
   styleUrls: ['./create-prescription.component.css']
 })
@@ -30,122 +30,149 @@ export class CreatePrescriptionComponent implements OnInit {
     private fb: FormBuilder,
     private prescriptionService: PrescriptionService,
     private medicineService: MedicineService,
-    private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
-  // ✅ Read appointmentId from query parameter (?appointmentId=1)
-  this.route.queryParamMap.subscribe(params => {
-    this.appointmentId = Number(params.get('appointmentId')) || 0;
-    console.log('✅ Appointment ID =', this.appointmentId);
-  });
+    this.appointmentId = Number(this.route.snapshot.queryParamMap.get('appointmentId'));
 
-  // ✅ Create the form
-  this.prescriptionForm = this.fb.group({
-    diagnosis: ['', Validators.required],
-    date: [new Date().toISOString().substring(0, 10), Validators.required],
-    medicines: this.fb.array([])
-  });
+    this.prescriptionForm = this.fb.group({
+      diagnosis: ['', Validators.required],
+      date: [new Date().toISOString().substring(0, 10)],
+      medicines: this.fb.array([])
+    });
 
-  this.loadMedicines();
-  this.addMedicine();
-}
+    this.loadMedicines();
+    this.addMedicine();
+  }
 
-
-  // Getter for medicines form array
   get medicines(): FormArray {
     return this.prescriptionForm.get('medicines') as FormArray;
   }
 
-  // Add a new medicine row
   addMedicine() {
-    const medGroup = this.fb.group({
+    const group = this.fb.group({
       medicineId: ['', Validators.required],
       medicineName: [''],
-     dosage: ['', [Validators.required, Validators.min(1), Validators.max(30)]],
+      dosage: ['', Validators.required],
       morning: [false],
-      afternoon: [false],
-      night: [false],
-      price: []
+      noon: [false],
+      evening: [false],
+      durationDays: [1, [Validators.required, Validators.min(1)]],
+      quantity: [0, Validators.required]
     });
-    this.medicines.push(medGroup);
+
+    group.valueChanges.subscribe(() => this.calculateQuantity(group));
+    this.medicines.push(group);
   }
 
-  // Remove medicine row
   removeMedicine(index: number) {
-    this.medicines.removeAt(index);
-  }
-
-  // Load all medicines from backend for dropdown
-  loadMedicines() {
-    this.medicineService.getAllMedicines().subscribe({
-      next: (data) => {
-        this.medicineList = data;
-      },
-      error: (err) => console.error('Error loading medicines:', err)
-    });
-  }
-
- onMedicineSelected(index: number) {
-
-  const medId = this.medicines.at(index).get('medicineId')?.value;
-
-  if (!medId) return;
-
-  this.medicineService.getMedicineById(medId).subscribe({
-    next: (res) => {
-
-      const medicine = res.data ?? res;
-      const price = medicine.price ?? medicine.medicinePrice ?? 0;
-
-      this.medicines.at(index).patchValue({
-        medicineName: medicine.name,
-        price: price
-      });
-    },
-
-    error: () => {
-      this.medicines.at(index).patchValue({
-        medicineName: '',
-        price: 0
+    if (this.medicines.length > 1) {
+      this.medicines.removeAt(index);
+    } else {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Requirement',
+        text: 'At least one medicine is required in a prescription.',
+        confirmButtonColor: '#3b82f6'
       });
     }
-  });
-}
-
-
-
-
-
-  // Submit form
- onSubmit() {
-  if (this.prescriptionForm.invalid) {
-    alert('Please fill all fields!');
-    return;
   }
 
-  const payload = {
-    diagnosis: this.prescriptionForm.value.diagnosis,
-    date: this.prescriptionForm.value.date,
-    medicines: this.prescriptionForm.getRawValue().medicines
-  };
-
-  console.log('Submitting prescription for appointment:', this.appointmentId);
-
-  this.prescriptionService.createPrescription(this.appointmentId, payload)
-    .subscribe({
-      next: (res) => {
-        alert('✅ Prescription created successfully!');
-        this.router.navigate(['/doctor/prescriptions/view']);
-      },
-      error: (err) => {
-        console.error('❌ Error creating prescription:', err);
-        alert('Failed to save prescription');
+  loadMedicines() {
+    this.medicineService.getAllMedicines().subscribe({
+      next: res => this.medicineList = res,
+      error: err => {
+        console.error(err);
+        Swal.fire({
+          icon: 'error',
+          title: 'Load Error',
+          text: 'Failed to load medicine list.',
+          confirmButtonColor: '#3b82f6'
+        });
       }
     });
-}
+  }
 
+  onMedicineSelected(index: number) {
+    const medId = this.medicines.at(index).get('medicineId')?.value;
+    if (!medId) return;
+
+    this.medicineService.getMedicineById(medId).subscribe(res => {
+      this.medicines.at(index).patchValue({
+        medicineName: res.data?.name || res.name
+      });
+    });
+  }
+
+  calculateQuantity(group: FormGroup) {
+    const m = group.get('morning')?.value ? 1 : 0;
+    const n = group.get('noon')?.value ? 1 : 0;
+    const e = group.get('evening')?.value ? 1 : 0;
+    const days = group.get('durationDays')?.value || 0;
+
+    group.get('quantity')?.setValue((m + n + e) * days, { emitEvent: false });
+  }
+
+  onSubmit() {
+    if (this.prescriptionForm.invalid) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Incomplete Form',
+        text: 'Please fill in the diagnosis and all medicine details.',
+        confirmButtonColor: '#3b82f6'
+      });
+      return;
+    }
+
+    const payload = {
+      diagnosis: this.prescriptionForm.value.diagnosis,
+      date: this.prescriptionForm.value.date,
+      medicines: this.prescriptionForm.getRawValue().medicines
+    };
+
+    Swal.fire({
+      title: 'Confirm Prescription',
+      text: "Are you sure you want to save this prescription?",
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#1e3a8a',
+      cancelButtonColor: '#6c757d',
+      confirmButtonText: 'Yes, Create it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Show loading
+        Swal.fire({
+          title: 'Saving...',
+          didOpen: () => { Swal.showLoading(); }
+        });
+
+        this.prescriptionService.createPrescription(this.appointmentId, payload)
+          .subscribe({
+            next: () => {
+              Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: 'Prescription created successfully',
+                timer: 2000,
+                showConfirmButton: false
+              }).then(() => {
+                this.router.navigate(['/doctor/prescriptions/view']);
+              });
+            },
+            error: () => {
+              Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Failed to create prescription. Please try again.',
+                confirmButtonColor: '#3b82f6'
+              });
+            }
+          });
+      }
+    });
+  }
 
   goBack() {
     this.router.navigate(['/doctor/prescriptions/view']);

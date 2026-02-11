@@ -1,74 +1,100 @@
-<app-back-button></app-back-button>
+<div class="inventory-bg py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <app-back-button></app-back-button>
 
-<div class="container py-4">
-  <h2 class="text-center text-primary mb-4">Add Medicine</h2>
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden mt-3">
+          <div class="card-header bg-primary py-4 text-center">
+            <i class="bi bi-capsule text-white display-5"></i>
+            <h2 class="text-white fw-bold mb-0 mt-2">Add New Medicine</h2>
+            <p class="text-white-50 small mb-0">Pharmacy Inventory Management System</p>
+          </div>
 
-  <form [formGroup]="medicineForm" (ngSubmit)="onSubmit()">
+          <div class="card-body p-4 p-md-5">
+            <form [formGroup]="medicineForm" (ngSubmit)="onSubmit()">
+              
+              <div class="row g-4">
+                <div class="col-md-8">
+                  <label class="form-label fw-bold small text-muted">MEDICINE NAME</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-tag-fill"></i></span>
+                    <input type="text" formControlName="name" class="form-control border-start-0 ps-0" placeholder="e.g. Paracetamol 500mg" />
+                  </div>
+                </div>
 
-    <!-- Medicine Name -->
-    <div class="mb-3">
-      <label for="name" class="form-label">Medicine Name</label>
-      <input type="text" id="name" formControlName="name" class="form-control" />
-    </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small text-muted">PRICE (₹)</label>
+                  <input
+                    type="text"
+                    formControlName="price"
+                    class="form-control"
+                    placeholder="00"
+                    maxlength="6"
+                    (keypress)="allowOnlyDigits($event)"
+                  />
+                  <div *ngIf="medicineForm.get('price')?.touched && medicineForm.get('price')?.invalid" class="text-danger x-small mt-1">
+                    Price is required.
+                  </div>
+                </div>
 
-    <!-- Price -->
-    <div class="mb-3">
-      <label for="price" class="form-label">Price (₹)</label>
-      <input
-        type="text"
-        id="price"
-        formControlName="price"
-        class="form-control"
-        pattern="^[1-9][0-9]*$"
-        maxlength="6"
-        (keypress)="allowOnlyDigits($event)"
-      />
-      <div *ngIf="medicineForm.get('price')?.touched && medicineForm.get('price')?.invalid" class="text-danger mt-1">
-        <div *ngIf="medicineForm.get('price')?.errors?.['pattern']">Price must be a valid number.</div>
-        <div *ngIf="medicineForm.get('price')?.errors?.['required']">Price is required.</div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small text-muted">MANUFACTURER</label>
+                  <input type="text" formControlName="manufacturerName" class="form-control" placeholder="e.g. Abbott Labs" />
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small text-muted">TYPE</label>
+                  <select formControlName="type" class="form-select">
+                    <option value="" disabled selected>Select Type</option>
+                    <option value="Tablet">Tablet</option>
+                    <option value="Capsule">Capsule</option>
+                    <option value="Syrup">Syrup</option>
+                    <option value="Injection">Injection</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small text-muted">PACK SIZE</label>
+                  <input type="text" formControlName="packSizeLabel" class="form-control" placeholder="e.g. 10 tablets / 100ml" />
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small text-muted">AVAILABILITY</label>
+                  <select formControlName="isDiscontinued" class="form-select">
+                    <option [ngValue]="false">Currently Available</option>
+                    <option [ngValue]="true">Discontinued</option>
+                  </select>
+                </div>
+
+                <div class="col-12 mt-4">
+                  <div class="p-3 bg-light rounded-3">
+                    <h6 class="fw-bold mb-3 small text-primary text-uppercase">Chemical Compositions</h6>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label small">Primary Composition</label>
+                        <input type="text" formControlName="shortComposition1" class="form-control bg-white" />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small">Secondary Composition (Optional)</label>
+                        <input type="text" formControlName="shortComposition2" class="form-control bg-white" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <button type="submit" class="btn btn-primary w-100 btn-lg shadow fw-bold py-3 rounded-pill transition-btn" 
+                        [disabled]="!medicineForm.valid">
+                  <i class="bi bi-plus-circle me-2"></i> Register Medicine
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
       </div>
     </div>
-
-    <!-- Discontinued -->
-    <div class="mb-3">
-      <label for="isDiscontinued" class="form-label">Is Discontinued?</label>
-      <select id="isDiscontinued" formControlName="isDiscontinued" class="form-select">
-        <option [ngValue]="false">No</option>
-        <option [ngValue]="true">Yes</option>
-      </select>
-    </div>
-
-    <!-- Manufacturer -->
-    <div class="mb-3">
-      <label for="manufacturerName" class="form-label">Manufacturer Name</label>
-      <input type="text" id="manufacturerName" formControlName="manufacturerName" class="form-control" />
-    </div>
-
-    <!-- Type -->
-    <div class="mb-3">
-      <label for="type" class="form-label">Type</label>
-      <input type="text" id="type" formControlName="type" class="form-control" placeholder="Tablet / Capsule / Syrup" />
-    </div>
-
-    <!-- Pack Size -->
-    <div class="mb-3">
-      <label for="packSizeLabel" class="form-label">Pack Size</label>
-      <input type="text" id="packSizeLabel" formControlName="packSizeLabel" class="form-control" placeholder="10 tablets / 100ml bottle" />
-    </div>
-
-    <!-- Short Composition 1 -->
-    <div class="mb-3">
-      <label for="shortComposition1" class="form-label">Short Composition 1</label>
-      <input type="text" id="shortComposition1" formControlName="shortComposition1" class="form-control" />
-    </div>
-
-    <!-- Short Composition 2 -->
-    <div class="mb-3">
-      <label for="shortComposition2" class="form-label">Short Composition 2</label>
-      <input type="text" id="shortComposition2" formControlName="shortComposition2" class="form-control" />
-    </div>
-
-    <!-- Submit -->
-    <button type="submit" class="btn btn-primary w-100" [disabled]="!medicineForm.valid">Add Medicine</button>
-  </form>
+  </div>
 </div>

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { Router, RouterModule } from '@angular/router';
 import { BackButtonComponent } from '../shared/back-button/back-button.component';
+import Swal from 'sweetalert2'; // ✅ Added SweetAlert2
 
 // Import bootstrap for modal triggering
 declare var bootstrap: any;
@@ -66,10 +67,28 @@ export class RegisterComponent {
     localStorage.removeItem('token');
     localStorage.removeItem('role');
 
+    // Simple validation check before proceeding
+    if (!this.username || !this.password || !this.email) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Missing Information',
+        text: 'Please fill in the basic account details first.',
+        confirmButtonColor: '#3b82f6'
+      });
+      return;
+    }
+
     if (this.role === 'PATIENT') {
       this.handlePatientRegistration();
-    } else {
+    } else if (this.role) {
       this.handleStaffRegistration();
+    } else {
+      Swal.fire({
+        icon: 'info',
+        title: 'Select a Role',
+        text: 'Please choose whether you are registering as a Patient or Staff.',
+        confirmButtonColor: '#3b82f6'
+      });
     }
   }
 
@@ -85,40 +104,59 @@ export class RegisterComponent {
       next: () => this.handleSuccess(),
       error: (err) => {
         console.error('Staff Reg Error:', err);
-        alert('Registration failed. Username or Email might already exist.');
+        // ✅ Replaced alert with SweetAlert
+        Swal.fire({
+          icon: 'error',
+          title: 'Registration Failed',
+          text: 'Username or Email might already exist.',
+          confirmButtonColor: '#ef4444'
+        });
       }
     });
   }
 
   private handlePatientRegistration() {
+    const payload = {
+      username: this.username,
+      password: this.password,
+      email: this.email,
 
-  const payload = {
-    username: this.username,
-    password: this.password,
-    email: this.email,
+      fullName: this.patientDetails.fullName,
+      age: this.patientDetails.age,
+      gender: this.patientDetails.gender,
+      phone: Number(this.patientDetails.phone),
+      address: this.patientDetails.address
+    };
 
-    fullName: this.patientDetails.fullName,
-    age: this.patientDetails.age,
-    gender: this.patientDetails.gender,
-    phone: Number(this.patientDetails.phone),
-    address: this.patientDetails.address
-  };
-
-  this.authService.registerPatient(payload).subscribe({
-    next: () => this.handleSuccess(),
-    error: (err) => {
-      console.error('Patient Reg Error:', err);
-      alert('Patient registration failed. Try again.');
-    }
-  });
-}
-
+    this.authService.registerPatient(payload).subscribe({
+      next: () => this.handleSuccess(),
+      error: (err) => {
+        console.error('Patient Reg Error:', err);
+        // ✅ Replaced alert with SweetAlert
+        Swal.fire({
+          icon: 'error',
+          title: 'Patient Registration Failed',
+          text: 'Please ensure all fields are correct and try again.',
+          confirmButtonColor: '#ef4444'
+        });
+      }
+    });
+  }
 
   private handleSuccess() {
-    this.showSuccessPopup = true;
-    setTimeout(() => {
-      this.showSuccessPopup = false;
+    // ✅ Replaced manual boolean/timer with SweetAlert auto-timer
+    Swal.fire({
+      icon: 'success',
+      title: 'Registration Successful!',
+      text: 'Redirecting you to the login page...',
+      timer: 2500,
+      timerProgressBar: true,
+      showConfirmButton: false,
+      didOpen: () => {
+        Swal.showLoading();
+      }
+    }).then(() => {
       this.router.navigate(['/login']);
-    }, 2500);
+    });
   }
 }

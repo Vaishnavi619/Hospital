@@ -1,0 +1,78 @@
+<div class="container-fluid py-4 px-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold text-dark mb-1">Health Packages Management</h3>
+      <p class="text-muted small mb-0">Manage availability and pricing of diagnostic bundles</p>
+    </div>
+    <div class="badge bg-primary px-3 py-2 rounded-pill">
+      Total Packages: {{ packages.length }}
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="bg-light border-bottom">
+          <tr>
+            <th class="ps-4 py-3 text-uppercase small fw-bold text-secondary">Package Name</th>
+            <th class="py-3 text-uppercase small fw-bold text-secondary">Actual Price</th>
+            <th class="py-3 text-uppercase small fw-bold text-secondary">Offer Price</th>
+            <th class="py-3 text-uppercase small fw-bold text-secondary text-center">Current Status</th>
+            <th class="py-3 text-uppercase small fw-bold text-secondary text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let pkg of packages">
+            <td class="ps-4">
+              <div class="fw-bold text-dark">{{ pkg.packageName }}</div>
+              <div class="x-small text-muted">ID: #{{ pkg.id }}</div>
+            </td>
+            
+            <td class="text-muted">
+              <del class="small">₹{{ pkg.actualPrice }}</del>
+            </td>
+
+            <td>
+              <span class="fw-bold text-success">₹{{ pkg.offerPrice }}</span>
+            </td>
+
+            <td class="text-center">
+              <span class="status-chip" [ngClass]="pkg.status === 'ACTIVE' ? 'status-active' : 'status-inactive'">
+                <i class="bi" [ngClass]="pkg.status === 'ACTIVE' ? 'bi-check-circle-fill' : 'bi-pause-circle-fill'"></i>
+                {{ pkg.status }}
+              </span>
+            </td>
+
+            <td class="text-end pe-4">
+              <button
+                *ngIf="pkg.status === 'ACTIVE'"
+                class="btn btn-sm btn-action btn-outline-danger"
+                (click)="disablePackage(pkg.id)"
+                title="Disable Package">
+                <i class="bi bi-eye-slash me-1"></i> Disable
+              </button>
+
+              <button
+                *ngIf="pkg.status === 'INACTIVE'"
+                class="btn btn-sm btn-action btn-outline-success"
+                (click)="enablePackage(pkg.id)"
+                title="Enable Package">
+                <i class="bi bi-eye me-1"></i> Enable
+              </button>
+            </td>
+          </tr>
+          
+          <tr *ngIf="packages.length === 0">
+            <td colspan="5" class="text-center py-5">
+              <div class="text-muted">
+                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                No health packages found in database.
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -8,10 +8,13 @@
           Experience world-class medical care with our team of expert doctors. 
           Modern technology, trusted service, and compassionate care — all in one place.
         </p>
-        <div class="d-flex gap-3">
-           <button class="btn btn-primary btn-lg px-5 shadow-sm fw-bold" (click)="goToSignUp()">Sign Up</button>
-      <button class="btn btn-outline-primary btn-lg px-5 fw-bold" (click)="goToSignIn()">Sign In</button>
-        </div>
+      <div class="mt-4">
+  <button class="btn btn-primary btn-lg"
+          (click)="goToHealthPackages()">
+    View Health Packages
+  </button>
+</div>
+
       </div>
       <div class="col-lg-6 d-none d-lg-block animate__animated animate__zoomIn">
         <div class="hero-image-wrapper">
@@ -21,37 +24,107 @@
     </div>
   </div>
 </section>
-<div class="container action-cards">
-  <div class="row g-4 justify-content-center">
-    <div class="col-md-4">
-      <div class="action-card shadow-sm p-4 text-center bg-white border-0 h-100">
-        <div class="icon-circle bg-primary-subtle text-primary mb-3 mx-auto">
-          <i class="bi bi-calendar-check fs-3"></i>
-        </div>
-        <h4>Book Appointment</h4>
-        <p class="text-muted small">Schedule a visit with our specialists in minutes.</p>
-      </div>
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold text-dark">Centres Of <span class="text-primary">Excellence</span></h2>
+      <p class="text-secondary lead">Combining the best specialists and equipment to provide you nothing short of the best in healthcare.</p>
     </div>
-    <div class="col-md-4">
-      <div class="action-card shadow-sm p-4 text-center bg-white border-0 h-100">
-        <div class="icon-circle bg-success-subtle text-success mb-3 mx-auto">
-          <i class="bi bi-person-badge fs-3"></i>
-        </div>
-        <h4>Find a Doctor</h4>
-        <p class="text-muted small">Browse our directory of world-class specialists.</p>
-      </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+  <div class="coe-card shadow-sm p-4 h-100 card-cardiology" (click)="goToService('cardiology')" style="cursor: pointer;">
+    <div class="coe-icon-wrapper">
+       <i class="bi bi-heart-pulse-fill"></i>
     </div>
-    <div class="col-md-4">
-      <div class="action-card shadow-sm p-4 text-center bg-white border-0 h-100">
-        <div class="icon-circle bg-danger-subtle text-danger mb-3 mx-auto">
-          <i class="bi bi-telephone-outbound fs-3"></i>
+    <h4 class="fw-bold">Cardiology</h4>
+  </div>
+</div>
+
+      <div class="col-md-4">
+  <div class="coe-card shadow-sm p-4 h-100 card-orthopedics" 
+       (click)="goToService('orthopedics')" 
+       style="cursor: pointer;">
+    <div class="coe-icon-wrapper">
+       <i class="bi bi-person-walking"></i>
+    </div>
+    <h4 class="fw-bold">Orthopedics</h4>
+  </div>
+</div>
+
+      <div class="col-md-4">
+  <div class="coe-card shadow-sm p-4 h-100 card-oncology" 
+       (click)="goToService('oncology')" 
+       style="cursor: pointer;">
+    <div class="coe-icon-wrapper">
+       <i class="bi bi-bandaid-fill"></i>
+    </div>
+    <h4 class="fw-bold">Oncology</h4>
+  </div>
+</div>
+
+      <div class="col-md-4">
+  <div class="coe-card shadow-sm p-4 h-100" (click)="goToService('neurology')" style="cursor: pointer;">
+    <div class="coe-icon-wrapper">
+       <i class="bi bi-brain-fill text-info"></i>
+    </div>
+    <h4 class="fw-bold">Neurology</h4>
+  </div>
+</div>
+
+     <div class="col-md-4">
+  <div class="coe-card shadow-sm p-4 h-100" (click)="goToService('gastro')" style="cursor: pointer;">
+    <div class="coe-icon-wrapper">
+       <i class="bi bi-droplet-fill text-success"></i>
+    </div>
+    <h4 class="fw-bold">Gastroenterology</h4>
+  </div>
+</div>
+     <div class="col-md-4">
+  <div class="coe-card shadow-sm p-4 h-100" (click)="goToService('nephro')" style="cursor: pointer;">
+    <div class="coe-icon-wrapper">
+       <i class="bi bi-shield-shaded text-primary"></i>
+    </div>
+    <h4 class="fw-bold">Nephrology & Urology</h4>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+<!-- ⭐ Patient Testimonials -->
+<section class="py-5 bg-white" *ngIf="reviews.length > 0">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-6 fw-bold">
+        What Our <span class="text-primary">Patients Say</span>
+      </h2>
+      <p class="text-muted">Real experiences from patients who trusted CityCare</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4" *ngFor="let r of reviews">
+        <div class="card shadow-sm h-100 p-4 text-center">
+          
+          <!-- Stars -->
+          <div class="text-warning fs-5 mb-2">
+            <i class="bi bi-star-fill" *ngFor="let i of [].constructor(r.rating)"></i>
+          </div>
+
+          <!-- Comment -->
+          <p class="fst-italic">“{{ r.comment }}”</p>
+
+          <!-- Patient & Doctor -->
+          <h6 class="fw-bold mt-3">{{ r.patient?.fullName }}</h6>
+          <small class="text-muted">
+            Consulted {{ r.doctor?.doctorName }}
+          </small>
+
         </div>
-        <h4>Emergency Care</h4>
-        <p class="text-muted small">Immediate 24/7 assistance for critical situations.</p>
       </div>
     </div>
   </div>
-</div>
+</section>
+
 <footer class="bg-dark text-white pt-5 pb-4 mt-5">
   <div class="container text-center text-md-start">
     <div class="row text-center text-md-start">
@@ -74,8 +147,8 @@
 
       <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
         <h5 class="text-uppercase mb-4 font-weight-bold text-primary">Contact</h5>
-        <p class="small"><i class="bi bi-geo-alt-fill me-2"></i> 123 Healthcare Way, NY</p>
-<p class="small"><i class="bi bi-envelope-fill me-2"></i> support&#64;healthplus.com</p>        <p class="small"><i class="bi bi-telephone-fill me-2"></i> +1 234 567 890</p>
+        <p class="small"><i class="bi bi-geo-alt-fill me-2"></i> 123 Health Ave, OMR, Chennai - 900096 </p>
+<p class="small"><i class="bi bi-envelope-fill me-2"></i> support&#64;citycare.com</p>        <p class="small"><i class="bi bi-telephone-fill me-2"></i> +1 234 567 890</p>
       </div>
 
       <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3 text-center">

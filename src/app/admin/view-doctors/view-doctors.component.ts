@@ -70,13 +70,14 @@ goToPage(pageNumber: number): void {
 }
 get filteredDoctors(): Doctor[] {
   const search = this.searchText.toLowerCase();
+
   return this.doctors.filter((d) =>
     d.doctorName.toLowerCase().includes(search) ||
     d.specialization.toLowerCase().includes(search) ||
-    d.experience.toString().includes(search) ||
-    d.timings.toLowerCase().includes(search)
+    d.experience.toString().includes(search)
   );
 }
+
 setAvailability(doctorId: number) {
   this.router.navigate(['/doctor-availability', doctorId]);
 }

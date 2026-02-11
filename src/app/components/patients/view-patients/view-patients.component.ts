@@ -75,21 +75,48 @@ export class ViewPatientsComponent implements OnInit {
   }
 
   onDelete(patientId: number | undefined): void {
-    if (patientId !== undefined) {
-      const confirmDelete = confirm("Are you sure you want to delete?");
-      if (confirmDelete) {
-        this.patientService.deletePatient(patientId).subscribe({
-          next: () => {
-            alert("Patient deleted");
-            this.patients = this.patients.filter(p => p.patientId !== patientId);
-          },
-          error: (err) => {
-            console.error("Delete error", err);
-          }
-        });
+  if (patientId !== undefined) {
+
+    const confirmDelete = confirm("Are you sure you want to delete this patient?");
+
+    if (!confirmDelete) return;
+
+    this.patientService.deletePatient(patientId).subscribe({
+
+      next: () => {
+        alert("✅ Patient deleted successfully");
+
+        // Remove from UI
+        this.patients = this.patients.filter(
+          p => p.patientId !== patientId
+        );
+      },
+
+      error: (error) => {
+        console.error("Delete error:", error);
+
+        // ✅ If backend throws FK constraint error
+        if (error.status === 500 || error.status === 409) {
+
+          alert(
+            "❌ Cannot delete this patient.\n\n" +
+            "This patient has appointments, prescriptions, or bills.\n" +
+            "Please delete them first."
+          );
+
+        } else if (error.status === 403) {
+
+          alert("🚫 You are not authorized to delete this patient.");
+
+        } else {
+
+          alert("❌ Failed to delete patient. Please try again later.");
+        }
       }
-    }
+    });
   }
+}
+
   get paginatedPatients(): Patient[] {
     const start = (this.page - 1) * this.pageSize;
     const end = start + this.pageSize;

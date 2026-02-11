@@ -1,56 +1,115 @@
 <app-back-button></app-back-button>
+
 <div class="container py-4">
   <h2 class="text-center text-primary mb-4">Register Doctor</h2>
 
   <form [formGroup]="doctorForm" (ngSubmit)="onSubmit()">
 
+    <!-- Doctor Name -->
     <div class="mb-3">
-      <label for="doctorName">Doctor Name</label>
+      <label class="form-label">Doctor Name</label>
       <input type="text" class="form-control" formControlName="doctorName">
-    </div>
 
-    <div class="mb-3">
-      <label for="specialization">Specialization</label>
-      <input type="text" class="form-control" formControlName="specialization">
-    </div>
-
-    <div class="mb-3">
-      <label for="experience">Experience</label>
-      <input
-        type="text"
-        id="experience"
-        class="form-control"
-        formControlName="experience"
-        maxlength="2"
-        pattern="^[1-9][0-9]*$"
-        (keypress)="allowOnlyDigits($event)"
-      />
-      <div
-        *ngIf="doctorForm.get('experience')?.invalid && (doctorForm.get('experience')?.dirty || doctorForm.get('experience')?.touched)"
-        class="text-danger mt-1"
-      >
-        <div *ngIf="doctorForm.get('experience')?.errors?.['pattern']">
-          Experience must not start with 0 and should be a number.
+      <div *ngIf="doctorForm.get('doctorName')?.touched && doctorForm.get('doctorName')?.invalid"
+           class="text-danger mt-1">
+        <div *ngIf="doctorForm.get('doctorName')?.errors?.['required']">
+          Doctor name is required.
         </div>
-        <div *ngIf="doctorForm.get('experience')?.errors?.['required']">
-          Experience is required.
+        <div *ngIf="doctorForm.get('doctorName')?.errors?.['pattern']">
+          Only letters and spaces allowed.
         </div>
       </div>
     </div>
 
+    <!-- Specialization -->
     <div class="mb-3">
-      <label for="timings">Timings</label>
-      <input type="time" class="form-control" formControlName="timings">
+      <label class="form-label">Specialization</label>
+      <select class="form-select" formControlName="specialization">
+        <option value="">Select Specialization</option>
+        <option>Cardiologist</option>
+        <option>Dermatologist</option>
+        <option>Orthopedic</option>
+        <option>Neurologist</option>
+        <option>Pediatrician</option>
+        <option>General Physician</option>
+      </select>
+
+      <div *ngIf="doctorForm.get('specialization')?.touched && doctorForm.get('specialization')?.invalid"
+           class="text-danger mt-1">
+        Specialization is required.
+      </div>
     </div>
 
-    <!-- ✅ NEW EMAIL FIELD -->
+    <!-- Experience -->
     <div class="mb-3">
-      <label for="email">Email</label>
-      <input type="email" class="form-control" formControlName="email">
-      <div
-        *ngIf="doctorForm.get('email')?.invalid && (doctorForm.get('email')?.dirty || doctorForm.get('email')?.touched)"
-        class="text-danger mt-1"
-      >
+      <label class="form-label">Experience (Years)</label>
+      <input type="text"
+             class="form-control"
+             formControlName="experience"
+             maxlength="2"
+             (keypress)="allowOnlyDigits($event)">
+
+      <div *ngIf="doctorForm.get('experience')?.touched && doctorForm.get('experience')?.invalid"
+           class="text-danger mt-1">
+        <div *ngIf="doctorForm.get('experience')?.errors?.['required']">
+          Experience is required.
+        </div>
+        <div *ngIf="doctorForm.get('experience')?.errors?.['min']">
+          Experience must be at least 1 year.
+        </div>
+        <div *ngIf="doctorForm.get('experience')?.errors?.['max']">
+          Experience cannot exceed 50 years.
+        </div>
+      </div>
+    </div>
+
+    <!-- Medical License -->
+    <div class="mb-3">
+      <label class="form-label">Medical License Number</label>
+      <input type="text"
+             class="form-control"
+             formControlName="medicalLicenseNumber">
+
+      <div *ngIf="doctorForm.get('medicalLicenseNumber')?.touched && doctorForm.get('medicalLicenseNumber')?.invalid"
+           class="text-danger mt-1">
+        <div *ngIf="doctorForm.get('medicalLicenseNumber')?.errors?.['required']">
+          Medical license number is required.
+        </div>
+        <div *ngIf="doctorForm.get('medicalLicenseNumber')?.errors?.['pattern']">
+          Only letters and numbers allowed.
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Number -->
+    <div class="mb-3">
+      <label class="form-label">Contact Number</label>
+      <input type="text"
+             class="form-control"
+             formControlName="contactNumber"
+             maxlength="10"
+             (keypress)="allowContactDigits($event)">
+
+      <div *ngIf="doctorForm.get('contactNumber')?.touched && doctorForm.get('contactNumber')?.invalid"
+           class="text-danger mt-1">
+        <div *ngIf="doctorForm.get('contactNumber')?.errors?.['required']">
+          Contact number is required.
+        </div>
+        <div *ngIf="doctorForm.get('contactNumber')?.errors?.['pattern']">
+          Contact number must be exactly 10 digits.
+        </div>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email"
+             class="form-control"
+             formControlName="email">
+
+      <div *ngIf="doctorForm.get('email')?.touched && doctorForm.get('email')?.invalid"
+           class="text-danger mt-1">
         <div *ngIf="doctorForm.get('email')?.errors?.['required']">
           Email is required.
         </div>
@@ -60,6 +119,9 @@
       </div>
     </div>
 
-    <button type="submit" class="btn btn-primary w-100">Register</button>
+    <button type="submit" class="btn btn-primary w-100">
+      Register Doctor
+    </button>
+
   </form>
 </div>

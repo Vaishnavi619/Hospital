@@ -9,17 +9,21 @@ import { Router } from '@angular/router';
 export class AuthService {
   private BASE_URL = 'http://localhost:8081/auth';
   private USER_API = 'http://localhost:8081/api/users';
-  private PATIENT_API = 'http://localhost:8081/api/patients'; // Assuming this endpoint exists for patients
+  private PATIENT_API = 'http://localhost:8081/api/patients';
 
   constructor(private http: HttpClient, private router: Router) {}
 
-  
+  // =========================
+  //      REGISTRATION
+  // =========================
+
   register(user: any): Observable<any> {
     return this.http.post(this.USER_API, user);
   }
 
-  
-
+  registerPatient(data: any): Observable<any> {
+    return this.http.post(`${this.BASE_URL}/register-patient`, data);
+  }
 
   // =========================
   //      AUTHENTICATION
@@ -31,6 +35,14 @@ export class AuthService {
 
   verifyOtp(data: { email: string; otp: string }): Observable<any> {
     return this.http.post(`${this.BASE_URL}/verify-otp`, data);
+  }
+
+  /**
+   * FIX: Added isLoggedIn method for the Navbar
+   * Returns true if a token exists in local storage.
+   */
+  isLoggedIn(): boolean {
+    return !!this.getToken();
   }
 
   // =========================
@@ -60,24 +72,22 @@ export class AuthService {
 
   logout(): void {
     this.clearAuthData();
-    this.router.navigate(['/login']); 
+    this.router.navigate(['/']);
   }
 
+  /*
+   * Extracts the username (sub) from the JWT payload
+   */
   getLoggedInUsername(): string | null {
     const token = this.getToken();
     if (!token) return null;
     try {
+      // Decodes the middle part of the JWT (the payload)
       const payload = JSON.parse(atob(token.split('.')[1]));
       return payload.sub; 
     } catch (e) {
+      console.error('Error decoding token:', e);
       return null;
     }
   }
-  registerPatient(data: any) {
-  return this.http.post(
-    'http://localhost:8081/auth/register-patient',
-    data
-  );
-}
-
 }

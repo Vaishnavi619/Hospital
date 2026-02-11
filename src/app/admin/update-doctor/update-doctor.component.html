@@ -1,43 +1,63 @@
 <app-back-button></app-back-button>
+
 <div class="container py-5">
   <h2 class="text-center text-primary mb-4">Update Doctor</h2>
-  <form [formGroup]="doctorForm" (ngSubmit)="onSubmit()">
-    <div class="mb-3">
-      <label>Name</label>
-      <input type="text" formControlName="doctorName" class="form-control" />
-    </div>
-    <div class="mb-3">
-      <label>Specialization</label>
-      <input type="text" formControlName="specialization" class="form-control" />
-    </div>
-     <div class="mb-3">
-  <label for="experience">Experience</label>
-  <input
-    type="text"
-    id="experience"
-    class="form-control"
-    formControlName="experience"
-    pattern="^[1-9][0-9]*$"
-    maxlength="2"
-    (keypress)="allowOnlyDigits($event)"
-  />
-  <div
-    *ngIf="doctorForm.get('experience')?.invalid && (doctorForm.get('experience')?.dirty || doctorForm.get('experience')?.touched)"
-    class="text-danger mt-1"
-  >
-    <div *ngIf="doctorForm.get('experience')?.errors?.['pattern']">
-      Experience must not start with 0 and should be a number.
-    </div>
-    <div *ngIf="doctorForm.get('experience')?.errors?.['required']">
-      Experience is required.
-    </div>
-  </div>
-</div>
 
-     <div class="mb-3">
-  <label for="timings">Timings</label>
-  <input type="time" class="form-control" formControlName="timings">
-</div>
-    <button class="btn btn-success w-100" type="submit">Update</button>
+  <form [formGroup]="doctorForm" (ngSubmit)="onSubmit()">
+
+    <!-- Doctor Name -->
+    <div class="mb-3">
+      <label class="form-label">Doctor Name</label>
+      <input type="text"
+             class="form-control"
+             formControlName="doctorName">
+
+      <div *ngIf="doctorForm.get('doctorName')?.touched && doctorForm.get('doctorName')?.invalid"
+           class="text-danger mt-1">
+        Doctor name is required.
+      </div>
+    </div>
+
+    <!-- Specialization -->
+    <div class="mb-3">
+      <label class="form-label">Specialization</label>
+      <select class="form-select"
+              formControlName="specialization">
+        <option value="">Select Specialization</option>
+        <option>Cardiologist</option>
+        <option>Dermatologist</option>
+        <option>Orthopedic</option>
+        <option>Neurologist</option>
+        <option>Pediatrician</option>
+        <option>General Physician</option>
+      </select>
+
+      <div *ngIf="doctorForm.get('specialization')?.touched && doctorForm.get('specialization')?.invalid"
+           class="text-danger mt-1">
+        Specialization is required.
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="mb-3">
+      <label class="form-label">Experience (Years)</label>
+      <input type="text"
+             class="form-control"
+             formControlName="experience"
+             maxlength="2"
+             (keypress)="allowOnlyDigits($event)">
+
+      <div *ngIf="doctorForm.get('experience')?.touched && doctorForm.get('experience')?.invalid"
+           class="text-danger mt-1">
+        Experience must be between 1 and 50 years.
+      </div>
+    </div>
+
+    <button class="btn btn-success w-100"
+            type="submit"
+            [disabled]="doctorForm.invalid">
+      Update Doctor
+    </button>
+
   </form>
 </div>

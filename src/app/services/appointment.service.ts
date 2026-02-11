@@ -37,12 +37,19 @@ updateAppointment(id: number, appointment: Partial<Appointment>) {
   }
 
   // (Optional) Add a getAllAppointments() method if needed
-  getAllAppointments() {
+ getAllAppointments(): Observable<any> {
   const token = localStorage.getItem('token');
-  return this.http.get<any[]>('http://localhost:8081/api/appointments', {
-    headers: { Authorization: `Bearer ${token}` }
+
+  const headers = new HttpHeaders({
+    'Authorization': `Bearer ${token}`
   });
+
+  return this.http.get(
+    'http://localhost:8081/api/appointments',
+    { headers }
+  );
 }
+
 
   scheduleAppointment(appointment: any): Observable<any> {
   return this.http.post(this.baseUrl, appointment, {
@@ -90,6 +97,21 @@ getAvailableSlots(doctorId: number, date: string): Observable<any[]> {
 
 cancelAppointment(id: number) {
   return this.http.post(`${this.baseUrl}/${id}/cancel`, {});
+}
+approveAppointment(id: number) {
+  return this.http.put(
+    `${this.baseUrl}/${id}/approve`,
+    {},
+    { headers: this.getAuthHeaders() }
+  );
+}
+
+rejectAppointment(id: number) {
+  return this.http.put(
+    `${this.baseUrl}/${id}/reject`,
+    {},
+    { headers: this.getAuthHeaders() }
+  );
 }
 
 

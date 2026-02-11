@@ -1,0 +1,95 @@
+.registration-wrapper {
+  background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+  min-height: 100vh;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.card-header-gradient {
+  background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+}
+
+.icon-badge {
+  font-size: 2.5rem;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.2);
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+/* Modern Input Groups */
+.input-group-modern {
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.input-group-modern:focus-within {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+  background: white;
+}
+
+.input-icon {
+  padding: 10px 15px;
+  color: #64748b;
+  border-right: 1px solid #e2e8f0;
+}
+
+.input-group-modern .form-control,
+.input-group-modern .form-select {
+  border: none;
+  background: transparent;
+  padding: 12px;
+  box-shadow: none;
+}
+
+/* Specific Phone Input Style */
+.country-code {
+  background: #e2e8f0;
+  border-radius: 10px 0 0 10px;
+  font-weight: bold;
+  border: 1px solid #cbd5e1;
+}
+
+.phone-input {
+  border-radius: 0 10px 10px 0 !important;
+  padding: 12px;
+}
+
+/* Action Button */
+.btn-register {
+  background: linear-gradient(to right, #198754, #20c997);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-register:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(25, 135, 84, 0.3);
+  color: white;
+}
+
+.error-msg {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  font-weight: 500;
+}

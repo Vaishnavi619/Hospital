@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { BackButtonComponent } from '../components/shared/back-button/back-button.component';
+import Swal from 'sweetalert2'; // ✅ Added SweetAlert2
 
 @Component({
   selector: 'app-verify-otp',
@@ -13,7 +14,6 @@ import { BackButtonComponent } from '../components/shared/back-button/back-butto
   styleUrls: ['./verify-otp.component.css']
 })
 export class VerifyOtpComponent implements OnInit {
-  // Variables updated to match your HTML [(ngModel)] and {{interpolation}}
   otpCode: string = ''; 
   displayEmail: string = '';
   showSuccessPopup: boolean = false;
@@ -21,56 +21,81 @@ export class VerifyOtpComponent implements OnInit {
   constructor(private authService: AuthService, private router: Router) {}
 
   ngOnInit() {
-    // Retrieve email from storage to show the user where the code was sent
     const email = localStorage.getItem('otpEmail');
     if (email) {
       this.displayEmail = email;
     } else {
-      // If someone refreshes or lands here without an email, send them back
       this.router.navigate(['/login']);
     }
   }
 
   verifyOtp() {
     if (!this.displayEmail) {
-      alert('Session expired. Please login again.');
-      this.router.navigate(['/login']);
+      // ✅ Replaced alert with SweetAlert
+      Swal.fire({
+        icon: 'error',
+        title: 'Session Expired',
+        text: 'Please login again to request a new OTP.',
+        confirmButtonColor: '#3b82f6'
+      }).then(() => {
+        this.router.navigate(['/login']);
+      });
       return;
     }
 
     const otpData = {
       email: this.displayEmail,
-      otp: this.otpCode // Maps the aesthetic input to your backend requirement
+      otp: this.otpCode 
     };
 
-    this.authService.verifyOtp(otpData).subscribe({
-      next: (res: any) => {
-        // Save security credentials
-        this.authService.saveToken(res.token);
-        this.authService.saveRole(res.role);
-
-        // Save specific IDs for dashboard logic
-        if (res.patientId) {
-          localStorage.setItem('patientId', res.patientId.toString());
-        }
-        if (res.doctorId) {
-          localStorage.setItem('doctorId', res.doctorId.toString());
-        }
-
-        // Trigger aesthetic success feedback
-        this.showSuccessPopup = true;
-        localStorage.removeItem('otpEmail');
-
-        // Smooth delay to let the user see the success message
-        setTimeout(() => {
-          this.showSuccessPopup = false;
-          this.router.navigate(['/dashboard']);
-        }, 2000);
-      },
-      error: (err) => {
-        console.error('OTP Verification Failed:', err);
-        alert('Invalid OTP. Please check your email and try again.');
+    // Show a loading state while verifying
+    Swal.fire({
+      title: 'Verifying...',
+      allowOutsideClick: false,
+      didOpen: () => {
+        Swal.showLoading();
       }
     });
+
+    this.authService.verifyOtp(otpData).subscribe({
+  next: (res: any) => {
+    Swal.close();
+
+    // ✅ CORRECT RESPONSE ACCESS
+    this.authService.saveToken(res.token);
+this.authService.saveRole(res.role);
+
+if (res.patientId) {
+  localStorage.setItem('patientId', res.patientId.toString());
+}
+if (res.doctorId) {
+  localStorage.setItem('doctorId', res.doctorId.toString());
+}
+
+
+    localStorage.removeItem('otpEmail');
+
+    Swal.fire({
+      icon: 'success',
+      title: 'Verified!',
+      text: 'Welcome back to CityCare.',
+      timer: 2000,
+      showConfirmButton: false,
+      timerProgressBar: true
+    }).then(() => {
+      this.router.navigate(['/dashboard']);
+    });
+  },
+  error: (err) => {
+    console.error('OTP Verification Failed:', err);
+    Swal.fire({
+      icon: 'error',
+      title: 'Verification Failed',
+      text: 'Invalid OTP. Please check your email and try again.',
+      confirmButtonColor: '#ef4444'
+    });
+  }
+});
+
   }
 }

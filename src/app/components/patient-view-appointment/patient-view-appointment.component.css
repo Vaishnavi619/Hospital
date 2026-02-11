@@ -1,0 +1,123 @@
+/* Push the entire content down so it doesn't hide under the navbar */
+.container {
+    max-width: 1100px;
+    margin-top: 100px !important; /* This creates the space for the header to show */
+    padding-bottom: 50px;
+}
+
+/* Ensure the header section has enough space */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee; /* Optional: adds a clean line under the title */
+}
+
+.search-container {
+    position: relative;
+    width: 250px;
+}
+
+.search-container i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 0.8rem;
+}
+
+.search-container input {
+    padding-left: 30px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+/* The Appointment Row - Slim & Professional */
+.appointment-row {
+    background: white;
+    border: 1px solid #eef0f2;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.appointment-row:hover {
+    background: #f9fbfc;
+}
+
+/* Columns */
+.col-doctor { display: flex; align-items: center; width: 25%; }
+.col-info { width: 15%; }
+.col-reason { width: 20%; padding-right: 10px; }
+.col-status { width: 15%; text-align: center; }
+.col-action { width: 10%; text-align: right; }
+
+/* Doctor Details */
+.doc-avatar {
+    width: 35px;
+    height: 35px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.doc-name { font-size: 0.9rem; font-weight: 600; color: #333; }
+.doc-specialty { font-size: 0.75rem; color: #777; }
+
+/* Label/Value Styling */
+.label { display: block; font-size: 0.65rem; font-weight: 700; color: #adb5bd; margin-bottom: 2px; }
+.value { display: block; font-size: 0.85rem; font-weight: 500; color: #495057; }
+
+/* Status Badges */
+.status-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.status-approved { background: #e6fcf5; color: #0ca678; }
+.status-pending { background: #fff9db; color: #f08c00; }
+.status-cancelled { background: #fff5f5; color: #fa5252; }
+
+/* Cancel Button Link style */
+.btn-cancel-link {
+    background: none;
+    border: none;
+    color: #fa5252;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.btn-cancel-link:hover { color: #c92a2a; }
+
+/* Pagination */
+.pagination-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.pagination-footer button {
+    border: 1px solid #dee2e6;
+    background: white;
+    border-radius: 4px;
+    padding: 2px 8px;
+}

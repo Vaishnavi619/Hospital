@@ -1,98 +1,128 @@
-<section class="contact-header bg-primary text-white py-5 mb-5">
+<div class="contact-section py-5">
   <div class="container">
-    <app-back-button></app-back-button>
-    <div class="text-center">
-      <h1 class="display-5 fw-bold">Get In Touch</h1>
-      <p class="lead">We are here to assist you 24/7. Reach out for appointments or queries.</p>
-    </div>
-  </div>
-</section>
-
-<div class="container mb-5">
-  <div class="row g-5">
-    <div class="col-lg-7">
-      <div class="card border-0 shadow-sm p-4 p-md-5">
+    <div class="row g-0 contact-wrapper shadow-lg rounded-4 overflow-hidden">
+      
+      <div class="col-lg-5 contact-info-panel p-5 text-white">
+        <h2 class="fw-bold mb-4">Get in Touch</h2>
+        <p class="opacity-75 mb-5">Have questions about our healthcare services? Our team is here to help you 24/7.</p>
         
-        @if (!isSubmitted) {
-          <h3 class="mb-4 text-dark fw-bold animate__animated animate__fadeIn">Send us a Message</h3>
-          <form (submit)="submitMessage(); $event.preventDefault()" class="animate__animated animate__fadeIn">
+        <div class="d-flex align-items-center mb-4">
+          <div class="icon-circle me-3"><i class="bi bi-geo-alt"></i></div>
+          <div>
+            <h6 class="mb-0">Location</h6>
+            <small class="opacity-75">123 Health Ave, OMR, Chennai - 900096 </small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center mb-4">
+          <div class="icon-circle me-3"><i class="bi bi-telephone"></i></div>
+          <div>
+            <h6 class="mb-0">Phone</h6>
+            <small class="opacity-75">+1 234 567 890</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center mb-5">
+          <div class="icon-circle me-3"><i class="bi bi-envelope"></i></div>
+          <div>
+            <h6 class="mb-0">Email</h6>
+            <small class="opacity-75">support&#64;citycare.com</small>
+          </div>
+        </div>
+
+        <div class="social-links d-flex gap-3">
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-7 bg-white p-5">
+        <div *ngIf="!isSubmitted; else successTemplate">
+          <h3 class="fw-bold text-dark mb-4">Send us a Message</h3>
+          
+          <form (ngSubmit)="submitMessage()" #contactForm="ngForm" novalidate>
             <div class="row g-3">
-              <div class="col-md-6">
+              <div class="col-12">
                 <div class="form-floating mb-3">
-                  <input type="text" class="form-control" id="name" placeholder="Full Name" required>
-                  <label for="name">Full Name</label>
+                  <input type="text" class="form-control custom-input" name="name" 
+                         [(ngModel)]="formData.name" #name="ngModel"
+                         [class.is-invalid]="name.invalid && name.touched"
+                         [class.is-valid]="name.valid && name.touched"
+                         placeholder="Name" required>
+                  <label>Full Name</label>
+                  <div class="invalid-feedback">Name is required.</div>
                 </div>
               </div>
+              
               <div class="col-md-6">
                 <div class="form-floating mb-3">
-                  <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
-                  <label for="email">Email Address</label>
+                  <input type="email" class="form-control custom-input" name="email" 
+                         [(ngModel)]="formData.email" #email="ngModel"
+                         [class.is-invalid]="email.invalid && email.touched"
+                         [class.is-valid]="email.valid && email.touched"
+                         pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+                         placeholder="Email" required>
+                  <label>Email Address</label>
+                  <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating mb-3">
+                  <input type="text" class="form-control custom-input" name="phoneNumber" 
+                         [(ngModel)]="formData.phoneNumber" #phone="ngModel"
+                         [class.is-invalid]="phone.invalid && phone.touched"
+                         [class.is-valid]="phone.valid && phone.touched"
+                         pattern="^[6-9]\d{9}$" maxlength="10"
+                         placeholder="Phone Number" required>
+                  <label>Phone Number</label>
+                  <div class="invalid-feedback">Enter a valid 10-digit mobile number.</div>
                 </div>
               </div>
             </div>
+
             <div class="form-floating mb-3">
-              <select class="form-select" id="dept">
-                <option selected>General Inquiry</option>
-                <option>Appointment Booking</option>
-                <option>Billing & Insurance</option>
-                <option>Diagnostic Reports</option>
+              <select class="form-select custom-input" name="subject" [(ngModel)]="formData.subject" required>
+                <option value="GENERAL">General Inquiry</option>
+                <option value="EMERGENCY">Emergency</option>
+                <option value="APPOINTMENT">Appointment</option>
+                <option value="BILLING">Billing</option>
               </select>
-              <label for="dept">How can we help?</label>
+              <label>Subject</label>
             </div>
+
             <div class="form-floating mb-4">
-              <textarea class="form-control" placeholder="Leave a message here" id="message" style="height: 150px" required></textarea>
-              <label for="message">Your Message</label>
+              <textarea class="form-control custom-input" name="message" 
+                        [(ngModel)]="formData.message" #msg="ngModel"
+                        [class.is-invalid]="msg.invalid && msg.touched"
+                        [class.is-valid]="msg.valid && msg.touched"
+                        style="height:150px" placeholder="Message" required></textarea>
+              <label>How can we help?</label>
+              <div class="invalid-feedback">Please enter your message.</div>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm fw-bold">Send Message</button>
+
+            <button type="submit" class="btn btn-submit btn-lg w-100 shadow-sm" 
+                    [disabled]="loading || contactForm.invalid">
+              <span *ngIf="!loading">Send Message <i class="bi bi-send ms-2"></i></span>
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              <span *ngIf="loading">Processing...</span>
+            </button>
           </form>
-        } @else {
+        </div>
+
+        <ng-template #successTemplate>
           <div class="text-center py-5 animate__animated animate__zoomIn">
-            <div class="mb-4">
+            <div class="success-icon mb-4">
               <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
             </div>
-            <h2 class="fw-bold text-dark">Message Sent!</h2>
-            <p class="text-secondary mb-4">
-              Thank you for contacting CityCare Hospital. <br>
-              We have received your message and will respond shortly.
-            </p>
-            <button (click)="resetForm()" class="btn btn-outline-primary rounded-pill px-4">
-              Send Another Message
-            </button>
+            <h2 class="fw-bold">Message Sent!</h2>
+            <p class="text-muted">Thank you, {{formData.name}}. We will get back to you shortly.</p>
+            <button class="btn btn-primary mt-3 px-5 rounded-pill" (click)="resetForm()">Send Another</button>
           </div>
-        }
-
+        </ng-template>
       </div>
-    </div>
 
-    <div class="col-lg-5">
-      <div class="d-flex flex-column gap-4">
-        <div class="contact-info-item d-flex align-items-center shadow-sm p-3 bg-white rounded-3">
-          <div class="icon-box bg-primary-subtle text-primary me-3">
-            <i class="bi bi-geo-alt-fill"></i>
-          </div>
-          <div>
-            <h6 class="mb-0 fw-bold">Our Location</h6>
-            <small class="text-muted">123 Health Ave, Medical District, NY</small>
-          </div>
-        </div>
-
-        <div class="contact-info-item d-flex align-items-center shadow-sm p-3 bg-white rounded-3">
-          <div class="icon-box bg-success-subtle text-success me-3">
-            <i class="bi bi-telephone-fill"></i>
-          </div>
-          <div>
-            <h6 class="mb-0 fw-bold">Emergency Call</h6>
-            <small class="text-muted">+91-9876543210 (24/7)</small>
-          </div>
-        </div>
-
-        <div class="map-container shadow-sm rounded-3 overflow-hidden" style="height: 250px;">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.4221991274733!2d-73.985428!3d40.748817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1647450000000!5m2!1sen!2sus" 
-            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
-          </iframe>
-        </div>
-      </div>
     </div>
   </div>
 </div>

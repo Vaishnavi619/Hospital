@@ -1,49 +1,140 @@
-.contact-header {
-  border-radius: 0 0 50px 50px;
-  background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+.contact-section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  /* Fixed: This ensures the form starts below your absolute navbar */
+  padding-top: 110px !important; 
 }
 
-.icon-box {
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
+.contact-info-panel {
+  background: linear-gradient(135deg, #0d6efd 0%, #003d99 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Vertically centers the "Get in Touch" content */
+  min-height: 100%;
+}
+.contact-wrapper {
+  border: none;
+  background: #fff;
+}
+
+/* Left Panel Styling
+.contact-info-panel {
+  background: linear-gradient(135deg, #0d6efd 0%, #003d99 100%);
+  position: relative;
+  z-index: 1;
+} */
+
+.icon-circle {
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
   font-size: 1.2rem;
 }
 
-.bg-primary-subtle { background-color: #e7f1ff; }
-.bg-success-subtle { background-color: #d1e7dd; }
-
-.form-control:focus, .form-select:focus {
-  border-color: #0d6efd;
-  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
-}
-
-.card {
-  transition: transform 0.3s ease;
-}
-
-.contact-info-item {
-  transition: background 0.3s ease;
-}
-
-.contact-info-item:hover {
+/* Input Styling */
+.custom-input {
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 10px !important;
   background-color: #f8f9fa !important;
-}
-.success-icon i {
-  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.3s ease;
 }
 
-@keyframes popIn {
-  0% { transform: scale(0); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+.custom-input:focus {
+  background-color: #fff !important;
+  box-shadow: 0 5px 15px rgba(13, 110, 253, 0.1) !important;
+  border-color: #0d6efd !important;
 }
 
-.card {
-  min-height: 500px; /* Keeps the card size consistent when switching */
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* Button Styling */
+.btn-submit {
+  background: #0d6efd;
+  color: white;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 15px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-submit:disabled {
+  background: #accfff;
+  cursor: not-allowed;
+}
+
+/* Animations */
+.animate__zoomIn {
+  animation: zoomIn 0.5s;
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Previous styles stay the same, add these at the bottom */
+
+.map-container {
+  position: relative;
+  background: #f8f9fa;
+  /* Adds a smooth transition on load */
+  animation: fadeIn 1s ease-in-out;
+}
+
+.map-container iframe {
+  filter: grayscale(0.2) contrast(1.1); /* Matches the professional medical theme */
+  display: block;
+}
+
+/* Hover effect for the map area */
+.map-container:hover {
+  border-color: #268de0 !important;
+  box-shadow: 0 10px 30px rgba(38, 141, 224, 0.1) !important;
+  transition: all 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ensure spacing works with the absolute navbar on all screens */
+.contact-section {
+  padding-top: 120px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+}
+
+/* Custom Validation Styling */
+.custom-input.is-valid {
+  border-color: #198754 !important; /* Green for success */
+  background-image: url("data:image/svg+xml,..."); /* Optional Bootstrap icon */
+}
+
+.custom-input.is-invalid {
+  border-color: #dc3545 !important; /* Red for error */
+}
+
+.invalid-feedback {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #dc3545;
+}
+
+/* Button State */
+.btn-submit:disabled {
+  background-color: #a0aec0;
+  border-color: #a0aec0;
+  cursor: not-allowed;
+  opacity: 0.7;
 }

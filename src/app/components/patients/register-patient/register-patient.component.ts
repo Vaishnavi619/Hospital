@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { BackButtonComponent } from '../../shared/back-button/back-button.component';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-register-patient',
@@ -14,8 +15,6 @@ import { BackButtonComponent } from '../../shared/back-button/back-button.compon
   imports: [FormsModule, CommonModule, BackButtonComponent]
 })
 export class RegisterPatientComponent implements OnInit {
-
-  // ✅ START WITH EMPTY VALUES
   patient: Patient = {
     fullName: '',
     age: null as any,
@@ -35,22 +34,36 @@ export class RegisterPatientComponent implements OnInit {
 
   ngOnInit(): void {
     this.todayDate = new Date().toISOString().split('T')[0];
+    this.patient.registeredDate = this.todayDate;
   }
 
   onSubmit(): void {
-
     if (!this.patient.age || this.patient.age <= 0) {
-      alert('⚠️ Please enter a valid age');
+      Swal.fire({
+        icon: 'warning',
+        title: 'Invalid Age',
+        text: 'Please enter a valid age'
+      });
       return;
     }
 
     this.patientService.registerPatient(this.patient).subscribe({
       next: () => {
-        alert('✅ Patient registered successfully!');
-        this.router.navigate(['/view-patients']);
+        Swal.fire({
+          icon: 'success',
+          title: 'Success',
+          text: 'Patient registered successfully!',
+          confirmButtonText: 'OK'
+        }).then(() => {
+          this.router.navigate(['/view-patients']);
+        });
       },
       error: () => {
-        alert('❌ Failed to register patient');
+        Swal.fire({
+          icon: 'error',
+          title: 'Registration Failed',
+          text: 'Failed to register patient'
+        });
       }
     });
   }

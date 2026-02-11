@@ -1,12 +1,104 @@
-table {
+/* Table Aesthetic */
+.custom-table thead th {
+  background-color: #f8f9fa;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #6c757d;
+  padding: 1rem;
+  border-bottom: 2px solid #edf2f7;
+}
+
+.custom-table tbody td {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Currency & Amounts */
+.total-amount {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #2d3748;
+}
+
+.extra-small {
+  font-size: 0.7rem;
+}
+
+/* Soft Badges */
+.bg-soft-info {
+  background-color: #e0f2fe;
+  color: #0369a1 !important;
+}
+
+.bg-soft-success {
+  background-color: #dcfce7;
+  color: #15803d !important;
+}
+
+.status-dot {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+}
+
+/* Avatar Circle */
+.avatar-initials {
+  width: 32px;
+  height: 32px;
+  background: #3b82f6;
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* Search Bar Transition */
+.search-group {
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+}
+.search-group:focus-within {
+  border-color: #3b82f6;
+  background-color: #fff !important;
+}
+
+/* Action Buttons */
+.btn-action {
+  width: 34px;
+  height: 34px;
   border-radius: 10px;
-  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
 }
 
-thead th {
-  vertical-align: middle;
-}
+.btn-edit:hover { background: #fffbeb; border-color: #fbbf24; color: #d97706; }
+.btn-delete:hover { background: #fef2f2; border-color: #fca5a5; color: #dc2626; }
 
-td {
-  vertical-align: middle;
+/* Pagination Buttons */
+.btn-pagination {
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+.btn-pagination:disabled {
+  opacity: 0.5;
+  background: #f8f9fa;
+}
+.btn-pagination:not(:disabled):hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
 }

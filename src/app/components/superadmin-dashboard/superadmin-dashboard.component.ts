@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { BackButtonComponent } from '../shared/back-button/back-button.component';
-import { FormsModule } from '@angular/forms'; // Added for the Announcement input
+import { FormsModule } from '@angular/forms';
+import Swal from 'sweetalert2'; // ✅ Integrated SweetAlert2
 
 @Component({
   selector: 'app-superadmin-dashboard',
@@ -25,10 +26,10 @@ export class SuperadminDashboardComponent {
   ];
 
   stats = [
-    { label: 'System Uptime', value: '99.9%', icon: 'bi-cpu', color: '#198754' },
-    { label: 'Total Branches', value: '12', icon: 'bi-building', color: '#0d6efd' },
-    { label: 'Active Admins', value: '24', icon: 'bi-shield-lock', color: '#6f42c1' },
-    { label: 'Server Load', value: '14%', icon: 'bi-speedometer2', color: '#fd7e14' }
+    { label: 'System Uptime', value: '99.9%', icon: 'bi-cpu', color: '#10b981' },
+    { label: 'Total Branches', value: '12', icon: 'bi-building', color: '#3b82f6' },
+    { label: 'Active Admins', value: '24', icon: 'bi-shield-lock', color: '#8b5cf6' },
+    { label: 'Server Load', value: '14%', icon: 'bi-speedometer2', color: '#f59e0b' }
   ];
 
   auditLogs = [
@@ -38,17 +39,43 @@ export class SuperadminDashboardComponent {
     { time: 'Yesterday', event: 'Failed Login', user: 'Unknown_IP', status: 'Blocked' }
   ];
 
+  constructor(public router: Router) {}
+
   toggleMaintenance() {
-    this.isMaintenanceMode = !this.isMaintenanceMode;
-    if(this.isMaintenanceMode) {
-      alert("⚠️ SYSTEM-WIDE MAINTENANCE MODE ACTIVATED");
+    if (!this.isMaintenanceMode) {
+      Swal.fire({
+        title: 'Activate Maintenance?',
+        text: "This will restrict access for all non-superadmin users across the global network.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, Activate'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.isMaintenanceMode = true;
+          Swal.fire('Activated!', 'System-wide maintenance mode is now ON.', 'error');
+        }
+      });
+    } else {
+      this.isMaintenanceMode = false;
+      Swal.fire('Restored!', 'System is now back online.', 'success');
     }
   }
 
-  constructor(public router: Router) {}
-
   onLogout() {
-    localStorage.clear();
-    this.router.navigate(['/login']);
+    Swal.fire({
+      title: 'End Session?',
+      text: "Logout from CityCare Command Center?",
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#3b82f6',
+      confirmButtonText: 'Logout'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        localStorage.clear();
+        this.router.navigate(['/login']);
+      }
+    });
   }
 }

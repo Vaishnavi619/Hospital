@@ -56,4 +56,16 @@ export class DoctorAvailabilityService {
       { headers: this.getAuthHeaders() }
     );
   }
+  // Fetch free slots for doctor on selected date
+getAvailableSlots(
+  doctorId: number,
+  date: string
+): Observable<{ startTime: string; endTime: string }[]> {
+
+  return this.http.get<{ startTime: string; endTime: string }[]>(
+    `${this.baseUrl}/${doctorId}/slots?date=${date}`,
+    { headers: this.getAuthHeaders() }
+  );
+}
+
 }

@@ -1,99 +1,67 @@
-<app-back-button></app-back-button> 
+<app-back-button></app-back-button>
+
 <div class="container mt-4">
-  <h2 class="text-center fw-bold mb-4">Your Appointments</h2>
-
-  <div *ngIf="appointments.length === 0" class="alert alert-info shadow-sm">
-    <i class="bi bi-info-circle me-2"></i> No appointments scheduled.
-  </div>
-
-  <div class="d-flex justify-content-end mb-3" *ngIf="appointments.length > 0">
-    <div class="input-group w-25">
-      <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
-      <input
-        type="text"
-        class="form-control border-start-0"
-        placeholder="Search appointments..."
-        [(ngModel)]="searchText"
-        (ngModelChange)="currentPage = 1"
-      />
+  <div class="container mt-5"> <div class="header-section">
+    <div>
+      <h3 class="fw-bold text-dark m-0">My Appointments</h3>
+      <p class="text-muted small">Manage your upcoming visits</p>
+    </div>
+    <div class="search-container">
+      <i class="bi bi-search"></i>
+      <input type="text" class="form-control form-control-sm" placeholder="Search doctor or date..." [(ngModel)]="searchText">
     </div>
   </div>
 
-  <div *ngIf="appointments.length > 0" class="table-responsive shadow-sm rounded">
-    <table class="table table-hover align-middle bg-white">
-      <thead class="table-dark">
-        <tr>
-          <th>No.</th>
-          <th>Doctor</th>
-          <th>Patient</th>
-          <th>Date</th>
-          <th>Time</th>
-          <th>Reason</th>
-          <th>Status</th> <th class="text-center">Action</th> </tr>
-      </thead>
+  <div class="appointment-list">
+     </div>
+</div>
 
-      <tbody>
-        <tr *ngFor="let appt of paginatedAppointments; let i = index">
-          <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
-          <td>
-            <div class="fw-bold">{{ appt.doctor?.doctorName }}</div>
-            <small class="text-muted">{{ appt.doctor?.specialization }}</small>
-          </td>
-          <td>{{ appt.patient?.fullName }}</td>
-          <td>{{ appt.appointmentDate }}</td>
-          <td>{{ appt.appointmentTime }}</td>
-          <td>{{ appt.reason }}</td>
-          
-          <td>
-            <span [ngClass]="{
-              'badge bg-success': appt.status?.toUpperCase() === 'APPROVED',
-              'badge bg-secondary': appt.status?.toUpperCase() === 'CANCELLED',
-              'badge bg-warning text-dark': appt.status?.toUpperCase() === 'PENDING'
-            }">
-              {{ appt.status }}
-            </span>
-          </td>
+  <div class="appointment-list">
+    <div class="appointment-row shadow-sm" *ngFor="let appt of paginatedAppointments">
+      <div class="col-doctor">
+        <div class="doc-avatar">{{ appt.doctor?.doctorName?.charAt(0) }}</div>
+        <div>
+          <div class="doc-name">Dr. {{ appt.doctor?.doctorName }}</div>
+          <div class="doc-specialty">{{ appt.doctor?.specialization }}</div>
+        </div>
+      </div>
 
-          <td class="text-center">
-            <button
-              class="btn btn-danger btn-sm px-3 shadow-sm"
-              *ngIf="appt.status?.toUpperCase() === 'APPROVED' || appt.status?.toUpperCase() === 'PENDING'"
-              (click)="cancelAppointment(appt.appointmentId)"
-            >
-              <i class="bi bi-x-circle me-1"></i> Cancel
-            </button>
+      <div class="col-info">
+        <span class="label">DATE</span>
+        <span class="value">{{ appt.appointmentDate }}</span>
+      </div>
 
-            <span
-              *ngIf="appt.status?.toUpperCase() === 'CANCELLED'"
-              class="text-muted small fw-bold italic"
-            >
-              No Action Required
-            </span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+      <div class="col-info">
+        <span class="label">TIME</span>
+        <span class="value">{{ appt.appointmentTime }}</span>
+      </div>
 
-    <div class="d-flex justify-content-center align-items-center mt-3 mb-5">
-      <button
-        class="btn btn-sm btn-outline-secondary me-3"
-        (click)="prevPage()"
-        [disabled]="currentPage === 1"
-      >
-        <i class="bi bi-chevron-left"></i> Prev
-      </button>
+      <div class="col-reason">
+        <span class="label">REASON</span>
+        <span class="value text-truncate">{{ appt.reason }}</span>
+      </div>
 
-      <span class="fw-semibold text-muted">
-        Page {{ currentPage }} of {{ totalPages }}
-      </span>
+      <div class="col-status">
+        <span class="status-badge" [ngClass]="{
+          'status-approved': appt.status?.toUpperCase() === 'APPROVED',
+          'status-pending': appt.status?.toUpperCase() === 'PENDING',
+          'status-cancelled': appt.status?.toUpperCase() === 'CANCELLED'
+        }">{{ appt.status }}</span>
+      </div>
 
-      <button
-        class="btn btn-sm btn-outline-secondary ms-3"
-        (click)="nextPage()"
-        [disabled]="currentPage === totalPages"
-      >
-        Next <i class="bi bi-chevron-right"></i>
-      </button>
+      <div class="col-action">
+        <button *ngIf="appt.status?.toUpperCase() !== 'CANCELLED'" 
+                (click)="cancelAppointment(appt.appointmentId)" 
+                class="btn-cancel-link">
+          Cancel
+        </button>
+      </div>
     </div>
+  </div>
+
+  <div class="pagination-footer mt-3" *ngIf="totalPages > 1">
+    <button [disabled]="currentPage === 1" (click)="prevPage()"><i class="bi bi-chevron-left"></i></button>
+    <span>{{ currentPage }} / {{ totalPages }}</span>
+    <button [disabled]="currentPage === totalPages" (click)="nextPage()"><i class="bi bi-chevron-right"></i></button>
   </div>
 </div>

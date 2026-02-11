@@ -1,64 +1,70 @@
-.analytics-container {
-    background: #f8fafc;
-    min-height: 100vh;
+.analytics-wrapper {
+  background: #f8fafc;
+  min-height: 100vh;
 }
 
-/* Glassmorphism Card Style */
-.glass-card {
-    background: rgba(255, 255, 255, 1);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(10px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* Typography Customization */
+.fw-extrabold { font-weight: 800; }
+.tracking-tight { letter-spacing: -0.5px; }
+.x-small { font-size: 0.75rem; }
+
+/* Icon Circles */
+.header-icon-box {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
 }
 
-.glass-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+.stat-icon-circle {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.2rem;
 }
 
-/* Chart Wrappers */
-.chart-wrapper {
-    position: relative;
-    height: 350px;
-    width: 100%;
+/* Summary Cards */
+.summary-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.summary-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.05) !important;
 }
 
-.pie-wrapper {
-    height: 300px; /* Pie charts look better slightly smaller */
-}
-
-/* Icon Elements */
-.chart-icon {
-    font-size: 1.25rem;
-    width: 45px;
-    height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.icon-circle {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Header Text */
-.card-header-custom h5 {
-    color: #1e293b;
-    letter-spacing: -0.5px;
-}
-
-/* Badge Pulse Effect */
-.bi-dot {
-    animation: pulse 2s infinite;
+/* Pulse Animation */
+.pulse-indicator {
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
+  animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-    0% { opacity: 1; }
-    50% { opacity: 0.3; }
-    100% { opacity: 1; }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
+
+/* Badges */
+.trend-badge {
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.trend-up { background: #dcfce7; color: #15803d; }
+.trend-down { background: #fee2e2; color: #b91c1c; }
+
+/* Color Palette Classes */
+.bg-soft-primary { background: #eff6ff; color: #3b82f6; }
+.bg-soft-success { background: #ecfdf5; color: #10b981; }
+.bg-soft-warning { background: #fffbeb; color: #f59e0b; }
+.bg-soft-danger { background: #fef2f2; color: #ef4444; }

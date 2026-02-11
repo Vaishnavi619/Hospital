@@ -28,16 +28,24 @@ export class ViewBillsComponent implements OnInit {
     this.loadBills();
   }
 
-  loadBills(): void {
-    this.billService.getAllBills().subscribe({
-      next: (response) => {
-        this.bills = response.data;
-      },
-      error: (err) => {
-        console.error('Failed to fetch bills:', err);
+ loadBills(): void {
+  this.billService.getAllBills().subscribe({
+    next: (response: any) => {
+
+      console.log('✅ Bills Response:', response);
+
+      this.bills = response?.data || [];
+    },
+    error: (err) => {
+      console.error('❌ Failed to fetch bills:', err);
+
+      if (err.status === 403) {
+        alert('Access denied. Please login again.');
       }
-    });
-  }
+    }
+  });
+}
+
 
   get paginatedBills(): Bill[] {
   const filtered = this.filteredBills;

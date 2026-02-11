@@ -1,0 +1,94 @@
+/* Main Navbar Container */
+.custom-navbar {
+  top: 0;
+  left: 0;
+  z-index: 1050;
+  
+  /* Your requested Morning Mist Blue */
+  background: rgba(38, 141, 224, 0.85) !important;
+  
+  /* Glassmorphism effects */
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  
+  /* Subtle bottom styling */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  
+  padding: 12px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Brand/Logo Styling */
+.brand-text {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff; /* White for better visibility on blue */
+  font-size: 1.4rem;
+}
+
+.logo-icon {
+  background: #ffffff;
+  color: #268de0; /* Matches the navbar bg */
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation Links */
+.nav-link {
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  position: relative;
+  opacity: 0.9;
+}
+
+.nav-link:hover, .nav-link.active {
+  opacity: 1;
+  color: #ffffff !important;
+}
+
+/* Animated White Underline */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: #ffffff;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+  width: 60%;
+}
+
+/* Logout Button: High Contrast */
+.btn-logout {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+  background: #ffffff;
+  color: #dc2626; /* Red text on white bg for logout */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+/* User Profile Text */
+.user-profile span {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-weight: 500;
+}
