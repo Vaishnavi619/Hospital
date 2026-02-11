@@ -41,7 +41,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
             "FROM Appointment a " +
             "WHERE a.doctor.doctorId = :doctorId " +
             "AND a.appointmentDate = :date " +
-            "AND a.status <> com.example.demo.ennums.AppointmentStatus.CANCELLED " +
+            "AND a.status = com.example.demo.ennums.AppointmentStatus.APPROVED " +
             "AND (a.appointmentTime < :endTime AND a.appointmentTime >= :startTime)")
     boolean existsOverlappingAppointment(
             @Param("doctorId") int doctorId,
@@ -50,32 +50,38 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
             @Param("endTime") LocalTime endTime
     );
 
-    /**
-     * ✅ USED BY FRONTEND SLOT FETCH:
-     * Returns only the times that are occupied by non-cancelled appointments.
-     */
+
+
     @Query("SELECT a.appointmentTime FROM Appointment a " +
             "WHERE a.doctor.doctorId = :doctorId " +
             "AND a.appointmentDate = :date " +
-            "AND a.status <> com.example.demo.ennums.AppointmentStatus.CANCELLED")
+            "AND a.status = com.example.demo.ennums.AppointmentStatus.APPROVED")
     List<LocalTime> findBookedTimeSlots(
             @Param("doctorId") int doctorId,
             @Param("date") LocalDate date
     );
 
+
     /**
      * ✅ DYNAMIC FILTER:
      * Used by the getAvailableSlots service to ignore CANCELLED rows.
      */
-    List<Appointment> findByDoctorDoctorIdAndAppointmentDateAndStatusNot(
-            int doctorId, LocalDate date, AppointmentStatus status);
+    List<Appointment> findByDoctorDoctorIdAndAppointmentDateAndStatus(
+            int doctorId,
+            LocalDate date,
+            AppointmentStatus status);
+
 
     /**
      * ✅ DOUBLE-BOOKING GUARD:
      * Ensures a patient cannot book a slot that is already occupied by someone else.
      */
-    boolean existsByDoctorDoctorIdAndAppointmentDateAndAppointmentTimeAndStatusNot(
-            int doctorId, LocalDate date, LocalTime time, AppointmentStatus status);
+    boolean existsByDoctorDoctorIdAndAppointmentDateAndAppointmentTimeAndStatus(
+            int doctorId,
+            LocalDate date,
+            LocalTime time,
+            AppointmentStatus status);
+
 
     List<Appointment> findByDoctorDoctorIdAndAppointmentDate(int doctorId, LocalDate appointmentDate);
 
@@ -84,5 +90,16 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     List<Appointment> findByDoctorAndStatusNot(Doctor doctor, AppointmentStatus status);
     List<Appointment> findByPatientAndStatusNot(Patient patient, AppointmentStatus status);
+    List<Appointment> findByStatus(AppointmentStatus status);
+    List<Appointment> findByDoctorDoctorIdAndAppointmentDateAndAppointmentTime(
+            int doctorId,
+            LocalDate date,
+            LocalTime time);
+
+    List<Appointment> findByAppointmentDateBeforeAndStatus(
+            LocalDate date,
+            AppointmentStatus status
+    );
+
 
 }

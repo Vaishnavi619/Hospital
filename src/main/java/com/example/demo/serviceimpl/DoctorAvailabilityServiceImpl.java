@@ -115,16 +115,16 @@ public class DoctorAvailabilityServiceImpl implements DoctorAvailabilityService 
     }
 
     private List<Appointment> getActiveAppointments(int doctorId, LocalDate date) {
-        // ✅ This matches the method signature we defined in AppointmentRepository
-        // It will return everything EXCEPT cancelled appointments, effectively
-        // freeing up those time slots for the frontend.
+
+        // ✅ Only APPROVED appointments block slots
         return appointmentRepository
-                .findByDoctorDoctorIdAndAppointmentDateAndStatusNot(
+                .findByDoctorDoctorIdAndAppointmentDateAndStatus(
                         doctorId,
                         date,
-                        AppointmentStatus.CANCELLED
+                        AppointmentStatus.APPROVED
                 );
     }
+
 
     private List<SlotDTO> generateFreeSlots(
             List<DoctorAvailability> availabilities,

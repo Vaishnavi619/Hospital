@@ -95,7 +95,9 @@ public class ApppointmentServiceImpl implements AppointmentService {
 
         appointment.setDoctor(doctor);
         appointment.setPatient(patient);
-        appointment.setStatus(AppointmentStatus.APPROVED);
+        appointment.setStatus(AppointmentStatus.PENDING);
+
+
 
         Appointment savedAppointment = appointmentRepository.save(appointment);
 
@@ -230,11 +232,44 @@ public class ApppointmentServiceImpl implements AppointmentService {
     }
 
     @Override
-    public ResponseEntity<ResponseStructure<Appointment>> updateAppointmentStatus(int appointmentId, AppointmentStatus status) {
+    public ResponseEntity<ResponseStructure<Appointment>> updateAppointmentStatus(
+            int appointmentId,
+            AppointmentStatus status) {
+
         Appointment appointment = appointmentRepository.findById(appointmentId)
                 .orElseThrow(() -> new RuntimeException("Appointment not found"));
 
-        appointment.setStatus(status);   
+        // ✅ If approving, auto-reject conflicts
+        if (status == AppointmentStatus.APPROVED) {
+
+            int doctorId = appointment.getDoctor().getDoctorId();
+            LocalDate date = appointment.getAppointmentDate();
+            LocalTime time = appointment.getAppointmentTime();
+
+            // Find all requests for same slot
+            List<Appointment> conflicts =
+                    appointmentRepository
+                            .findByDoctorDoctorIdAndAppointmentDateAndAppointmentTime(
+                                    doctorId, date, time);
+
+            for (Appointment a : conflicts) {
+
+                // Skip current appointment
+                if (a.getAppointmentId() == appointmentId) {
+                    continue;
+                }
+
+                // Reject only PENDING ones
+                if (a.getStatus() == AppointmentStatus.PENDING) {
+                    a.setStatus(AppointmentStatus.REJECTED);
+                }
+            }
+
+            appointmentRepository.saveAll(conflicts);
+        }
+
+        // ✅ Update selected appointment
+        appointment.setStatus(status);
 
         Appointment updated = appointmentRepository.save(appointment);
 
@@ -292,6 +327,9 @@ public class ApppointmentServiceImpl implements AppointmentService {
         return appointmentRepository.save(appointment);
     }
 
+    public List<Appointment> getPendingAppointments() {
+        return appointmentRepository.findByStatus(AppointmentStatus.PENDING);
+    }
 
 
 

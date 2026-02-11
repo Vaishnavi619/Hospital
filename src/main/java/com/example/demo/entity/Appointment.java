@@ -47,7 +47,8 @@ public class Appointment {
     private Doctor doctor;
 
     @Enumerated(EnumType.STRING)
-    private AppointmentStatus status = AppointmentStatus.BOOKED;
+    private AppointmentStatus status;
+
 
     // ✅ Required by JPA & SonarQube
     public Appointment() {

@@ -5,13 +5,16 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
+import com.example.demo.dto.CsvResult;
+import com.example.demo.repository.MedicineSearchRepository;
+import com.example.demo.search.document.MedicineDocument;
 import com.opencsv.CSVReader;
 import com.opencsv.CSVReaderBuilder;
 import com.opencsv.exceptions.CsvValidationException;
 
+import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -40,20 +43,27 @@ public class MedicineServiceImpl implements MedicineService {
 
     private final MedicineRepository medicineRepository;
     private final MedicineProducer medicineProducer;
-
+    private final MedicineSearchRepository medicineSearchRepository;
     // ✅ Constructor Injection
     public MedicineServiceImpl(
             MedicineRepository medicineRepository,
-            MedicineProducer medicineProducer) {
+            MedicineProducer medicineProducer,MedicineSearchRepository medicineSearchRepository) {
         this.medicineRepository = medicineRepository;
         this.medicineProducer = medicineProducer;
+        this.medicineSearchRepository=medicineSearchRepository;
     }
 
     @Override
     public ResponseEntity<ResponseStructure<Medicine>> saveMedicine(Medicine medicine) {
 
+        // 1️⃣ Save to Database
         Medicine savedMedicine = medicineRepository.save(medicine);
 
+        // 2️⃣ Index into Elasticsearch
+        MedicineDocument document = mapToDocument(savedMedicine);
+        medicineSearchRepository.save(document);
+
+        // 3️⃣ Prepare response
         ResponseStructure<Medicine> response = new ResponseStructure<>();
         response.setStatuscode(HttpStatus.OK.value());
         response.setMessage("Medicine Added Successfully");
@@ -180,6 +190,7 @@ public class MedicineServiceImpl implements MedicineService {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+
     // =====================================================
     // Helper Methods
     // =====================================================
@@ -217,6 +228,20 @@ public class MedicineServiceImpl implements MedicineService {
 
         return result;
     }
+
+
+
+    public List<MedicineDocument> search(String keyword) {
+        Set<MedicineDocument> result = new HashSet<>();
+
+        result.addAll(medicineSearchRepository.findByNameContaining(keyword));
+        result.addAll(medicineSearchRepository.findByManufacturerNameContaining(keyword));
+        result.addAll(medicineSearchRepository.findByShortComposition1Containing(keyword));
+
+        return new ArrayList<>(result);
+    }
+
+
 
     private MedicineEvent buildMedicineEvent(String[] data, String name) {
 
@@ -275,9 +300,19 @@ public class MedicineServiceImpl implements MedicineService {
     // Helper DTO for loop control
     // =====================================================
 
-    private static class CsvResult {
-        int sent;
-        int duplicates;
-        int skipped;
+
+    public MedicineDocument mapToDocument(Medicine medicine) {
+        MedicineDocument doc = new MedicineDocument();
+        doc.setMedicineId(medicine.getMedicineId());
+        doc.setName(medicine.getName());
+        doc.setPrice(medicine.getPrice());
+        doc.setDiscontinued(medicine.isDiscontinued());
+        doc.setManufacturerName(medicine.getManufacturerName());
+        doc.setType(medicine.getType());
+        doc.setPackSizeLabel(medicine.getPackSizeLabel());
+        doc.setShortComposition1(medicine.getShortComposition1());
+        doc.setShortComposition2(medicine.getShortComposition2());
+        return doc;
     }
+
 }

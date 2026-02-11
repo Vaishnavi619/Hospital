@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 
+import com.example.demo.ennums.AppointmentStatus;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -105,6 +106,12 @@ public class PrescriptionServiceImpl implements PrescriptionService {
         }
 
         Prescription saved = prescriptionRepository.save(prescription);
+        Appointment appt = prescription.getAppointment();
+
+        appt.setStatus(AppointmentStatus.COMPLETED);
+
+        appointmentRepository.save(appt);
+
 
         return buildResponse(
                 saved,
@@ -275,20 +282,32 @@ public class PrescriptionServiceImpl implements PrescriptionService {
     private void validatePrescriptionDto(PrescriptionDto dto) {
 
         if (dto == null) {
-            throw new IllegalArgumentException(
-                    "Prescription data is missing");
+            throw new IllegalArgumentException("Prescription data is missing");
         }
 
         if (dto.getDiagnosis() == null || dto.getDiagnosis().isBlank()) {
-            throw new IllegalArgumentException(
-                    "Diagnosis is required");
+            throw new IllegalArgumentException("Diagnosis is required");
         }
 
         if (dto.getMedicines() == null || dto.getMedicines().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "At least one medicine must be provided");
+            throw new IllegalArgumentException("At least one medicine must be provided");
         }
+
+        // 🔒 NEW VALIDATION: quantity must be present and > 0
+        dto.getMedicines().forEach(med -> {
+
+            if (med.getMedicineId() == null) {
+                throw new IllegalArgumentException("Medicine selection is required");
+            }
+
+            if (med.getQuantity() <= 0) {
+                throw new IllegalArgumentException(
+                        "Medicine quantity must be greater than zero"
+                );
+            }
+        });
     }
+
 
     private void enrichMedicineDetails(List<MedicineLineDto> medicines) {
 
@@ -304,7 +323,12 @@ public class PrescriptionServiceImpl implements PrescriptionService {
                                                 + med.getMedicineId()));
 
                 med.setMedicineName(medicine.getName());
-                med.setPrice(medicine.getPrice());
+                int timesPerDay =
+                        (med.isMorning() ? 1 : 0)
+                                + (med.isNoon() ? 1 : 0)
+                                + (med.isEvening() ? 1 : 0);
+
+                med.setQuantity(timesPerDay * med.getDurationDays());
             }
         }
     }

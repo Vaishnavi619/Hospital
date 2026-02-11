@@ -2,6 +2,7 @@ package com.example.demo.controller;
 
 import java.util.List;
 
+import com.example.demo.search.document.MedicineDocument;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -73,5 +74,11 @@ public class MedicineController {
 		    return medicineService.saveMedicinesFromCsv(file);
 		}
 
-
+//    @GetMapping("/search")
+//
+//    public ResponseEntity<List<MedicineDocument>> search(
+//            @RequestParam String keyword) {
+//
+//        return ResponseEntity.ok(medicineService.search(keyword));
+//    }
 }

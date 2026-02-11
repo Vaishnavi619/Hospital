@@ -66,7 +66,7 @@ public class AppointmentBookingServiceImpl implements AppointmentBookingService 
 
         // ✅ FETCH: Exclude CANCELLED status so they are NOT "occupied"
         List<Appointment> activeAppointments = appointmentRepository
-                .findByDoctorDoctorIdAndAppointmentDateAndStatusNot(doctorId, date, AppointmentStatus.CANCELLED);
+                .findByDoctorDoctorIdAndAppointmentDateAndStatus(doctorId, date, AppointmentStatus.APPROVED);
 
         // ✅ MAP: Normalize occupied times to HH:mm for an exact match
         Set<LocalTime> occupiedTimes = activeAppointments.stream()
@@ -166,11 +166,11 @@ public class AppointmentBookingServiceImpl implements AppointmentBookingService 
 
         // 1. Check for ACTIVE appointments (Not Cancelled) to prevent double booking
         boolean existsActive = appointmentRepository
-                .existsByDoctorDoctorIdAndAppointmentDateAndAppointmentTimeAndStatusNot(
+                .existsByDoctorDoctorIdAndAppointmentDateAndAppointmentTimeAndStatus(
                         doctor.getDoctorId(),
                         date,
                         time,
-                        AppointmentStatus.CANCELLED);
+                        AppointmentStatus.APPROVED);
 
         if (existsActive) {
             throw new IllegalStateException("Slot already booked and is currently active");
@@ -199,7 +199,8 @@ public class AppointmentBookingServiceImpl implements AppointmentBookingService 
         // 3. Update the fields with the NEW patient's information
         appointment.setPatient(patient);
         appointment.setReason(dto.getReason());
-        appointment.setStatus(AppointmentStatus.APPROVED);
+        appointment.setStatus(AppointmentStatus.PENDING);
+
 
         // 4. Save: Hibernate performs an UPDATE if the row existed, satisfying the DB constraint.
         Appointment saved = appointmentRepository.save(appointment);

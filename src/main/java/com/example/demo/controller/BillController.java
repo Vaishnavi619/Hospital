@@ -67,5 +67,19 @@ public class BillController {
 	public ResponseEntity<ResponseStructure<List<Bill>>> getBillsForLoggedInPatient() {
 	    return billService.getBillsForLoggedInPatient();
 	}
-	
+    @PreAuthorize("hasAnyRole('RECEPTIONIST','ADMIN','PATIENT','SUPER_ADMIN')")
+    @PostMapping("/preview/{prescriptionId}")
+    public ResponseEntity<ResponseStructure<Double>> previewMedicineCharges(
+            @PathVariable int prescriptionId) {
+
+        double charges = billService.previewMedicineCharges(prescriptionId);
+
+        ResponseStructure<Double> response = new ResponseStructure<>();
+        response.setStatuscode(200);
+        response.setMessage("Medicine charges calculated");
+        response.setData(charges);
+
+        return ResponseEntity.ok(response);
+    }
+
 }

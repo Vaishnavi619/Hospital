@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import com.example.demo.entity.Medicine;
+import com.example.demo.repository.MedicineRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -32,16 +34,17 @@ public class BillServiceImpl implements BillService {
     private final PatientRepository patientRepository;
     private final PrescriptionRepository prescriptionRepository;
     private final PatientService patientService;
-
+    private final MedicineRepository medicineRepository;
     public BillServiceImpl(BillRepository billRepository,
                            PatientRepository patientRepository,
                            PrescriptionRepository prescriptionRepository,
-                           PatientService patientService) {
+                           PatientService patientService,MedicineRepository medicineRepository) {
 
         this.billRepository = billRepository;
         this.patientRepository = patientRepository;
         this.prescriptionRepository = prescriptionRepository;
         this.patientService = patientService;
+        this.medicineRepository=medicineRepository;
     }
 
     // ================= SAVE BILL =================
@@ -185,21 +188,61 @@ public class BillServiceImpl implements BillService {
 
         try {
             ObjectMapper mapper = new ObjectMapper();
+
             List<Map<String, Object>> medicines =
                     mapper.readValue(
                             prescription.getMedicinesJson(),
-                            new TypeReference<>() {}
+                            new TypeReference<List<Map<String, Object>>>() {}
                     );
 
-            return medicines.stream()
-                    .mapToDouble(this::extractPriceSafely)
-                    .sum();
+            double total = 0.0;
+
+            for (Map<String, Object> med : medicines) {
+
+                // 🔹 medicineId is mandatory
+                if (!med.containsKey("medicineId")) {
+                    continue;
+                }
+
+                int medicineId = Integer.parseInt(
+                        med.get("medicineId").toString()
+                );
+
+                // 🔹 quantity MUST come only from "quantity"
+                int quantity = 0;
+                if (med.containsKey("quantity") && med.get("quantity") != null) {
+                    quantity = Integer.parseInt(
+                            med.get("quantity").toString()
+                    );
+                }
+
+                // ❌ No quantity → no billing
+                if (quantity <= 0) {
+                    continue;
+                }
+
+                // 🔹 Fetch actual price from Medicine table
+                Medicine medicine = medicineRepository.findById(medicineId)
+                        .orElseThrow(() ->
+                                new UserNotFoundException(
+                                        "Medicine not found with ID: " + medicineId));
+
+                double pricePerUnit = medicine.getPrice();
+
+                // 🔹 price × quantity
+                total += pricePerUnit * quantity;
+            }
+
+            return total;
 
         } catch (Exception e) {
             throw new InvalidJsonException(
-                    "Invalid medicines JSON for prescription ID: " + prescription.getId(), e);
+                    "Invalid medicines JSON for prescription ID: "
+                            + prescription.getId(), e);
         }
     }
+
+
 
     private double extractPriceSafely(Map<String, Object> medicine) {
         try {
@@ -220,4 +263,14 @@ public class BillServiceImpl implements BillService {
 
         return new ResponseEntity<>(response, status);
     }
+
+    public double previewMedicineCharges(int prescriptionId) {
+
+        Prescription prescription = prescriptionRepository.findById(prescriptionId)
+                .orElseThrow(() -> new UserNotFoundException("Prescription not found"));
+        System.out.println("🔍 Medicines JSON = " + prescription.getMedicinesJson());
+
+        return calculateMedicineCharges(prescription);
+    }
+
 }

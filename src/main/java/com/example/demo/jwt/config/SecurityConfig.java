@@ -71,7 +71,13 @@ public class SecurityConfig {
 
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/auth/**", "/api/users/**","/api/patients/register").permitAll()
-
+                        .requestMatchers("/api/contact/send").permitAll()
+                        .requestMatchers("/api/contact/**")
+                        .hasAnyRole(ROLE_ADMIN,ROLE_RECEPTIONIST,ROLE_SUPER_ADMIN)
+                        .requestMatchers("/api/contact/reply/**")
+                        .hasAnyRole(ROLE_ADMIN,ROLE_RECEPTIONIST,ROLE_SUPER_ADMIN)
+                        .requestMatchers("/api/contact/status/**")
+                        .hasAnyRole(ROLE_ADMIN,ROLE_RECEPTIONIST,ROLE_SUPER_ADMIN)
                         .requestMatchers("/api/doctors/**")
                         .hasAnyRole(ROLE_ADMIN, ROLE_RECEPTIONIST, ROLE_DOCTOR, ROLE_SUPER_ADMIN)
 
@@ -86,11 +92,17 @@ public class SecurityConfig {
                         .requestMatchers("/api/appointments/**")
                         .hasAnyRole(ROLE_RECEPTIONIST, ROLE_ADMIN, ROLE_DOCTOR, ROLE_PATIENT, ROLE_SUPER_ADMIN)
 
-                        .requestMatchers("/api/medicines/**")
-                        .hasAnyRole(ROLE_ADMIN, ROLE_DOCTOR, ROLE_SUPER_ADMIN, ROLE_RECEPTIONIST)
+                                /* ================= MEDICINE SEARCH (PUBLIC / UI) ================= */
+                                .requestMatchers(HttpMethod.GET, "/api/medicines/search/**").permitAll()
+                                .requestMatchers(HttpMethod.OPTIONS, "/api/medicines/search/**").permitAll()
 
-                        .requestMatchers("/api/prescriptions/**")
-                        .hasAnyRole(ROLE_DOCTOR, ROLE_PATIENT, ROLE_RECEPTIONIST, ROLE_SUPER_ADMIN)
+/* ================= MEDICINE MANAGEMENT ================= */
+                                .requestMatchers("/api/medicines/**")
+                                .hasAnyRole(ROLE_ADMIN, ROLE_DOCTOR, ROLE_SUPER_ADMIN, ROLE_RECEPTIONIST)
+
+
+                                .requestMatchers("/api/prescriptions/**")
+                        .hasAnyRole(ROLE_DOCTOR, ROLE_PATIENT, ROLE_RECEPTIONIST, ROLE_SUPER_ADMIN,ROLE_ADMIN)
 
                         .requestMatchers("/api/bills/**")
                         .hasAnyRole(ROLE_RECEPTIONIST, ROLE_ADMIN, ROLE_PATIENT, ROLE_SUPER_ADMIN)
@@ -106,8 +118,55 @@ public class SecurityConfig {
 
                         .requestMatchers("/api/invoices/**")
                         .hasRole(ROLE_PATIENT)
+                                .requestMatchers(HttpMethod.POST, "/api/reviews/**")
+                                .hasRole(ROLE_PATIENT)
+                                .requestMatchers(HttpMethod.POST, "/api/reviews/{id}/approve")
+                                .hasAnyRole(ROLE_ADMIN,ROLE_SUPER_ADMIN)
 
-                        .requestMatchers("/api/bookings/**").permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/reviews/approved")
+                                .permitAll()
+
+                                .requestMatchers(HttpMethod.GET, "/api/reviews/pending")
+                                .hasAnyRole(ROLE_ADMIN, ROLE_SUPER_ADMIN)
+
+                                .requestMatchers(HttpMethod.POST,"/api/reviews/{id}/reject")
+                                .hasAnyRole(ROLE_ADMIN,ROLE_SUPER_ADMIN)
+                                /* ================= HEALTH PACKAGES ================= */
+
+/* Public + Patient: view health packages */
+                                .requestMatchers(HttpMethod.GET, "/api/health-packages/**")
+                                .permitAll()
+
+/* Admin: manage health packages */
+                                .requestMatchers(HttpMethod.POST, "/api/admin/health-packages/**")
+                                .hasAnyRole(ROLE_ADMIN, ROLE_SUPER_ADMIN,ROLE_RECEPTIONIST)
+
+                                .requestMatchers(HttpMethod.PUT, "/api/admin/health-packages/**")
+                                .hasAnyRole(ROLE_ADMIN, ROLE_SUPER_ADMIN,ROLE_RECEPTIONIST)
+
+                                .requestMatchers(HttpMethod.DELETE, "/api/admin/health-packages/**")
+                                .hasAnyRole(ROLE_ADMIN, ROLE_SUPER_ADMIN,ROLE_RECEPTIONIST)
+
+/* ================= HEALTH PACKAGE BOOKINGS ================= */
+
+/* Patient / Public: book health package */
+                                .requestMatchers(HttpMethod.POST, "/api/health-packages/**")
+                                .permitAll()
+
+/* Admin: view all bookings */
+                                .requestMatchers(HttpMethod.GET, "/api/admin/health-packages/bookings")
+                                .hasAnyRole(ROLE_ADMIN, ROLE_SUPER_ADMIN)
+
+/* Admin: approve / reject booking */
+
+                                .requestMatchers(HttpMethod.PUT, "/api/reviews/*/approve")
+                                .hasAnyRole(ROLE_ADMIN,ROLE_SUPER_ADMIN)
+
+                                .requestMatchers(HttpMethod.PUT, "/api/reviews/*/reject")
+                                .hasAnyRole(ROLE_ADMIN,ROLE_SUPER_ADMIN)
+
+                                .requestMatchers("/api/bookings/**").permitAll()
+
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

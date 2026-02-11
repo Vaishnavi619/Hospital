@@ -19,7 +19,7 @@ public interface AppointmentService {
 		public ResponseEntity<ResponseStructure<Appointment>> updateAppointmentStatus(int appointmentId, AppointmentStatus status);
 		
 		public Appointment cancelAppointment(int appointmentId, int loggedInUserId);
-
+    public List<Appointment> getPendingAppointments();
 
 
 }

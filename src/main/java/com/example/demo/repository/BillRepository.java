@@ -3,6 +3,8 @@ package com.example.demo.repository;
 import java.util.List;
 import java.util.Optional;
 
+import com.example.demo.ennums.PaymentStatus;
+import com.example.demo.entity.Appointment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -14,5 +16,8 @@ public interface BillRepository extends JpaRepository<Bill, Integer> {
 	Optional<Bill> findByBillId(int billId);
 	   @Query("SELECT b.paymentStatus, COUNT(b) FROM Bill b GROUP BY b.paymentStatus")
 	    List<Object[]> countByPaymentStatus();
-
+    boolean existsByPrescription_AppointmentAndPaymentStatus(
+            Appointment appointment,
+            PaymentStatus paymentStatus
+    );
 }

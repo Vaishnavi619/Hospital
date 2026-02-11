@@ -16,6 +16,6 @@ public interface PrescriptionRepository extends JpaRepository<Prescription, Inte
 	List<Prescription> findByAppointmentPatient(Patient patient);
 	Optional<Prescription> findByAppointment(Appointment appointment);
 	List<Prescription> findByPatient(Patient patient);
-
+    boolean existsByAppointment(Appointment appointment);
 
 }

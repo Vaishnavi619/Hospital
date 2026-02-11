@@ -39,7 +39,7 @@ public class PrescriptionController {
 	    return prescriptionService.savePrescription(appointmentId, dto);
 	}
 
-	@PreAuthorize("hasAnyRole('DOCTOR','RECEPTIONIST','SUPER_ADMIN','PATIENT')")
+	@PreAuthorize("hasAnyRole('DOCTOR','RECEPTIONIST','SUPER_ADMIN','PATIENT','ADMIN')")
 	@GetMapping
 	public ResponseEntity<ResponseStructure<List<Prescription>>> getAllPrescriptions(){
 		return prescriptionService.getAllPrescriptions();

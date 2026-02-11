@@ -2,6 +2,7 @@ package com.example.demo.controller;
 
 import java.util.List;
 
+import com.example.demo.ennums.AppointmentStatus;
 import com.example.demo.exception.UnauthorizedException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -58,35 +59,35 @@ public class AppointmentController {
 		return appointmentService.saveAppointment(appointment);
 	}
 
-	@PreAuthorize("hasAnyRole('RECEPTIONIST','DOCTOR','PATIENT','SUPER_ADMIN','DOCTOR')")
+	@PreAuthorize("hasAnyRole('RECEPTIONIST','DOCTOR','PATIENT','SUPER_ADMIN','ADMIN')")
 	@GetMapping("/{appointmentId}")
 	public ResponseEntity<ResponseStructure<Appointment>>  getAppointmentById(@PathVariable int appointmentId){
 		return appointmentService.getAppointmentById(appointmentId);
 	}
 
-	@PreAuthorize("hasAnyRole('RECEPTIONIST','DOCTOR','PATIENT','SUPER_ADMIN','DOCTOR')")
+	@PreAuthorize("hasAnyRole('RECEPTIONIST','ADMIN','PATIENT','SUPER_ADMIN','DOCTOR')")
 	@GetMapping
 	public ResponseEntity<ResponseStructure<List<Appointment>>> getAllAppointments(){
 		return appointmentService.getAllAppointments();
 	}
 
-	@PreAuthorize("hasAnyRole('RECEPTIONIST','DOCTOR','PATIENT','SUPER_ADMIN','DOCTOR')")
+	@PreAuthorize("hasAnyRole('RECEPTIONIST','ADMIN','PATIENT','SUPER_ADMIN','DOCTOR')")
 	@DeleteMapping("/{appointmentId}")
 	public ResponseEntity<ResponseStructure<Appointment>> deleteAppointmentById(@PathVariable int appointmentId){
 		return appointmentService.deleteAppointmentById(appointmentId);
 	}
 
-	@PreAuthorize("hasAnyRole('RECEPTIONIST','DOCTOR','PATIENT','SUPER_ADMIN','DOCTOR')")
+	@PreAuthorize("hasAnyRole('RECEPTIONIST','ADMIN','PATIENT','SUPER_ADMIN','DOCTOR')")
 	@PutMapping("/{appointmentId}")
 	public ResponseEntity<ResponseStructure<Appointment>> updateAppointment(@PathVariable int appointmentId,@RequestBody Appointment appointment){
 		return appointmentService.updateAppointment(appointmentId, appointment);
 	}
 	@GetMapping("/patient/appointments")
-	@PreAuthorize("hasAnyRole('RECEPTIONIST','DOCTOR','PATIENT','SUPER_ADMIN')")
+	@PreAuthorize("hasAnyRole('RECEPTIONIST','DOCTOR','PATIENT','SUPER_ADMIN','ADMIN')")
 	public ResponseEntity<ResponseStructure<List<Appointment>>> getAppointmentsForLoggedInPatient() {
 	    return patientService.getLoggedInPatientAppointments(); // ✅ directly use service method
 	}
-	@PreAuthorize("hasAnyRole('RECEPTIONIST','DOCTOR','PATIENT','SUPER_ADMIN','DOCTOR')")
+	@PreAuthorize("hasAnyRole('RECEPTIONIST','DOCTOR','PATIENT','SUPER_ADMIN','ADMIN')")
 	@GetMapping("/doctor/appointments")
 	public ResponseEntity<List<Appointment>> getAppointmentsForLoggedInDoctor() {
 	    Doctor doctor = doctorService.getLoggedInDoctor();
@@ -121,6 +122,31 @@ public class AppointmentController {
 
 	    return ResponseEntity.ok(resp);
 	}
+    @PutMapping("/{id}/approve")
+    @PreAuthorize("hasRole('RECEPTIONIST')")
+    public ResponseEntity<ResponseStructure<Appointment>> approveAppointment(
+            @PathVariable int id) {
+
+        return appointmentService.updateAppointmentStatus(
+                id,
+                AppointmentStatus.APPROVED
+        );
+    }
+    @PutMapping("/{id}/reject")
+    @PreAuthorize("hasRole('RECEPTIONIST')")
+    public ResponseEntity<ResponseStructure<Appointment>> rejectAppointment(
+            @PathVariable int id) {
+
+        return appointmentService.updateAppointmentStatus(
+                id,
+                AppointmentStatus.REJECTED
+        );
+    }
+    @GetMapping("/pending")
+    @PreAuthorize("hasRole('RECEPTIONIST')")
+    public List<Appointment> getPendingAppointments() {
+        return appointmentService.getPendingAppointments();
+    }
 
 
 }

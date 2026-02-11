@@ -20,5 +20,5 @@ public interface BillService {
     ResponseEntity<ResponseStructure<Bill>> updateBill(int billId, Bill updatedBillData);
     
     ResponseEntity<ResponseStructure<List<Bill>>> getBillsForLoggedInPatient();
-   
+    public double previewMedicineCharges(int prescriptionId);
 }
